@@ -747,6 +747,37 @@
         "eternal-room/index.html",
         "content/releases/2026-10-23-eternal-room.json"
       ]
+    },
+    "both-feet-down": {
+      "headline": "One clean morning, one promise kept",
+      "text": "“One clean morning, one promise kept.” Both Feet Down gets into who you make room for and what you keep for yourself. Play the song and read the lyrics.",
+      "description": "Mid-thirties, still got miles to go. A song about keeping your footing and deciding what it costs to fit in.",
+      "sources": [
+        "content/releases/2026-12-02-both-feet-down.json",
+        "media/songs/2026/12/both-feet-down/audio.mp3",
+        "both-feet-down/index.html"
+      ]
+    },
+    "the-roads-were-bad": {
+      "headline": "If they ask why we took so long",
+      "text": "Red Deer’s gone quiet and there’s still one track I’ve been saving for the ride. If they ask why we took so long, tell them the roads were bad. The song and lyrics are up.",
+      "description": "Red Deer after midnight, a detour past the last open sign and a track saved for the ride.",
+      "sources": [
+        "content/releases/2026-12-02-the-roads-were-bad.json",
+        "media/songs/2026/12/the-roads-were-bad/audio.mp3",
+        "the-roads-were-bad/index.html",
+        "content/releases/2026-10-19-her-story.json"
+      ]
+    },
+    "come-sit-here": {
+      "headline": "Roast me gently, make it look easy",
+      "text": "East Coast vowels, Alberta plates. I had a comeback ready and one raised eyebrow took it right out of me. Play come sit here and read the lyrics.",
+      "description": "East Coast vowels, Alberta plates and a whole comeback ready to go. Then comes one raised eyebrow.",
+      "sources": [
+        "content/releases/2026-12-02-come-sit-here.json",
+        "media/songs/2026/12/come-sit-here/audio.mp3",
+        "come-sit-here/index.html"
+      ]
     }
   }
 }

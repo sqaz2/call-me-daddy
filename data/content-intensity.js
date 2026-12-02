@@ -24,6 +24,7 @@
     // --- deep (melancholy / heartbreak / heavy but not ambush) ---
     'eternal-room':'deep',
     'her-story':'deep',
+    'the-roads-were-bad':'deep',
     // Sqaz has an independent opt-in gate; selecting a heavy lane cannot enable it.
     'sqaz-kill-you':'deep',
     'live-it-right':'deep',
@@ -57,6 +58,8 @@
 
     // --- light (comedy / satire / fun / forward motion) ---
     'calculated-grind':'light',
+    'both-feet-down':'light',
+    'come-sit-here':'light',
     'keep-building-your-future':'light',
     'everybody-thinks-theyre-hot':'light',
     'nomadic-hustla':'light',

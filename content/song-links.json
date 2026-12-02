@@ -583,6 +583,27 @@
         "main",
         "alternate"
       ]
+    },
+    {
+      "number": 78,
+      "songId": "both-feet-down",
+      "versions": [
+        "main"
+      ]
+    },
+    {
+      "number": 79,
+      "songId": "come-sit-here",
+      "versions": [
+        "main"
+      ]
+    },
+    {
+      "number": 80,
+      "songId": "the-roads-were-bad",
+      "versions": [
+        "main"
+      ]
     }
   ]
 }

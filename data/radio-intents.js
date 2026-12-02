@@ -121,6 +121,30 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "both-feet-down": {
+    "surprise": 80,
+    "laugh": 0,
+    "think": 90,
+    "level-up": 95,
+    "heavy": 15,
+    "old-files": 0
+  },
+  "come-sit-here": {
+    "surprise": 85,
+    "laugh": 70,
+    "think": 45,
+    "level-up": 15,
+    "heavy": 5,
+    "old-files": 0
+  },
+  "the-roads-were-bad": {
+    "surprise": 85,
+    "laugh": 10,
+    "think": 85,
+    "level-up": 20,
+    "heavy": 15,
+    "old-files": 65
+  },
   "eternal-room": {
     "surprise": 65,
     "laugh": 0,

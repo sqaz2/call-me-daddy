@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "song": {
+    "id": "the-roads-were-bad",
+    "title": "The Roads Were Bad",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-02",
+    "description": "Red Deer after midnight, a detour past the last open sign and a track saved for the ride.",
+    "audio": "/media/songs/2026/12/the-roads-were-bad/audio.mp3",
+    "cover": "/media/songs/2026/12/the-roads-were-bad/cover.jpg",
+    "experience": "/the-roads-were-bad/",
+    "shareUrl": "/the-roads-were-bad/?version=main",
+    "kind": "Song",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "other",
+    "discoveryMoods": [
+      "cinematic",
+      "romantic",
+      "sensual"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Full song",
+        "audio": "/media/songs/2026/12/the-roads-were-bad/audio.mp3",
+        "cover": "/media/songs/2026/12/the-roads-were-bad/cover.jpg",
+        "date": "2026-12-02",
+        "duration": 198.84,
+        "experience": "/the-roads-were-bad/?version=main",
+        "shareUrl": "/the-roads-were-bad/?version=main",
+        "analysis": {
+          "bpmEstimate": 145.2,
+          "tempoStatus": "estimated",
+          "keyEstimate": "A minor",
+          "keyStatus": "estimated",
+          "analyzedAt": "2026-12-02",
+          "sourceSha256": "9a3107e171824d6e140350d0fbf2e4e9553df762daa01b270025bf7e3a01bf29",
+          "sourceBytes": 4424411,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "145.2",
+          "tempoAlternatives": [
+            72.6
+          ],
+          "tempoNote": "Primary tracker: 145.2 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 72.6 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: A minor. 4/4 profile/method votes support A minor; 3/3 local windows agree. Local windows give the same tonal estimate."
+        }
+      }
+    ]
+  },
+  "radio": {
+    "surprise": 85,
+    "laugh": 10,
+    "think": 85,
+    "level-up": 20,
+    "heavy": 15,
+    "old-files": 65
+  },
+  "update": {
+    "id": "release-the-roads-were-bad",
+    "published": "2026-12-02T15:59:30-06:00",
+    "type": "New release",
+    "songId": "the-roads-were-bad",
+    "variantId": "main",
+    "title": "The Roads Were Bad",
+    "summary": "A beat from more than fifteen years ago went into Her Story. It gets new lyrics and a late-night Red Deer drive here.",
+    "href": "/the-roads-were-bad/",
+    "sharePath": "/updates/release-the-roads-were-bad/",
+    "cta": "Play the song + read the lyrics",
+    "featured": true,
+    "cover": "/media/songs/2026/12/the-roads-were-bad/cover.jpg",
+    "cardLines": [
+      "The Roads",
+      "Were Bad"
+    ],
+    "cardTag": "If they ask why we took so long",
+    "cardSummary": "Red Deer after midnight, a detour past the last open sign and a track saved for the ride.",
+    "badge": "New release",
+    "intent": "think"
+  },
+  "lyrics": {
+    "text": "[Verse 1]\nRed Deer goes quiet when the clock slips past twelve,\nI take it as a slight, keep the thought to myself.\nYou say take the highway; I turn down the lane,\nWhere the gravel keeps count of the teeth in the rain.\n[Pre-Chorus]\nIf they ask why we took so long,\nTell them the roads were bad.\nTell them the roads were bad.\n[Chorus]\nTake the long way with me,\nPast the last open sign.\nI’ve got a track nobody’s heard yet,\nI saved it for this ride.\nIf the morning wants a reason,\nWe can give it what we have:\nThe roads were bad, the roads were bad.\n[Verse 2]\nYou’re halfway through a sentence, then your eyes drift down.\nI catch you looking at my mouth; I let the car slow down.\nThe next word waits between us, warm against the glass,\nI finish it real slowly, let the quiet stretch and last.\n[Pre-Chorus]\nIf they ask why we took so long,\nTell them the roads were bad.\nTell them the roads were bad.\n[Chorus]\nTake the long way with me,\nPast the last open sign.\nI’ve got a track nobody’s heard yet,\nI saved it for this ride.\nIf the morning wants a reason,\nWe can give it what we have:\nThe roads were bad, the roads were bad.\n[Bridge]\nNo hurry at the county line,\nNo need to name the turn.\nYour hand rests easy by the window;\nThe whole night gets to learn.\n[Final Chorus]\nTake the long way with me,\nLet the dark road unwind.\nI’ve got a track nobody’s heard yet,\nYou’re the first one tonight.\nIf they ask why we took so long,\nWe’ll answer with a laugh:\nThe roads were bad, the roads were bad.\n[Outro]\nRed Deer gets quiet.\nI don’t take it personally now.\nThe roads were bad.",
+    "snippet": "Tell them the roads were bad.",
+    "source": "artist-supplied",
+    "clipIds": [
+      "6a9bb454-1489-4636-b365-8654adf02fd0"
+    ]
+  }
+}

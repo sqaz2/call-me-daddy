@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "song": {
+    "id": "come-sit-here",
+    "title": "come sit here",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-02",
+    "description": "East Coast vowels, Alberta plates and a whole comeback ready to go. Then comes one raised eyebrow.",
+    "audio": "/media/songs/2026/12/come-sit-here/audio.mp3",
+    "cover": "/media/songs/2026/12/come-sit-here/cover.jpg",
+    "experience": "/come-sit-here/",
+    "shareUrl": "/come-sit-here/?version=main",
+    "kind": "Song",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "other",
+    "discoveryMoods": [
+      "playful",
+      "romantic"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Full song",
+        "audio": "/media/songs/2026/12/come-sit-here/audio.mp3",
+        "cover": "/media/songs/2026/12/come-sit-here/cover.jpg",
+        "date": "2026-12-02",
+        "duration": 175.584,
+        "experience": "/come-sit-here/?version=main",
+        "shareUrl": "/come-sit-here/?version=main",
+        "analysis": {
+          "bpmEstimate": 148.0,
+          "tempoStatus": "estimated",
+          "keyEstimate": "A-flat minor",
+          "keyStatus": "provisional",
+          "analyzedAt": "2026-12-02",
+          "sourceSha256": "98e7763ef501dd13e137841a94f9b152231c2d748b847c28488ba947ef213962",
+          "sourceBytes": 4222023,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "148.0",
+          "tempoAlternatives": [
+            74.0
+          ],
+          "tempoNote": "Primary tracker: 148.0 BPM; onset estimate: 152.0 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 74.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: D-flat minor, A-flat minor. 3/4 profile/method votes support A-flat minor; 0/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
+        }
+      }
+    ]
+  },
+  "radio": {
+    "surprise": 85,
+    "laugh": 70,
+    "think": 45,
+    "level-up": 15,
+    "heavy": 5,
+    "old-files": 0
+  },
+  "update": {
+    "id": "release-come-sit-here",
+    "published": "2026-12-02T15:59:30-06:00",
+    "type": "New release",
+    "songId": "come-sit-here",
+    "variantId": "main",
+    "title": "come sit here",
+    "summary": "East Coast vowels, Alberta plates and a whole comeback ready to go. Then comes one raised eyebrow.",
+    "href": "/come-sit-here/",
+    "sharePath": "/updates/release-come-sit-here/",
+    "cta": "Play the song + read the lyrics",
+    "featured": true,
+    "cover": "/media/songs/2026/12/come-sit-here/cover.jpg",
+    "cardLines": [
+      "come sit",
+      "here"
+    ],
+    "cardTag": "Roast me gently, make it look easy",
+    "cardSummary": "East Coast vowels, Alberta plates and a whole comeback ready to go. Then comes one raised eyebrow.",
+    "badge": "New release",
+    "intent": "laugh"
+  },
+  "lyrics": {
+    "text": "[Verse 1]\nEast Coast vowels, Alberta plates\nYou clock the mismatch, let me explain\nI make basslines that rattle the glass\nBuilt my own app so the takes don’t crash\nCall Me Daddy, yeah, that’s the name\nYou raise one brow like you’ve heard worse claims\nI had a whole comeback, ready to go\nThen you held that look, and I lost the show\n[Pre-Chorus]\nYou say, “That’s your best?” with a straight face\nI say, “I had more,” then I lose my place\nWait, no, hold on, I can do this right\nYou just keep looking, and I go quiet\n[Chorus]\nCome sit here with me\nRoast me gently, make it look easy\nOne dry line and I’m out of replies\nYou hold my gaze, I forget all my lies\nCome sit here with me\nI’ll take the hit if you say it sweetly\nYou’ve got that calm, devastating charm\nCome sit here, let me talk myself into your arms\n[Verse 2]\nWe’ve got one joke that should stay in the room\nBut give us ten minutes, it’s got its own tune\nYou’d make it funnier, I know that already\nI’d act unimpressed, then laugh too loudly\nYou’d say, “Is that really what you call a plan?”\nI’d say, “It’s a draft,” like a reasonable man\nThen you’d tilt your head, let the silence sit\nAnd I’d hand you the point, because you earned it\n[Pre-Chorus]\nYou say, “That’s your best?” with a straight face\nI say, “I had more,” then I lose my place\nWait, no, hold on, I can do this right\nYou just keep looking, and I go quiet\n[Chorus]\nCome sit here with me\nRoast me gently, make it look easy\nOne dry line and I’m out of replies\nYou hold my gaze, I forget all my lies\nCome sit here with me\nI’ll take the hit if you say it sweetly\nYou’ve got that calm, devastating charm\nCome sit here, let me talk myself into your arms\n[Bridge]\nI came prepared with a sharper line\nSomewhere between your joke and mine\nIt disappeared, well, that’s alright\nI’d rather stay here and lose this fight\n[Final Chorus]\nCome sit here with me\nRoast me gently, make it look easy\nOne dry line and I’m out of replies\nYou hold my gaze, I forget all my lies\nCome sit here with me\nI’ll take the hit if you say it sweetly\nYou’ve got that calm, devastating charm\nCome sit here, let me talk myself into your arms\n[Outro]\nEast Coast mouth, Alberta plates\nStill no comeback, and I’m running late",
+    "snippet": "East Coast vowels, Alberta plates",
+    "source": "artist-supplied",
+    "clipIds": [
+      "c7ccc9a1-a4bc-4a15-bb9c-312dadfad0c7"
+    ]
+  }
+}
