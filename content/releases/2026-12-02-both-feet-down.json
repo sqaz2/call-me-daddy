@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "song": {
+    "id": "both-feet-down",
+    "title": "Both Feet Down (to belong at all)",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-02",
+    "description": "Mid-thirties, still got miles to go. A song about keeping your footing and deciding what it costs to fit in.",
+    "audio": "/media/songs/2026/12/both-feet-down/audio.mp3",
+    "cover": "/media/songs/2026/12/both-feet-down/cover.jpg",
+    "experience": "/both-feet-down/",
+    "shareUrl": "/both-feet-down/?version=main",
+    "kind": "Song",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "other",
+    "discoveryMoods": [
+      "motivational",
+      "reflective"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Full song",
+        "audio": "/media/songs/2026/12/both-feet-down/audio.mp3",
+        "cover": "/media/songs/2026/12/both-feet-down/cover.jpg",
+        "date": "2026-12-02",
+        "duration": 204.984,
+        "experience": "/both-feet-down/?version=main",
+        "shareUrl": "/both-feet-down/?version=main",
+        "analysis": {
+          "bpmEstimate": 143.6,
+          "tempoStatus": "estimated",
+          "keyEstimate": "A minor",
+          "keyStatus": "estimated",
+          "analyzedAt": "2026-12-02",
+          "sourceSha256": "25601c0cdb6aee5a28388d40aae814866dcc6af8a0e1bad35a5504fd3fabcec8",
+          "sourceBytes": 4579280,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "143.6",
+          "tempoAlternatives": [
+            71.8
+          ],
+          "tempoNote": "Primary tracker: 143.6 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 71.8 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: A minor, A major. 3/4 profile/method votes support A minor; 3/3 local windows agree. Local windows give the same tonal estimate."
+        }
+      }
+    ]
+  },
+  "radio": {
+    "surprise": 80,
+    "laugh": 0,
+    "think": 90,
+    "level-up": 95,
+    "heavy": 15,
+    "old-files": 0
+  },
+  "update": {
+    "id": "release-both-feet-down",
+    "published": "2026-12-02T15:59:30-06:00",
+    "type": "New release",
+    "songId": "both-feet-down",
+    "variantId": "main",
+    "title": "Both Feet Down (to belong at all)",
+    "summary": "Mid-thirties, still got miles to go. A song about keeping your footing and deciding what it costs to fit in.",
+    "href": "/both-feet-down/",
+    "sharePath": "/updates/release-both-feet-down/",
+    "cta": "Play the song + read the lyrics",
+    "featured": true,
+    "cover": "/media/songs/2026/12/both-feet-down/cover.jpg",
+    "cardLines": [
+      "Both Feet",
+      "Down"
+    ],
+    "cardTag": "One clean morning, one promise kept",
+    "cardSummary": "Mid-thirties, still got miles to go. A song about keeping your footing and deciding what it costs to fit in.",
+    "badge": "New release",
+    "intent": "level-up"
+  },
+  "lyrics": {
+    "text": "[Chorus]\nI’m locked in, both feet down\nNo more circling the same old town\nI pass up the ones who pull me off track\nNo looking over my shoulder back\nMid-thirties, still got miles to go\nGot a steady hand and a hard-won soul\nI’m locked in, let the old ties fall\nI’m not losing myself to belong at all\n[Verse 2]\nI know the difference now: a quiet room\nAnd a crowded life that leaves no room to bloom\nIf your word means nothing when the pressure gets high\nI won’t keep a seat for you just to ask why\nI don’t need every voice to agree with the plan\nI’ve been small in a room; I know who I am\nOne clean morning, one promise kept\nThat’s how you build what you haven’t met yet\n[Pre-Chorus]\nI used to stay just to keep the peace\nNow I leave when the respect runs thin\nNo long speech, no second plea\nI choose the life I’m building in\n[Chorus]\nI’m locked in, both feet down\nNo more circling the same old town\nI pass up the ones who pull me off track\nNo looking over my shoulder back\nMid-thirties, still got miles to go\nGot a steady hand and a hard-won soul\nI’m locked in, let the old ties fall\nI’m not losing myself to belong at all\n[Bridge]\nIf the door shuts, let it close\nI won’t trade my ground for a familiar road\nI can wish you well and still walk away\nSome things get lighter when you stop making them stay\n[Final Chorus]\nI’m locked in, both feet down\nNo more circling the same old town\nI pass up the ones who pull me off track\nNo looking over my shoulder back\nMid-thirties, still got miles to go\nGot a steady hand and a hard-won soul\nI’m locked in, let the old ties fall\nI’m not losing myself to belong at all\n[Outro]\nBoth feet down, no turning back\nClear eyes forward, staying on track",
+    "snippet": "One clean morning, one promise kept",
+    "source": "artist-supplied",
+    "clipIds": [
+      "3ed9efc5-b5b7-43ab-ad72-5314c109f336"
+    ]
+  }
+}

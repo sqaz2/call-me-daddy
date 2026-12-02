@@ -1,6 +1,154 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "both-feet-down",
+    "title": "Both Feet Down (to belong at all)",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-02",
+    "description": "Mid-thirties, still got miles to go. A song about keeping your footing and deciding what it costs to fit in.",
+    "audio": "/media/songs/2026/12/both-feet-down/audio.mp3",
+    "cover": "/media/songs/2026/12/both-feet-down/cover.jpg",
+    "experience": "/both-feet-down/",
+    "shareUrl": "/both-feet-down/?version=main",
+    "kind": "Song",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "other",
+    "discoveryMoods": [
+      "motivational",
+      "reflective"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Full song",
+        "audio": "/media/songs/2026/12/both-feet-down/audio.mp3",
+        "cover": "/media/songs/2026/12/both-feet-down/cover.jpg",
+        "date": "2026-12-02",
+        "duration": 204.984,
+        "experience": "/both-feet-down/?version=main",
+        "shareUrl": "/both-feet-down/?version=main",
+        "analysis": {
+          "bpmEstimate": 143.6,
+          "tempoStatus": "estimated",
+          "keyEstimate": "A minor",
+          "keyStatus": "estimated",
+          "analyzedAt": "2026-12-02",
+          "sourceSha256": "25601c0cdb6aee5a28388d40aae814866dcc6af8a0e1bad35a5504fd3fabcec8",
+          "sourceBytes": 4579280,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "143.6",
+          "tempoAlternatives": [
+            71.8
+          ],
+          "tempoNote": "Primary tracker: 143.6 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 71.8 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: A minor, A major. 3/4 profile/method votes support A minor; 3/3 local windows agree. Local windows give the same tonal estimate."
+        }
+      }
+    ]
+  },
+  {
+    "id": "come-sit-here",
+    "title": "come sit here",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-02",
+    "description": "East Coast vowels, Alberta plates and a whole comeback ready to go. Then comes one raised eyebrow.",
+    "audio": "/media/songs/2026/12/come-sit-here/audio.mp3",
+    "cover": "/media/songs/2026/12/come-sit-here/cover.jpg",
+    "experience": "/come-sit-here/",
+    "shareUrl": "/come-sit-here/?version=main",
+    "kind": "Song",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "other",
+    "discoveryMoods": [
+      "playful",
+      "romantic"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Full song",
+        "audio": "/media/songs/2026/12/come-sit-here/audio.mp3",
+        "cover": "/media/songs/2026/12/come-sit-here/cover.jpg",
+        "date": "2026-12-02",
+        "duration": 175.584,
+        "experience": "/come-sit-here/?version=main",
+        "shareUrl": "/come-sit-here/?version=main",
+        "analysis": {
+          "bpmEstimate": 148,
+          "tempoStatus": "estimated",
+          "keyEstimate": "A-flat minor",
+          "keyStatus": "provisional",
+          "analyzedAt": "2026-12-02",
+          "sourceSha256": "98e7763ef501dd13e137841a94f9b152231c2d748b847c28488ba947ef213962",
+          "sourceBytes": 4222023,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "148.0",
+          "tempoAlternatives": [
+            74
+          ],
+          "tempoNote": "Primary tracker: 148.0 BPM; onset estimate: 152.0 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 74.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: D-flat minor, A-flat minor. 3/4 profile/method votes support A-flat minor; 0/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
+        }
+      }
+    ]
+  },
+  {
+    "id": "the-roads-were-bad",
+    "title": "The Roads Were Bad",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-02",
+    "description": "Red Deer after midnight, a detour past the last open sign and a track saved for the ride.",
+    "audio": "/media/songs/2026/12/the-roads-were-bad/audio.mp3",
+    "cover": "/media/songs/2026/12/the-roads-were-bad/cover.jpg",
+    "experience": "/the-roads-were-bad/",
+    "shareUrl": "/the-roads-were-bad/?version=main",
+    "kind": "Song",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "other",
+    "discoveryMoods": [
+      "cinematic",
+      "romantic",
+      "sensual"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Full song",
+        "audio": "/media/songs/2026/12/the-roads-were-bad/audio.mp3",
+        "cover": "/media/songs/2026/12/the-roads-were-bad/cover.jpg",
+        "date": "2026-12-02",
+        "duration": 198.84,
+        "experience": "/the-roads-were-bad/?version=main",
+        "shareUrl": "/the-roads-were-bad/?version=main",
+        "analysis": {
+          "bpmEstimate": 145.2,
+          "tempoStatus": "estimated",
+          "keyEstimate": "A minor",
+          "keyStatus": "estimated",
+          "analyzedAt": "2026-12-02",
+          "sourceSha256": "9a3107e171824d6e140350d0fbf2e4e9553df762daa01b270025bf7e3a01bf29",
+          "sourceBytes": 4424411,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "145.2",
+          "tempoAlternatives": [
+            72.6
+          ],
+          "tempoNote": "Primary tracker: 145.2 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 72.6 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: A minor. 4/4 profile/method votes support A minor; 3/3 local windows agree. Local windows give the same tonal estimate."
+        }
+      }
+    ]
+  },
+  {
     "id": "eternal-room",
     "title": "Eternal Room",
     "artist": "MusicSubject × Call Me Daddy",

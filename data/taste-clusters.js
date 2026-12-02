@@ -20,7 +20,7 @@
       label:'Cinematic Perspectives',
       bleed:'light',
       keywords:['cinematic','fictional','scene-study','perspective','rap'],
-      songIds:['cheap-to-inform','her-story']
+      songIds:['cheap-to-inform','her-story','the-roads-were-bad']
     },
     {
       id:'melancholy-heavy',
@@ -45,7 +45,7 @@
         'everybody-thinks-theyre-hot','big-dick-willy','running-a-monopoly','anti-generative-ai-diss','back-to-sticks','the-musician-police','one-million-dollars',
         'ashes-in-eastwood','side-chick-finder','concrete-under-evergreens','canadian-crop-dusting','superstore-effect','set-a-table-for-two','namaste-hamster',
         'funhouse-meltdown','armando','did-armando-die-after-you-held-his-beer','id-pick-you-first',
-        'twas-the-tism-mlord','where-the-bad-girls-at','youtube-W47ebCMfrBI'
+        'twas-the-tism-mlord','where-the-bad-girls-at','youtube-W47ebCMfrBI','come-sit-here'
       ]
     },
     {
@@ -64,7 +64,7 @@
       bleed:'light',
       keywords:['level-up','anthem','keep-moving','brick','power'],
       songIds:[
-        'calculated-grind',
+        'calculated-grind','both-feet-down',
         'keep-building-your-future','level-up','keep-moving','one-brick','find-your-people','hard-earned-light',
         'power-moves-only','stomp-clamp','8-walmart-parking-lot','since-before-youtube','times-are-coming'
       ]

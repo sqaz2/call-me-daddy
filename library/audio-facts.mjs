@@ -938,5 +938,26 @@ export const AUDIO_FACTS = {
     "sampleRate": 48000,
     "channels": 2,
     "bytes": 4223593
+  },
+  "/media/songs/2026/12/both-feet-down/audio.mp3": {
+    "seconds": 204.98,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 4579280
+  },
+  "/media/songs/2026/12/come-sit-here/audio.mp3": {
+    "seconds": 175.58,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 4222023
+  },
+  "/media/songs/2026/12/the-roads-were-bad/audio.mp3": {
+    "seconds": 198.84,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 4424411
   }
 };
