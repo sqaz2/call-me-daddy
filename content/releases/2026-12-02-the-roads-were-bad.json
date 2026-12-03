@@ -9,7 +9,7 @@
     "date": "2026-12-02",
     "description": "Red Deer after midnight, a detour past the last open sign and a track saved for the ride.",
     "audio": "/media/songs/2026/12/the-roads-were-bad/audio.mp3",
-    "cover": "/media/songs/2026/12/the-roads-were-bad/cover.jpg",
+    "cover": "/media/songs/2026/12/the-roads-were-bad/artwork-square.jpg",
     "experience": "/the-roads-were-bad/",
     "shareUrl": "/the-roads-were-bad/?version=main",
     "kind": "Song",
@@ -26,7 +26,7 @@
         "id": "main",
         "label": "Full song",
         "audio": "/media/songs/2026/12/the-roads-were-bad/audio.mp3",
-        "cover": "/media/songs/2026/12/the-roads-were-bad/cover.jpg",
+        "cover": "/media/songs/2026/12/the-roads-were-bad/artwork-square.jpg",
         "date": "2026-12-02",
         "duration": 198.84,
         "experience": "/the-roads-were-bad/?version=main",
@@ -37,8 +37,8 @@
           "keyEstimate": "A minor",
           "keyStatus": "estimated",
           "analyzedAt": "2026-12-02",
-          "sourceSha256": "9a3107e171824d6e140350d0fbf2e4e9553df762daa01b270025bf7e3a01bf29",
-          "sourceBytes": 4424411,
+          "sourceSha256": "f69b39c33c420c3ac3da95f55337ab7d95df696a2b8885a20cf30a7d9a386d3c",
+          "sourceBytes": 4868215,
           "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
           "bpmRange": "145.2",
           "tempoAlternatives": [
@@ -70,7 +70,7 @@
     "sharePath": "/updates/release-the-roads-were-bad/",
     "cta": "Play the song + read the lyrics",
     "featured": true,
-    "cover": "/media/songs/2026/12/the-roads-were-bad/cover.jpg",
+    "cover": "/media/songs/2026/12/the-roads-were-bad/artwork-square.jpg",
     "cardLines": [
       "The Roads",
       "Were Bad"
