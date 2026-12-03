@@ -119,17 +119,17 @@
   margin-top: 8px;
 }
 
-.december-release .december-artwork {
-  border-top: 0;
+.december-release #artwork {
+  scroll-margin-top: 96px;
 }
 
-.december-artwork img {
-  display: block;
-  width: min(100%, 500px);
-  height: auto;
-  margin-inline: auto;
-  border: 1px solid var(--line);
-  border-radius: 4px;
+.december-release .release-cover img {
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+.december-release .release-play-badge {
+  position: static;
 }
 
 .december-release #releaseLyrics {
