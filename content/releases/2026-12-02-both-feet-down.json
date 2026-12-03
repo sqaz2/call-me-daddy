@@ -9,7 +9,7 @@
     "date": "2026-12-02",
     "description": "Mid-thirties, still got miles to go. A song about keeping your footing and deciding what it costs to fit in.",
     "audio": "/media/songs/2026/12/both-feet-down/audio.mp3",
-    "cover": "/media/songs/2026/12/both-feet-down/cover.jpg",
+    "cover": "/media/songs/2026/12/both-feet-down/artwork-square.jpg",
     "experience": "/both-feet-down/",
     "shareUrl": "/both-feet-down/?version=main",
     "kind": "Song",
@@ -25,7 +25,7 @@
         "id": "main",
         "label": "Full song",
         "audio": "/media/songs/2026/12/both-feet-down/audio.mp3",
-        "cover": "/media/songs/2026/12/both-feet-down/cover.jpg",
+        "cover": "/media/songs/2026/12/both-feet-down/artwork-square.jpg",
         "date": "2026-12-02",
         "duration": 204.984,
         "experience": "/both-feet-down/?version=main",
@@ -36,8 +36,8 @@
           "keyEstimate": "A minor",
           "keyStatus": "estimated",
           "analyzedAt": "2026-12-02",
-          "sourceSha256": "25601c0cdb6aee5a28388d40aae814866dcc6af8a0e1bad35a5504fd3fabcec8",
-          "sourceBytes": 4579280,
+          "sourceSha256": "73c62b5ccd9874398089f893a888fd17e150e4ef70791bee91590533dec58339",
+          "sourceBytes": 5055545,
           "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
           "bpmRange": "143.6",
           "tempoAlternatives": [
@@ -69,7 +69,7 @@
     "sharePath": "/updates/release-both-feet-down/",
     "cta": "Play the song + read the lyrics",
     "featured": true,
-    "cover": "/media/songs/2026/12/both-feet-down/cover.jpg",
+    "cover": "/media/songs/2026/12/both-feet-down/artwork-square.jpg",
     "cardLines": [
       "Both Feet",
       "Down"

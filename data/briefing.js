@@ -19,7 +19,7 @@ window.CMD_BRIEFING = {
       "sharePath": "/updates/release-both-feet-down/",
       "cta": "Play the song + read the lyrics",
       "featured": true,
-      "cover": "/media/songs/2026/12/both-feet-down/cover.jpg",
+      "cover": "/media/songs/2026/12/both-feet-down/artwork-square.jpg",
       "cardLines": [
         "Both Feet",
         "Down"
@@ -42,7 +42,7 @@ window.CMD_BRIEFING = {
       "sharePath": "/updates/release-come-sit-here/",
       "cta": "Play the song + read the lyrics",
       "featured": true,
-      "cover": "/media/songs/2026/12/come-sit-here/cover.jpg",
+      "cover": "/media/songs/2026/12/come-sit-here/artwork-square.jpg",
       "cardLines": [
         "come sit",
         "here"
@@ -65,7 +65,7 @@ window.CMD_BRIEFING = {
       "sharePath": "/updates/release-the-roads-were-bad/",
       "cta": "Play the song + read the lyrics",
       "featured": true,
-      "cover": "/media/songs/2026/12/the-roads-were-bad/cover.jpg",
+      "cover": "/media/songs/2026/12/the-roads-were-bad/artwork-square.jpg",
       "cardLines": [
         "The Roads",
         "Were Bad"
