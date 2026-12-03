@@ -228,3 +228,19 @@ test('readiness is public and revision-specific; new releases resolve without re
   assert.equal((await liveRegistry(async () => { throw new Error('offline'); })).revision, data.revision);
   assert.equal((await liveRegistry(async () => new Response(JSON.stringify({ ...updated, rows: [{ number: 1, slot: 1, target: '//evil.example/' }] })))).revision, data.revision);
 });
+
+test('the December rename keeps link 79, former bookmarks and the separate October recording', async () => {
+  const renamed = data.rows.find(row => row.number === 79);
+  assert.equal(renamed.songId, 'roast-me-gentle');
+  assert.equal(renamed.title, 'Roast Me Gentle');
+  assert.equal(data.rows.find(row => row.number === 68).songId, 'come-sit-here-with-me');
+  for (const [oldPath, destination] of [
+    ['/come-sit-here/?t=32', '/roast-me-gentle/?t=32'],
+    ['/media/songs/2026/12/come-sit-here/audio.mp3', renamed.audio],
+    ['/come%20sit%20here.mp3', '/Roast%20Me%20Gentle.mp3'],
+    ['/music/?song=come-sit-here', '/music/?song=roast-me-gentle&version=main']
+  ]) {
+    const response = await mainWorker.fetch(new Request(data.origin + oldPath), {});
+    assert.equal(response.headers.get('location'), data.origin + destination);
+  }
+});

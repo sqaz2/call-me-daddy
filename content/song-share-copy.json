@@ -769,14 +769,14 @@
         "content/releases/2026-10-19-her-story.json"
       ]
     },
-    "come-sit-here": {
+    "roast-me-gentle": {
       "headline": "Roast me gently, make it look easy",
-      "text": "East Coast vowels, Alberta plates. I had a comeback ready and one raised eyebrow took it right out of me. Play come sit here and read the lyrics.",
+      "text": "East Coast vowels, Alberta plates. I had a comeback ready and one raised eyebrow took it right out of me. Play Roast Me Gentle and read the lyrics.",
       "description": "East Coast vowels, Alberta plates and a whole comeback ready to go. Then comes one raised eyebrow.",
       "sources": [
-        "content/releases/2026-12-02-come-sit-here.json",
-        "media/songs/2026/12/come-sit-here/audio.mp3",
-        "come-sit-here/index.html"
+        "content/releases/2026-12-02-roast-me-gentle.json",
+        "media/songs/2026/12/roast-me-gentle/roast-me-gentle.mp3",
+        "roast-me-gentle/index.html"
       ]
     }
   }
