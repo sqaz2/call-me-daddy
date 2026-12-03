@@ -31,21 +31,21 @@ window.CMD_BRIEFING = {
       "featuredOrder": 0.002040816326530612
     },
     {
-      "id": "release-come-sit-here",
+      "id": "release-roast-me-gentle",
       "published": "2026-12-02T15:59:30-06:00",
       "type": "New release",
-      "songId": "come-sit-here",
+      "songId": "roast-me-gentle",
       "variantId": "main",
-      "title": "come sit here",
+      "title": "Roast Me Gentle",
       "summary": "East Coast vowels, Alberta plates and a whole comeback ready to go. Then comes one raised eyebrow.",
-      "href": "/come-sit-here/",
-      "sharePath": "/updates/release-come-sit-here/",
+      "href": "/roast-me-gentle/",
+      "sharePath": "/updates/release-roast-me-gentle/",
       "cta": "Play the song + read the lyrics",
       "featured": true,
-      "cover": "/media/songs/2026/12/come-sit-here/artwork-square.jpg",
+      "cover": "/media/songs/2026/12/roast-me-gentle/artwork-square.jpg",
       "cardLines": [
-        "come sit",
-        "here"
+        "Roast Me",
+        "Gentle"
       ],
       "cardTag": "Roast me gently, make it look easy",
       "cardSummary": "East Coast vowels, Alberta plates and a whole comeback ready to go. Then comes one raised eyebrow.",

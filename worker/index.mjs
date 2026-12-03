@@ -2,6 +2,20 @@ import {SONG_REDIRECTS} from '../data/song-identities.mjs';
 import { handleShortLink } from './short-links.mjs';
 import { handleStarMuffMedia } from './starmuff.mjs';
 
+const renamedReleasePaths = new Map([
+  ['/come-sit-here', '/roast-me-gentle/'],
+  ['/come-sit-here/', '/roast-me-gentle/'],
+  ['/come-sit-here/index.html', '/roast-me-gentle/'],
+  ['/updates/release-come-sit-here', '/updates/release-roast-me-gentle/'],
+  ['/updates/release-come-sit-here/', '/updates/release-roast-me-gentle/'],
+  ['/updates/release-come-sit-here/index.html', '/updates/release-roast-me-gentle/'],
+  ['/come%20sit%20here.mp3', '/Roast%20Me%20Gentle.mp3'],
+  ['/media/songs/2026/12/come-sit-here/audio.mp3', '/media/songs/2026/12/roast-me-gentle/roast-me-gentle.mp3'],
+  ['/media/songs/2026/12/come-sit-here/cover.jpg', '/media/songs/2026/12/roast-me-gentle/cover.jpg'],
+  ['/media/songs/2026/12/come-sit-here/artwork-square.jpg', '/media/songs/2026/12/roast-me-gentle/artwork-square.jpg'],
+  ['/media/songs/2026/12/come-sit-here/promo-artwork.jpg', '/media/songs/2026/12/roast-me-gentle/promo-artwork.jpg'],
+]);
+
 const RANGEABLE_MEDIA = /\.(?:aac|flac|m4a|mp3|mp4|ogg|wav|webm)$/i;
 
 const withStreamingHeaders = response => {
@@ -172,6 +186,11 @@ export async function handleRequest(request, env) {
   // The /music* route also matches /musical. Leave those unrelated paths at
   // their existing origin instead of serving this site's assets on satans.loan.
   if (url.hostname === 'satans.loan') return fetch(request);
+  const renamedPath = renamedReleasePaths.get(url.pathname);
+  if (renamedPath && ['GET', 'HEAD'].includes(request.method)) {
+    url.pathname = renamedPath;
+    return Response.redirect(url.href, 301);
+  }
   const oldId=url.searchParams.get('song'),redirect=Object.hasOwn(SONG_REDIRECTS,oldId)?SONG_REDIRECTS[oldId]:null;
   if(redirect&&['GET','HEAD'].includes(request.method)){url.searchParams.set('song',redirect.songId);url.searchParams.set('version',redirect.variantId);return Response.redirect(url.href,302);}
   const starMuff = await handleStarMuffMedia(request, env);

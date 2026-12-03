@@ -129,7 +129,7 @@ Object.assign(window.CMD_RADIO_CONFIG.profiles, {
     "heavy": 15,
     "old-files": 0
   },
-  "come-sit-here": {
+  "roast-me-gentle": {
     "surprise": 85,
     "laugh": 70,
     "think": 45,
