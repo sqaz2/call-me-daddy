@@ -61,7 +61,13 @@
   max-width: 40ch;
 }
 
-.december-lyrics-link,
+.december-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.december-jump-links a,
 .december-release .release-story-link {
   display: inline-flex;
   align-items: center;
@@ -111,6 +117,19 @@
 
 .december-release .release-story-link {
   margin-top: 8px;
+}
+
+.december-release .december-artwork {
+  border-top: 0;
+}
+
+.december-artwork img {
+  display: block;
+  width: min(100%, 500px);
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
 }
 
 .december-release #releaseLyrics {
