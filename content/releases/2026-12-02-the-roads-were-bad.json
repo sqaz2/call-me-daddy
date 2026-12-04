@@ -46,7 +46,8 @@
           ],
           "tempoNote": "Primary tracker: 145.2 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 72.6 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
           "keyNote": "Global candidates: A minor. 4/4 profile/method votes support A minor; 3/3 local windows agree. Local windows give the same tonal estimate."
-        }
+        },
+        "genre": "Alternative rock"
       }
     ]
   },
@@ -86,6 +87,7 @@
     "source": "artist-supplied",
     "clipIds": [
       "6a9bb454-1489-4636-b365-8654adf02fd0"
-    ]
+    ],
+    "sunoUrl": "https://suno.com/song/6a9bb454-1489-4636-b365-8654adf02fd0"
   }
 }

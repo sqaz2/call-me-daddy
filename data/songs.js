@@ -1,6 +1,62 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "time-after-time",
+    "title": "Time After Time",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-03",
+    "aliases": [
+      "What We Got Is Time",
+      "What We Got Is Time 2014 special 2026 remix"
+    ],
+    "description": "Originally written in 2014. Reimagined in 2026. A song about enjoying the moment without rushing it.",
+    "lineage": "Originally written in 2014. Reimagined in 2026.",
+    "audio": "/media/songs/2026/12/time-after-time/audio.mp3",
+    "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
+    "experience": "/time-after-time/",
+    "shareUrl": "/time-after-time/?version=main",
+    "kind": "Song",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "hiphop",
+    "variants": [
+      {
+        "id": "main",
+        "label": "2026 remix",
+        "audio": "/media/songs/2026/12/time-after-time/audio.mp3",
+        "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
+        "date": "2026-12-03",
+        "experience": "/time-after-time/?version=main",
+        "shareUrl": "/time-after-time/?version=main",
+        "genre": "Hip-hop",
+        "duration": 158.832,
+        "analysis": {
+          "bpmEstimate": 91,
+          "tempoStatus": "estimated",
+          "keyEstimate": "A minor",
+          "keyStatus": "provisional",
+          "analyzedAt": "2026-12-03",
+          "sourceSha256": "afdcc447281b7d3ee9fb23d3f0c756485ef2245669a2a4e07ee2d3de7427464d",
+          "sourceBytes": 4140706,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "91.0",
+          "tempoAlternatives": [
+            45.5,
+            182
+          ],
+          "tempoNote": "Primary tracker: 91.0 BPM; onset estimate: 92.3 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 45.5, 182.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: A minor, C major, E minor. 2/4 profile/method votes support A minor; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
+        }
+      }
+    ],
+    "discoveryMoods": [
+      "relaxed",
+      "romantic"
+    ]
+  },
+  {
     "id": "both-feet-down",
     "title": "Both Feet Down (to belong at all)",
     "artist": "MusicSubject × Call Me Daddy",
@@ -15,7 +71,7 @@ window.CMD_SONGS = [
     "kind": "Song",
     "shareToExperience": true,
     "shareCategory": "music",
-    "shareGenre": "other",
+    "shareGenre": "hiphop",
     "discoveryMoods": [
       "motivational",
       "reflective"
@@ -45,7 +101,8 @@ window.CMD_SONGS = [
           ],
           "tempoNote": "Primary tracker: 143.6 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 71.8 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
           "keyNote": "Global candidates: A minor, A major. 3/4 profile/method votes support A minor; 3/3 local windows agree. Local windows give the same tonal estimate."
-        }
+        },
+        "genre": "Hip-hop"
       }
     ]
   },
@@ -64,7 +121,7 @@ window.CMD_SONGS = [
     "kind": "Song",
     "shareToExperience": true,
     "shareCategory": "music",
-    "shareGenre": "other",
+    "shareGenre": "hiphop",
     "discoveryMoods": [
       "playful",
       "romantic"
@@ -94,7 +151,8 @@ window.CMD_SONGS = [
           ],
           "tempoNote": "Primary tracker: 148.0 BPM; onset estimate: 152.0 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 74.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
           "keyNote": "Global candidates: D-flat minor, A-flat minor. 3/4 profile/method votes support A-flat minor; 0/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
-        }
+        },
+        "genre": "Alternative hip-hop / pop-rock"
       }
     ]
   },
@@ -144,7 +202,8 @@ window.CMD_SONGS = [
           ],
           "tempoNote": "Primary tracker: 145.2 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 72.6 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
           "keyNote": "Global candidates: A minor. 4/4 profile/method votes support A minor; 3/3 local windows agree. Local windows give the same tonal estimate."
-        }
+        },
+        "genre": "Alternative rock"
       }
     ]
   },

@@ -959,5 +959,12 @@ export const AUDIO_FACTS = {
     "sampleRate": 48000,
     "channels": 2,
     "bytes": 4868215
+  },
+  "/media/songs/2026/12/time-after-time/audio.mp3": {
+    "seconds": 158.83,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 4140706
   }
 };

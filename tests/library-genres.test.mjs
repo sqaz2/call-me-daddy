@@ -24,7 +24,11 @@ test('45 newly classified recordings have an exact MP3-to-source match',()=>{
   assert.ok(entry.genres.every(id=>t.genres.includes(id)));assert.ok(t.genreKnown);assert.ok(t.genreSourceUrl);
  }
  const unclassified=catalog.flatMap(s=>s.tracks).filter(t=>!t.genreKnown).map(t=>t.songId).sort();
- assert.deepEqual(unclassified,['both-feet-down','roast-me-gentle','the-roads-were-bad']);
+ assert.deepEqual(unclassified,[]);
+ for(const [songId,styles] of [
+  ['both-feet-down',['hiphop']],['roast-me-gentle',['hiphop','rock','pop']],
+  ['the-roads-were-bad',['rock']],['time-after-time',['hiphop']]
+ ])for(const style of styles)assert.ok(track(songId,'main').genres.includes(style),songId+' '+style);
 });
 test('rap, techno, dubstep and house are searchable alongside lyrical moods',()=>{
  for(const [q,id] of [['techno','friction-the-what'],['rap','live-it-right'],['dubstep vulnerable','come-sit-here-with-me'],['winning dubstep','power-moves-only'],['bass house comedy','side-chick-finder'],['boom bap','find-your-people']])assert.ok(filterCatalog(catalog,{q}).some(s=>s.id===id),q);

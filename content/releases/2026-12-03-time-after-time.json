@@ -20,7 +20,7 @@
     "kind": "Song",
     "shareToExperience": true,
     "shareCategory": "music",
-    "shareGenre": "other",
+    "shareGenre": "hiphop",
     "variants": [
       {
         "id": "main",
@@ -29,8 +29,31 @@
         "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
         "date": "2026-12-03",
         "experience": "/time-after-time/?version=main",
-        "shareUrl": "/time-after-time/?version=main"
+        "shareUrl": "/time-after-time/?version=main",
+        "genre": "Hip-hop",
+        "duration": 158.832,
+        "analysis": {
+          "bpmEstimate": 91.0,
+          "tempoStatus": "estimated",
+          "keyEstimate": "A minor",
+          "keyStatus": "provisional",
+          "analyzedAt": "2026-12-03",
+          "sourceSha256": "afdcc447281b7d3ee9fb23d3f0c756485ef2245669a2a4e07ee2d3de7427464d",
+          "sourceBytes": 4140706,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "91.0",
+          "tempoAlternatives": [
+            45.5,
+            182.0
+          ],
+          "tempoNote": "Primary tracker: 91.0 BPM; onset estimate: 92.3 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 45.5, 182.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: A minor, C major, E minor. 2/4 profile/method votes support A minor; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
+        }
       }
+    ],
+    "discoveryMoods": [
+      "relaxed",
+      "romantic"
     ]
   },
   "radio": {

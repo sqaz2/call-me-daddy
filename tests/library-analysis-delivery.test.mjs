@@ -52,7 +52,7 @@ test('shortlist exports and enquiries carry delivery needs without implying avai
 
 test('every playable recording has its own analysis; external links receive none',()=>{
  const all=buildLibraryCatalog(loadCatalog(),STARMUFF_TRACKS).flatMap(s=>s.tracks),local=all.filter(t=>t.audio&&!t.external),external=all.filter(t=>t.external);
- assert.equal(local.length,187);
+ assert.equal(local.length,188);
  assert.equal(external.length,3);
  assert.equal(Object.keys(RECORDING_ANALYSIS).length,174);
  const audit=JSON.parse(fs.readFileSync('content/sources/library-audio-analysis-2026-10-24.json'));
