@@ -778,6 +778,16 @@
         "media/songs/2026/12/roast-me-gentle/roast-me-gentle.mp3",
         "roast-me-gentle/index.html"
       ]
+    },
+    "time-after-time": {
+      "headline": "What we got is time.",
+      "text": "What we got is time. A poem first published in 2014 gets a new recording in 2026. Open Time After Time for the song, lyrics and original poem.",
+      "description": "Originally written in 2014. Reimagined in 2026. A song about enjoying the moment without rushing it.",
+      "sources": [
+        "content/releases/2026-12-03-time-after-time.json",
+        "media/songs/2026/12/time-after-time/audio.mp3",
+        "time-after-time/index.html"
+      ]
     }
   }
 }

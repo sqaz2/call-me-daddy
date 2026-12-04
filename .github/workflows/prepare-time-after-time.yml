@@ -1,0 +1,30 @@
+name: Prepare Time After Time release
+on:
+  push:
+    branches: [release/time-after-time-2026]
+    paths: ['.github/workflows/prepare-time-after-time.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Synchronize and validate release
+        run: |
+          node scripts/sync-releases.mjs
+          node scripts/sync-releases.mjs --check
+          node scripts/build-song-social.mjs
+          node scripts/measure-library-audio.mjs
+          node --test tests/playback-sync.test.js tests/release-workflow.test.mjs tests/song-links.test.mjs tests/music-library.test.mjs
+      - name: Commit generated release files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git add updates/release-time-after-time/index.html
+          git diff --cached --quiet || git commit -m "Synchronize Time After Time release"
+          git push origin HEAD:release/time-after-time-2026
