@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "song": {
+    "id": "time-after-time",
+    "title": "Time After Time",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-03",
+    "aliases": [
+      "What We Got Is Time",
+      "What We Got Is Time 2014 special 2026 remix"
+    ],
+    "description": "Originally written in 2014. Reimagined in 2026. A song about enjoying the moment without rushing it.",
+    "lineage": "Originally written in 2014. Reimagined in 2026.",
+    "audio": "/media/songs/2026/12/time-after-time/audio.mp3",
+    "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
+    "experience": "/time-after-time/",
+    "shareUrl": "/time-after-time/?version=main",
+    "kind": "Song",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "hiphop",
+    "variants": [
+      {
+        "id": "main",
+        "label": "2026 remix",
+        "audio": "/media/songs/2026/12/time-after-time/audio.mp3",
+        "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
+        "date": "2026-12-03",
+        "experience": "/time-after-time/?version=main",
+        "shareUrl": "/time-after-time/?version=main",
+        "genre": "Hip-hop",
+        "duration": 158.832,
+        "analysis": {
+          "bpmEstimate": 91.0,
+          "tempoStatus": "estimated",
+          "keyEstimate": "A minor",
+          "keyStatus": "provisional",
+          "analyzedAt": "2026-12-03",
+          "sourceSha256": "afdcc447281b7d3ee9fb23d3f0c756485ef2245669a2a4e07ee2d3de7427464d",
+          "sourceBytes": 4140706,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "91.0",
+          "tempoAlternatives": [
+            45.5,
+            182.0
+          ],
+          "tempoNote": "Primary tracker: 91.0 BPM; onset estimate: 92.3 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 45.5, 182.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: A minor, C major, E minor. 2/4 profile/method votes support A minor; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
+        }
+      }
+    ],
+    "discoveryMoods": [
+      "relaxed",
+      "romantic"
+    ]
+  },
+  "radio": {
+    "surprise": 80,
+    "laugh": 0,
+    "think": 65,
+    "level-up": 20,
+    "heavy": 0,
+    "old-files": 95
+  },
+  "update": {
+    "id": "release-time-after-time",
+    "published": "2026-12-03T20:21:35-07:00",
+    "type": "New release",
+    "songId": "time-after-time",
+    "variantId": "main",
+    "title": "Time After Time",
+    "summary": "Originally written in 2014. Reimagined in 2026. A song about enjoying the moment without rushing it.",
+    "href": "/time-after-time/",
+    "sharePath": "/updates/release-time-after-time/",
+    "cta": "Play the song + read the lyrics",
+    "featured": true,
+    "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
+    "cardLines": [
+      "Time After",
+      "Time"
+    ],
+    "cardTag": "2014 → 2026",
+    "cardSummary": "Originally written in 2014. Reimagined in 2026. A song about enjoying the moment without rushing it.",
+    "badge": "New release",
+    "intent": "old-files"
+  },
+  "lyrics": {
+    "text": "[Verse 1]\nI'm not tryna be unauthentic\nI'm just trying to stay cool (x4)\nRhymes with mean and sweet like cherries\nChocolate whipping and titties girl\n[Chorus]\nI love when I make you smile\nThat wordless cool just goes with the flow\nGood vibrations time is patient\nIt's cool so just go with the flow\n[Verse 2]\nI'm loving mother nature\nJust sip fine berry wine\nDon't kill my vibe and you'll rhyme time after time\nBe mystified\n[Chorus]\nLet me guide you on this journey\nLet us not rush because\nBecause you and i we're in no hurry\nAnd what we got is time time time\nYou and i we're in no hurry\nWhat we got is time time time\n[Verse 3]\nI'm not tryna be unauthentic\nI'm just trying to stay cool\nRhymes with mean and sweet like cherries\nChocolate whipping and titties girl\n[Chorus]\nI love when I make you smile\nThat wordless cool just goes with the flow\nGood vibrations time is patient\nIt's cool so just go with the flow\nI'm loving mother nature\nJust sip fine berry wine\nDon't kill my vibe when you're rhyme time after time\nBe mystified\nLet me guide you on this journey\nLet us not rush because\nBecause you and i we're in no hurry\nAnd what we got is time time time\nYou and i we're in no hurry\nWhat we got is time time time",
+    "snippet": "And what we got is time time time",
+    "sunoUrl": "https://suno.com/song/02feb17c-3dad-4faf-85a1-e626b70f9a64",
+    "clipIds": [
+      "02feb17c-3dad-4faf-85a1-e626b70f9a64"
+    ]
+  }
+}

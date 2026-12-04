@@ -15,7 +15,7 @@
     "kind": "Song",
     "shareToExperience": true,
     "shareCategory": "music",
-    "shareGenre": "other",
+    "shareGenre": "hiphop",
     "discoveryMoods": [
       "motivational",
       "reflective"
@@ -45,7 +45,8 @@
           ],
           "tempoNote": "Primary tracker: 143.6 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 71.8 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
           "keyNote": "Global candidates: A minor, A major. 3/4 profile/method votes support A minor; 3/3 local windows agree. Local windows give the same tonal estimate."
-        }
+        },
+        "genre": "Hip-hop"
       }
     ]
   },
@@ -85,6 +86,7 @@
     "source": "artist-supplied",
     "clipIds": [
       "3ed9efc5-b5b7-43ab-ad72-5314c109f336"
-    ]
+    ],
+    "sunoUrl": "https://suno.com/song/3ed9efc5-b5b7-43ab-ad72-5314c109f336"
   }
 }

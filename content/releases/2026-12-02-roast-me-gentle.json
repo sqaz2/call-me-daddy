@@ -15,7 +15,7 @@
     "kind": "Song",
     "shareToExperience": true,
     "shareCategory": "music",
-    "shareGenre": "other",
+    "shareGenre": "hiphop",
     "discoveryMoods": [
       "playful",
       "romantic"
@@ -45,7 +45,8 @@
           ],
           "tempoNote": "Primary tracker: 148.0 BPM; onset estimate: 152.0 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 74.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
           "keyNote": "Global candidates: D-flat minor, A-flat minor. 3/4 profile/method votes support A-flat minor; 0/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
-        }
+        },
+        "genre": "Alternative hip-hop / pop-rock"
       }
     ]
   },
@@ -85,6 +86,7 @@
     "source": "artist-supplied",
     "clipIds": [
       "c7ccc9a1-a4bc-4a15-bb9c-312dadfad0c7"
-    ]
+    ],
+    "sunoUrl": "https://suno.com/song/c7ccc9a1-a4bc-4a15-bb9c-312dadfad0c7"
   }
 }

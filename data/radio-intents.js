@@ -121,6 +121,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "time-after-time": {
+    "surprise": 80,
+    "laugh": 0,
+    "think": 65,
+    "level-up": 20,
+    "heavy": 0,
+    "old-files": 95
+  },
   "both-feet-down": {
     "surprise": 80,
     "laugh": 0,
