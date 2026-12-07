@@ -60,6 +60,7 @@
     'calculated-grind':'light',
     'both-feet-down':'light',
     'roast-me-gentle':'light',
+    'crazy-2026':'light',
     'time-after-time':'light',
     'keep-building-your-future':'light',
     'everybody-thinks-theyre-hot':'light',

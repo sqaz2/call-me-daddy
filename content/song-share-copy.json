@@ -788,6 +788,17 @@
         "media/songs/2026/12/time-after-time/audio.mp3",
         "time-after-time/index.html"
       ]
+    },
+    "crazy-2026": {
+      "headline": "When your third “damn, that’s crazy” buys you the whole story again.",
+      "text": "How many “damn, that’s crazy”s do you get before you can leave? I made it to three and got “wait, let me start over.”\n\nPlay Crazy 2026 and see how long you can look at the cover before you blink.",
+      "description": "A wide-eyed portrait, a disappearing cloud of smoke, and the third “damn, that’s crazy.” Play Strain Can See Me (Remastered) and read the lyrics.",
+      "sources": [
+        "content/releases/2026-12-07-crazy-2026.json",
+        "crazy-2026/index.html",
+        "media/songs/2026/12/crazy-2026/meme.jpg",
+        "media/songs/2026/12/crazy-2026/remastered.mp3"
+      ]
     }
   }
 }

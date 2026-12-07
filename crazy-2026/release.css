@@ -1,0 +1,105 @@
+.song-release.crazy {
+  --paper: #211e1d;
+  --muted: #5d554e;
+  --accent: #6c2d44;
+  --line: #c8b9a7;
+  --surface: #efe5d5;
+  color: var(--paper);
+  background: #f7f1e6;
+}
+.crazy .topbar {background: #f7f1e6f7}
+.crazy .nav, .crazy .footer-inner {width: min(1080px,calc(100% - 40px))}
+.crazy .release-shell {max-width: 1080px; padding-top: clamp(26px,5vw,66px)}
+.crazy .release-hero {grid-template-columns: 1.17fr .83fr; gap: clamp(28px,5vw,72px)}
+.crazy .edition, .crazy .jump, .crazy .release-play-badge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.crazy .edition {
+  gap: 4px 14px;
+  margin: 0 0 22px;
+  color: var(--muted);
+  font: 700 .73rem/1.4 ui-monospace,monospace;
+}
+.crazy .edition time {color: var(--accent)}
+.crazy .release-intro h1 {
+  margin: 0;
+  font: 900 clamp(5.8rem,10.5vw,9.2rem)/.84 Arial,Helvetica,sans-serif;
+  letter-spacing: -.09em;
+}
+.crazy h1 i {
+  display: block;
+  color: var(--accent);
+  font: italic 500 .83em/.92 Georgia,serif;
+  letter-spacing: -.095em;
+}
+.crazy .recording-title {margin: 24px 0 0; font-size: clamp(1.1rem,1.8vw,1.4rem); font-weight: 700; letter-spacing: -.025em}
+.crazy .recording-title small {font-weight: 400; color: var(--muted)}
+.crazy .standfirst {max-width: 30ch; margin: 22px 0 13px; font: clamp(1.12rem,2.2vw,1.55rem)/1.38 Georgia,serif}
+.crazy .jump {gap: 0 22px}
+.crazy .jump a, .crazy .inline-link, .crazy summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: .88rem;
+}
+.crazy .release-stage {max-width: 382px}
+.crazy .release-cover {
+  max-width: none;
+  border: 1px solid #24211e;
+  border-radius: 2px;
+  box-shadow: 5px 5px 0 #d8c6b3;
+}
+.crazy .release-cover img {aspect-ratio: 3/4; object-fit: contain}
+.crazy .release-play-badge {
+  position: static;
+  justify-content: flex-start;
+  gap: 12px;
+  border: 0;
+  border-radius: 0;
+  color: white;
+  background: #34242d;
+  min-height: 50px;
+  padding: 12px 16px;
+}
+.crazy .release-cover:hover .release-play-badge, .crazy .release-cover:focus-visible .release-play-badge {background: #602c42}
+.crazy #releaseDuration {margin-inline-start: auto; font: .85rem ui-monospace,monospace}
+.crazy .release-status {min-height: 1.4em; margin: 12px 0 0; font-size: .78rem}
+.crazy .sleeve, .crazy .words, .crazy .send {
+  display: grid;
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  gap: clamp(20px,6vw,70px);
+  padding: clamp(30px,5vw,60px) 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 90px;
+}
+.crazy h2 {margin: 0; font: 700 clamp(2rem,4vw,3.5rem)/1.03 Georgia,serif; letter-spacing: -.055em}
+.crazy h2 em {color: var(--accent)}
+.crazy .sleeve p {max-width: 52ch; margin: 0 0 12px}
+.crazy summary {display: list-item; align-content: center; cursor: pointer}
+.crazy .portrait-proof img {display: block; width: min(260px,100%); height: auto; margin: 6px 0 10px}
+.crazy .words blockquote {margin: 0 0 20px; color: var(--accent); font: italic clamp(1.6rem,3.5vw,2.9rem)/1.04 Georgia,serif; letter-spacing: -.04em}
+.crazy .words pre {color: var(--paper); white-space: pre-wrap; overflow-wrap: anywhere}
+.crazy .inline-link {margin: 2px 0}
+.crazy .share-label {display: none}
+.crazy .share-btn {background: var(--surface); color: var(--paper)}
+.crazy .footer {background: #2c2326; color: #f7f1e6}
+.crazy .footer a {color: #f7f1e6}
+.crazy :focus-visible {outline: 3px solid #a54269; outline-offset: 3px}
+@media (max-width: 720px) {
+  .crazy .nav {min-height: 52px; height: 52px}
+  .crazy .release-hero {grid-template-columns: 1fr; gap: 14px}
+  .crazy .release-intro h1 {font-size: clamp(3.5rem,15.8vw,6.2rem)}
+  .crazy h1 i {display: inline}
+  .crazy .edition {margin-bottom: 12px}
+  .crazy .recording-title {margin-top: 12px}
+  .crazy .standfirst {margin: 10px 0 0; font-size: 1.07rem}
+  .crazy .release-stage {max-width: min(100%,340px)}
+  .crazy .sleeve, .crazy .words, .crazy .send {grid-template-columns: 1fr; gap: 20px}
+}
+.crazy #releaseLyrics {scroll-margin-top: 84px}
