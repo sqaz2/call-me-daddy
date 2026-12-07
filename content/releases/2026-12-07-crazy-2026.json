@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "song": {
+    "id": "crazy-2026",
+    "title": "Crazy 2026",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-07",
+    "aliases": [
+      "Crazy",
+      "Strain Can See Me",
+      "Strain Can See Me (Remastered)"
+    ],
+    "description": "A wide-eyed portrait, a disappearing cloud of smoke, and the third “damn, that’s crazy.” Play Strain Can See Me (Remastered) and read the lyrics.",
+    "audio": "/media/songs/2026/12/crazy-2026/remastered.mp3",
+    "cover": "/media/songs/2026/12/crazy-2026/meme.jpg",
+    "experience": "/crazy-2026/",
+    "shareUrl": "/crazy-2026/?version=main",
+    "kind": "Comedy song",
+    "shareToExperience": true,
+    "shareGenre": "hiphop",
+    "shareCategory": "jokes",
+    "discoveryMoods": [
+      "playful"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Remastered",
+        "audio": "/media/songs/2026/12/crazy-2026/remastered.mp3",
+        "cover": "/media/songs/2026/12/crazy-2026/meme.jpg",
+        "date": "2026-12-07",
+        "duration": 152.952,
+        "genre": "Alternative hip-hop / pop-rock",
+        "experience": "/crazy-2026/?version=main",
+        "shareUrl": "/crazy-2026/?version=main",
+        "analysis": {
+          "bpmEstimate": 95.9,
+          "tempoStatus": "estimated",
+          "keyEstimate": "E-flat major",
+          "keyStatus": "estimated",
+          "analyzedAt": "2026-12-07",
+          "sourceSha256": "2a8361a38d0df4da7b6978ca07ee8cb3fb946fe05771b33d2efdb843cddc881f",
+          "sourceBytes": 3810510,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "95.9",
+          "tempoAlternatives": [
+            47.9,
+            191.7
+          ],
+          "tempoNote": "Primary tracker: 95.9 BPM; onset estimate: 95.7 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 47.9, 191.7 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: E-flat major. 4/4 profile/method votes support E-flat major; 3/3 local windows agree. Local windows give the same tonal estimate."
+        }
+      }
+    ]
+  },
+  "radio": {
+    "surprise": 85,
+    "laugh": 100,
+    "think": 5,
+    "level-up": 5,
+    "heavy": 15,
+    "old-files": 0
+  },
+  "update": {
+    "id": "release-crazy-2026",
+    "published": "2026-12-07T13:30:57-07:00",
+    "type": "New release",
+    "songId": "crazy-2026",
+    "variantId": "main",
+    "title": "Crazy 2026",
+    "summary": "A wide-eyed portrait, a disappearing cloud of smoke, and the third “damn, that’s crazy.” Play Strain Can See Me (Remastered) and read the lyrics.",
+    "href": "/crazy-2026/",
+    "sharePath": "/updates/release-crazy-2026/",
+    "cta": "Play Crazy 2026",
+    "featured": true,
+    "cover": "/media/songs/2026/12/crazy-2026/meme.jpg",
+    "cardLines": [
+      "Crazy",
+      "2026"
+    ],
+    "cardTag": "Alternative hip-hop",
+    "cardSummary": "Three “damn, that’s crazy”s in, and they want to start over.",
+    "badge": "New release",
+    "intent": "laugh"
+  },
+  "lyrics": {
+    "text": "[Verse 1]\nOn my third damn\nThat's crazy, wait\nLet me start over\nCan you see the music\nAustin powers mole mole mole mole strain strain strain\nThen a little strange\nYou drive crazy crazy\nCrazy crazy\nCrazy crazy\n[Verse 2]\nI said what the fuck\nwhy's her eyes super-sized\nLike McDonald's fries\nLong, neck, blonde hair\nthis is what I think\nBeen a whole damn minute\nI ain't seen her blink\nWinter sweater, white collar\nLittle smoke behind her\nOne puff, I can't find her\nTwo big eyes where her face should be\nI can see the strain\nStrain can see me\nShe's the introducer for how our eyes meet\nYou drive crazy crazy\nCrazy crazy\nCrazy crazy\nAcross the room, you glance my way\nI lost my words, they slipped away\nI can see the strain in her eyes\nStrain can see me\nYou drive even crazy crazy\nCrazy crazy\n[Chorus]\n(Ooh)\n[Verse 3]\nI said what the fuck's\nFrom my a to b\nI can see the strain\nStrain can see me\nShe's the introducer for how our eyes meet\nYou drive crazy crazy\nCrazy crazy\nCrazy crazy\nAcross the room, you glance my way\nI lost my words, they slipped away\nI can see the strain in her eyes\nStrain can see me\nYou drive even crazy crazy\nCrazy crazy\nI walk over, I\nI think her eyes got whiplash\nShe gives me a little laugh\nHow bout dat\nI had to smile, she showed me her blink\nLost my words, had to buy both her and her eyes a drank\nAnd see the strain\nStrain can see me, you drive even crazy crazy\nCrazy crazy\nIt's like a bugs life is back in the big screen",
+    "snippet": "I can see the strain\nStrain can see me",
+    "sunoUrl": "https://suno.com/song/0ed39341-8f1b-4eb4-babc-b7adf1133fdf",
+    "clipIds": [
+      "0ed39341-8f1b-4eb4-babc-b7adf1133fdf"
+    ]
+  }
+}

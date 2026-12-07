@@ -1,6 +1,61 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "crazy-2026",
+    "title": "Crazy 2026",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-07",
+    "aliases": [
+      "Crazy",
+      "Strain Can See Me",
+      "Strain Can See Me (Remastered)"
+    ],
+    "description": "A wide-eyed portrait, a disappearing cloud of smoke, and the third “damn, that’s crazy.” Play Strain Can See Me (Remastered) and read the lyrics.",
+    "audio": "/media/songs/2026/12/crazy-2026/remastered.mp3",
+    "cover": "/media/songs/2026/12/crazy-2026/meme.jpg",
+    "experience": "/crazy-2026/",
+    "shareUrl": "/crazy-2026/?version=main",
+    "kind": "Comedy song",
+    "shareToExperience": true,
+    "shareGenre": "hiphop",
+    "shareCategory": "jokes",
+    "discoveryMoods": [
+      "playful"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Remastered",
+        "audio": "/media/songs/2026/12/crazy-2026/remastered.mp3",
+        "cover": "/media/songs/2026/12/crazy-2026/meme.jpg",
+        "date": "2026-12-07",
+        "duration": 152.952,
+        "genre": "Alternative hip-hop / pop-rock",
+        "experience": "/crazy-2026/?version=main",
+        "shareUrl": "/crazy-2026/?version=main",
+        "analysis": {
+          "bpmEstimate": 95.9,
+          "tempoStatus": "estimated",
+          "keyEstimate": "E-flat major",
+          "keyStatus": "estimated",
+          "analyzedAt": "2026-12-07",
+          "sourceSha256": "2a8361a38d0df4da7b6978ca07ee8cb3fb946fe05771b33d2efdb843cddc881f",
+          "sourceBytes": 3810510,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "95.9",
+          "tempoAlternatives": [
+            47.9,
+            191.7
+          ],
+          "tempoNote": "Primary tracker: 95.9 BPM; onset estimate: 95.7 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 47.9, 191.7 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: E-flat major. 4/4 profile/method votes support E-flat major; 3/3 local windows agree. Local windows give the same tonal estimate."
+        }
+      }
+    ]
+  },
+  {
     "id": "time-after-time",
     "title": "Time After Time",
     "artist": "MusicSubject × Call Me Daddy",

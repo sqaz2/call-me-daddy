@@ -946,6 +946,13 @@ export const AUDIO_FACTS = {
     "channels": 2,
     "bytes": 5055545
   },
+  "/media/songs/2026/12/crazy-2026/remastered.mp3": {
+    "seconds": 152.95,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 3810510
+  },
   "/media/songs/2026/12/roast-me-gentle/roast-me-gentle.mp3": {
     "seconds": 175.58,
     "format": "MP3",
