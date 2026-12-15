@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "song": {
+    "id": "a-thousand-lives",
+    "title": "A Thousand Lives",
+    "artist": "MusicSubject x CallMeDaddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-15",
+    "description": "If we met as strangers, would I still fall for the way you think? A Thousand Lives is a melodic dubstep love song by MusicSubject x CallMeDaddy.",
+    "audio": "/media/songs/2026/12/a-thousand-lives/A-Thousand-Lives.mp3",
+    "cover": "/media/songs/2026/12/a-thousand-lives/cover.jpg",
+    "experience": "/a-thousand-lives/",
+    "shareUrl": "/a-thousand-lives/?version=main",
+    "kind": "Melodic dubstep",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "dubstep",
+    "discoveryMoods": [
+      "romantic",
+      "emotional",
+      "hopeful",
+      "cinematic"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Full song",
+        "audio": "/media/songs/2026/12/a-thousand-lives/A-Thousand-Lives.mp3",
+        "cover": "/media/songs/2026/12/a-thousand-lives/cover.jpg",
+        "date": "2026-12-15",
+        "duration": 196.032,
+        "genre": "Melodic dubstep",
+        "experience": "/a-thousand-lives/?version=main",
+        "shareUrl": "/a-thousand-lives/?version=main",
+        "analysis": {
+          "bpmEstimate": 89.8,
+          "tempoStatus": "estimated",
+          "keyEstimate": "E-flat minor",
+          "keyStatus": "estimated",
+          "analyzedAt": "2026-12-15",
+          "sourceSha256": "c058325399df4e24afcc5240c8f96915c3665e527101fde113d072fec072f7d6",
+          "sourceBytes": 8141158,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "89.8",
+          "tempoAlternatives": [
+            44.9,
+            179.7
+          ],
+          "tempoNote": "Primary tracker: 89.8 BPM; onset estimate: 89.1 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 44.9, 179.7 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: E-flat minor. 4/4 profile/method votes support E-flat minor; 3/3 local windows agree. Local windows give the same tonal estimate."
+        }
+      }
+    ]
+  },
+  "radio": {
+    "surprise": 87,
+    "laugh": 0,
+    "think": 71,
+    "level-up": 20,
+    "heavy": 87,
+    "old-files": 0
+  },
+  "update": {
+    "id": "release-a-thousand-lives",
+    "published": "2026-12-15T02:01:35-06:00",
+    "type": "New release",
+    "songId": "a-thousand-lives",
+    "variantId": "main",
+    "title": "A Thousand Lives",
+    "summary": "If we met as strangers, would I still fall for the way you think? A Thousand Lives is a melodic dubstep love song by MusicSubject x CallMeDaddy.",
+    "href": "/a-thousand-lives/",
+    "sharePath": "/updates/release-a-thousand-lives/",
+    "cta": "Play A Thousand Lives",
+    "featured": true,
+    "cover": "/media/songs/2026/12/a-thousand-lives/cover.jpg",
+    "cardLines": [
+      "A Thousand",
+      "Lives"
+    ],
+    "cardTag": "Melodic dubstep",
+    "cardSummary": "I was counting in years. You were counting in lifetimes.",
+    "badge": "New release",
+    "intent": "heavy"
+  },
+  "lyrics": {
+    "text": "[Intro]\n[Instrumental Hook]\n\n[Verse 1]\nMaybe I'd wake up somewhere new\nMaybe the whole world would rearrange\nBut every road I take somehow\nKeeps bringing me back to your name\n\n[Build]\nMaybe I'd wake up somewhere new\nMaybe the whole world would rearrange\nEvery road I take somehow—\n\n[Drop]\n[Instrumental Hook]\n\n[Verse 2]\nMaybe we'd meet in a crowded room\nOr miss each other by a mile\nMaybe I'd choose a quieter life\nMaybe you'd never know my smile\nBut if the cards get dealt again\nAnd every detail shifts its place\nI'd find the one thing that stays the same\nYour mind would still be my favorite\n\n[Build]\nEvery road I take somehow\nKeeps bringing me back to your name\n\n[Drop]\n[Instrumental Hook]\n\n[Bridge]\nLet the years and the maps all change\nLet the old plans fall apart\nI can lose the shape of everything\nAnd still know where you are\nIf I get one thing to choose\nWhen the whole world starts anew\nI'll find you in a thousand lives\nAnd I'll still choose you\n\n[Final Drop]\n[Instrumental Hook]\n\n[Outro]\nA thousand lives, a thousand ways\nYou'd still be my type",
+    "snippet": "I'll find you in a thousand lives\nAnd I'll still choose you",
+    "source": "artist-supplied"
+  }
+}

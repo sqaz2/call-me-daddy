@@ -1,0 +1,170 @@
+@font-face {
+  font-family: Cormorant;
+  src: url("fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url("fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+.lives {
+  --peach: #ffc4b4;
+  --cream: #fff4ef;
+  --shade: #c8bbc7;
+  --hairline: #f6c4c129;
+  --book: Cormorant, "Times New Roman", serif;
+  background: radial-gradient(ellipse 60% 28% at 50% 42%,#27131e77,transparent), #0b0910;
+  color: var(--cream);
+  isolation: isolate;
+  -webkit-font-smoothing: antialiased;
+}
+.lives::before { display:none }
+.sky {
+  position:absolute; z-index:-2; inset:0 0 auto; height:max(880px,100svh); pointer-events:none;
+  background:
+    radial-gradient(ellipse at 4% 23%,#641e2480,transparent 45%),
+    radial-gradient(ellipse at 91% 9%,#162a48bb,transparent 52%),
+    radial-gradient(ellipse at 52% 47%,#35203877,transparent 50%);
+  mask-image:linear-gradient(#000 64%, transparent);
+}
+.sky::before,.sky::after {
+  content:""; position:absolute; inset:0; opacity:.44;
+  background:radial-gradient(1.2px 1.2px at 15% 55%, #fff,transparent) 0 0/241px 227px,
+    radial-gradient(1px 1px at 70% 80%,#f4b5ac,transparent) 0 0/153px 179px,
+    radial-gradient(1.6px 1.6px at 39% 84%,#b4dcff,transparent) 0 0/355px 257px,
+    radial-gradient(1px 1px at 87% 20%,#fecfc4,transparent) 0 0/87px 137px;
+}
+.sky::after { transform:rotate(180deg) scale(.98); opacity:.22 }
+.lives .sr,.skip:not(:focus) {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+.lives :focus-visible {outline:2px solid #f4c2ab;outline-offset:5px}
+.lives .frame {width:min(1140px,88%);margin-inline:auto}
+.lives nav,.lives nav a,.mast,.lives footer {display:flex;align-items:center}
+.lives nav a {gap:9px;min-height:44px}
+.lives nav {gap:30px}
+.mast,.lives footer {justify-content:space-between;gap:12px;font-size:14px;color:var(--shade)}
+.mast {height:86px;border-bottom:1px solid var(--hairline)}
+.wordmark {text-transform:uppercase;font-size:13px;letter-spacing:.14em;color:var(--cream);font-weight:700}
+.wordmark span {color:var(--peach);padding:0 .45em;font-weight:400}
+.lives nav svg {height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.send-link {color:var(--peach)}
+.lives a:hover {color:white}
+#listen {
+  display:grid;grid-template-columns: .99fr 1fr;gap:clamp(48px,8vw,114px);
+  align-items:center;padding:clamp(62px,8vw,105px) 1.5% clamp(64px,7.5vw,112px);
+}
+.sleeve {position:relative;isolation:isolate;min-width:0}
+#listen {overflow:clip;overflow-clip-margin:14px}
+.sleeve::before {
+  content:"";position:absolute;inset:6%;z-index:-2;
+  background:linear-gradient(94deg,#fe442e 10%,#710d426b 50%,#3c97ca 88%);filter:blur(76px);opacity:.48;
+}
+.sleeve::after {
+  content:"";position:absolute;inset:14% -10%;border:1px solid #fac7bc57;
+  border-radius:50%;transform:rotate(-38deg);z-index:-1;
+}
+#releasePlay {
+  display:block;position:relative;width:100%;padding:0;
+  cursor:pointer;background:black;border:none;box-shadow:0 18px 50px #0007,0 0 0 1px #ffe0ce33;
+}
+#releasePlay img {width:100%;height:auto;display:block}
+#releasePlay::after {
+  content:"✦";position:absolute;right:5%;top:-3.5%;font-size:clamp(19px,2vw,32px);
+  color:#ffede3;text-shadow:0 0 14px #ffeece;
+}
+.intro {min-width:0}
+.genre {color:var(--peach);display:flex;gap:12px;align-items:center;font-size:11px;text-transform:uppercase;font-weight:600;letter-spacing:.235em}
+.genre i {height:1px;width:36px;background:var(--peach)}
+.lives h1,.lives h2,.line {font-family:var(--book);font-weight:500}
+.lives h1 {font-size:clamp(65px,7.65vw,103px);line-height:.89;letter-spacing:-.051em;margin:28px 0 24px}
+.lives h1 em {display:block;font-size:1.2em;line-height:.94}
+.lives em {color:var(--peach);font-weight:500}
+.line {font-size:clamp(23px,2.1vw,30px);line-height:1.17;min-height:2.4em;margin:0 0 25px;color:#ecdeda;text-wrap:balance}
+.transport {display:flex;align-items:flex-start;gap:22px;max-width:490px}
+.transport button {
+  background:var(--peach);color:#200e19;width:64px;aspect-ratio:1;flex:none;border:none;
+  border-radius:50%;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 30px #fa968632;
+}
+.transport button:hover {background:#ffe4d9}
+.transport button svg {width:26px;fill:currentColor}
+.transport button[aria-pressed=true] .play,.transport button[aria-pressed=false] .pause {display:none}
+.song-timeline {flex:1;min-width:0}
+.wave {position:relative}
+.wave svg {display:block;width:100%;height:42px;stroke-width:2.2;stroke-linecap:round;overflow:visible}
+.wave input {cursor:pointer;position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0}
+.wave:focus-within {outline:1px solid var(--peach);outline-offset:3px}
+.times {display:flex;justify-content:space-between;font-size:12px;font-variant-numeric:tabular-nums;margin-top:3px;color:var(--shade)}
+.actions {margin-top:18px;font-size:14px;color:#f3d9d4}
+#releaseStatus:not(.sr) {font-size:13px;color:var(--peach)}
+.ornament {display:flex;align-items:center;gap:23px;color:var(--peach);margin:0 auto 50px;font-size:21px;line-height:1}
+.ornament::before,.ornament::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ffccbf59)}
+.ornament::after {transform:rotate(180deg)}
+.lives h2 {font-size:clamp(45px,5vw,74px);line-height:1.03;letter-spacing:-.038em;margin:0 0 30px}
+.note,#share {text-align:center}
+.note {padding-bottom:80px}
+.note p {font-size:clamp(16px,1.34vw,19px);color:var(--shade);max-width:47ch;line-height:1.76;margin:1em auto;text-wrap:pretty}
+.note p:last-child {font:italic 500 30px/1.2 var(--book);color:var(--peach);margin-bottom:0}
+#words {
+  border-top:1px solid var(--hairline);padding:74px 6% 88px;display:grid;grid-template-columns:.8fr 1.65fr;gap:4%;
+}
+.aside {align-self:start;position:sticky;top:7vh}
+.aside h2 {margin-bottom:.25em}
+.aside p {color:var(--shade);font-size:14px;margin-top:0}
+#releaseLyrics p {margin:0 0 32px}
+#releaseLyrics p:last-child {margin-bottom:0}
+#releaseLyrics button {
+  cursor:pointer;display:block;text-align:left;border:none;padding:4px 0;width:100%;
+  min-height:44px;color:#e2d5d9;background:transparent;font:500 clamp(23px,2.43vw,35px)/1.2 var(--book);text-wrap:balance;
+}
+#releaseLyrics button:hover,#releaseLyrics [aria-current=true] {color:var(--peach);text-shadow:0 0 18px #ffaf8f55}
+#releaseLyrics [aria-current=true] {position:relative}
+#releaseLyrics [aria-current=true]::before {content:"✦";font-size:14px;position:absolute;top:50%;left:-1.45em;transform:translateY(-50%)}
+#share {padding:0 0 60px}
+#share .share-block {border:0;margin:0;padding:0}
+#share .share-label {color:var(--shade);margin:0 0 20px;letter-spacing:.19em}
+#share .share-buttons {justify-content:center}
+#share .share-btn {min-height:44px;font-weight:500;background:#17121c;border-color:#493440}
+#share .share-btn:hover {background:#36242e}
+#share .share-btn[data-action=copy] {color:#1a1011;background:var(--peach)}
+.lives footer {border-top:1px solid var(--hairline);padding:30px 0 55px}
+.lives.cmd-universal-open footer {padding-bottom:180px}
+@media(max-width:820px){
+  .lives .frame {width:min(100% - 42px,600px)}
+  .mast {height:65px}
+  .wordmark {font-size:clamp(10px,2.35vw,12px);letter-spacing:.08em}
+  .wordmark span {padding:0 .15em}
+  .mast nav a:first-child {display:none}
+  .mast nav a {gap:6px;font-size:12px}
+  #listen {display:flex;flex-direction:column;gap:32px;padding:36px 0 52px}
+  .sleeve {width:min(81%,40svh,370px)}
+  .sleeve::before {filter:blur(43px)}
+  .intro {width:100%;text-align:center}
+  .genre {justify-content:center;font-size:10px}
+  .genre i {display:none}
+  .lives h1 {font-size:clamp(41px,11.9vw,75px);line-height:1;margin:12px 0 15px;white-space:nowrap}
+  .lives h1 em {display:inline;font-size:1.05em}
+  .line {font-size:23px;min-height:55px;margin:0 auto 16px;max-width:31ch}
+  .transport {margin:auto;gap:17px;max-width:390px}
+  .transport button {width:58px}
+  .actions {justify-content:center;margin-top:10px;font-size:13px}
+  .ornament {margin-bottom:34px}
+  .lives h2 {font-size:clamp(36px,8.35vw,51px)}
+  .note {padding-bottom:48px}
+  .note p:last-child {font-size:26px}
+  #words {display:block;padding:46px 0 56px}
+  .aside {position:static;padding-bottom:10px}
+  #releaseLyrics button {font-size:clamp(21px,5.5vw,28px)}
+  #share {padding-bottom:32px}
+}
+@media (max-width:360px){
+  .lives .frame {width:calc(100% - 32px)}
+  .mast nav a svg {display:none}
+  .lives h1 {font-size:11.65vw}
+  #releaseLyrics [aria-current=true]::before {left:-1em}
+}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}

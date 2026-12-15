@@ -799,6 +799,17 @@
         "media/songs/2026/12/crazy-2026/meme.jpg",
         "media/songs/2026/12/crazy-2026/remastered.mp3"
       ]
+    },
+    "a-thousand-lives": {
+      "headline": "I was counting in years. You were counting in lifetimes.",
+      "text": "I was counting in years. You were counting in lifetimes.\n\n“If I get one thing to choose\nWhen the whole world starts anew\nI'll find you in a thousand lives\nAnd I'll still choose you”\n\nPlay A Thousand Lives and read the note behind it.",
+      "description": "If we met as strangers, would I still fall for the way you think? A Thousand Lives is a melodic dubstep love song by MusicSubject x CallMeDaddy.",
+      "sources": [
+        "content/releases/2026-12-15-a-thousand-lives.json",
+        "a-thousand-lives/index.html",
+        "media/songs/2026/12/a-thousand-lives/cover.jpg",
+        "media/songs/2026/12/a-thousand-lives/A-Thousand-Lives.mp3"
+      ]
     }
   }
 }
