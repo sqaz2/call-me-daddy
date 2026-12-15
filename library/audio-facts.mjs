@@ -939,6 +939,13 @@ export const AUDIO_FACTS = {
     "channels": 2,
     "bytes": 4223593
   },
+  "/media/songs/2026/12/a-thousand-lives/A-Thousand-Lives.mp3": {
+    "seconds": 196.03,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 8141158
+  },
   "/media/songs/2026/12/both-feet-down/audio.mp3": {
     "seconds": 204.98,
     "format": "MP3",

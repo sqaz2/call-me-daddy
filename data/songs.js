@@ -1,6 +1,59 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "a-thousand-lives",
+    "title": "A Thousand Lives",
+    "artist": "MusicSubject x CallMeDaddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-15",
+    "description": "If we met as strangers, would I still fall for the way you think? A Thousand Lives is a melodic dubstep love song by MusicSubject x CallMeDaddy.",
+    "audio": "/media/songs/2026/12/a-thousand-lives/A-Thousand-Lives.mp3",
+    "cover": "/media/songs/2026/12/a-thousand-lives/cover.jpg",
+    "experience": "/a-thousand-lives/",
+    "shareUrl": "/a-thousand-lives/?version=main",
+    "kind": "Melodic dubstep",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "dubstep",
+    "discoveryMoods": [
+      "romantic",
+      "emotional",
+      "hopeful",
+      "cinematic"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Full song",
+        "audio": "/media/songs/2026/12/a-thousand-lives/A-Thousand-Lives.mp3",
+        "cover": "/media/songs/2026/12/a-thousand-lives/cover.jpg",
+        "date": "2026-12-15",
+        "duration": 196.032,
+        "genre": "Melodic dubstep",
+        "experience": "/a-thousand-lives/?version=main",
+        "shareUrl": "/a-thousand-lives/?version=main",
+        "analysis": {
+          "bpmEstimate": 89.8,
+          "tempoStatus": "estimated",
+          "keyEstimate": "E-flat minor",
+          "keyStatus": "estimated",
+          "analyzedAt": "2026-12-15",
+          "sourceSha256": "c058325399df4e24afcc5240c8f96915c3665e527101fde113d072fec072f7d6",
+          "sourceBytes": 8141158,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "89.8",
+          "tempoAlternatives": [
+            44.9,
+            179.7
+          ],
+          "tempoNote": "Primary tracker: 89.8 BPM; onset estimate: 89.1 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 44.9, 179.7 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: E-flat minor. 4/4 profile/method votes support E-flat minor; 3/3 local windows agree. Local windows give the same tonal estimate."
+        }
+      }
+    ]
+  },
+  {
     "id": "crazy-2026",
     "title": "Crazy 2026",
     "artist": "MusicSubject × Call Me Daddy",
