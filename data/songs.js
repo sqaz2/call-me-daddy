@@ -43,8 +43,8 @@ window.CMD_SONGS = [
           "keyEstimate": "E-flat major",
           "keyStatus": "provisional",
           "analyzedAt": "2026-12-15",
-          "sourceSha256": "aff0a304213acb09c9e6200025b071714b90dff9a420a281c02e1e4062bf5265",
-          "sourceBytes": 5767311,
+          "sourceSha256": "3f6166f6f3d70f1b25b1f989062add8c7ecebf9c5e9ed0d62636a62ea3b676e3",
+          "sourceBytes": 5872027,
           "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
           "bpmRange": "142.5",
           "tempoAlternatives": [

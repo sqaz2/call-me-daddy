@@ -951,7 +951,7 @@ export const AUDIO_FACTS = {
     "format": "MP3",
     "sampleRate": 48000,
     "channels": 2,
-    "bytes": 5767311
+    "bytes": 5872027
   },
   "/media/songs/2026/12/both-feet-down/audio.mp3": {
     "seconds": 204.98,
