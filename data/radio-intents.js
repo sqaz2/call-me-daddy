@@ -121,6 +121,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "back-to-your-name": {
+    "surprise": 89,
+    "laugh": 0,
+    "think": 65,
+    "level-up": 20,
+    "heavy": 96,
+    "old-files": 0
+  },
   "a-thousand-lives": {
     "surprise": 87,
     "laugh": 0,

@@ -108,7 +108,7 @@
 .note,#share {text-align:center}
 .note {padding-bottom:80px}
 .note p {font-size:clamp(16px,1.34vw,19px);color:var(--shade);max-width:47ch;line-height:1.76;margin:1em auto;text-wrap:pretty}
-.note p:last-child {font:italic 500 30px/1.2 var(--book);color:var(--peach);margin-bottom:0}
+.note p.dedication {font:italic 500 30px/1.2 var(--book);color:var(--peach);margin-bottom:0}
 #words {
   border-top:1px solid var(--hairline);padding:74px 6% 88px;display:grid;grid-template-columns:.8fr 1.65fr;gap:4%;
 }
@@ -155,7 +155,7 @@
   .ornament {margin-bottom:34px}
   .lives h2 {font-size:clamp(36px,8.35vw,51px)}
   .note {padding-bottom:48px}
-  .note p:last-child {font-size:26px}
+  .note p.dedication {font-size:26px}
   #words {display:block;padding:46px 0 56px}
   .aside {position:static;padding-bottom:10px}
   #releaseLyrics button {font-size:clamp(21px,5.5vw,28px)}
@@ -168,3 +168,42 @@
   #releaseLyrics [aria-current=true]::before {left:-1em}
 }
 @media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+
+/* Both songs have their own recording, cover and permalink. */
+.lives .companion {
+  margin:38px auto 0;max-width:390px;padding:15px 0;display:flex;gap:18px;align-items:center;
+  border-block:1px solid var(--hairline);text-align:left;color:var(--cream);
+}
+.companion img {width:clamp(52px,15vw,68px);height:auto}
+.companion small {display:block;color:var(--shade);font-size:12px;letter-spacing:.02em}
+.companion strong {display:block;margin-top:4px;font:500 clamp(22px,5.6vw,28px)/1.1 var(--book)}
+.companion span:last-child {margin-left:auto;color:var(--peach);font-size:24px}
+.companion:hover strong {color:var(--peach)}
+.lives.back-to-your-name {
+  --peach:#88f5de;--cream:#fff8ff;--shade:#c9c4d6;--hairline:#cebffa30;
+  background:radial-gradient(ellipse 60% 28% at 50% 42%,#26133377,transparent),#0c0916;
+}
+.back-to-your-name .sky {
+  background:radial-gradient(ellipse at 6% 19%,#60107880,transparent 48%),
+    radial-gradient(ellipse at 91% 10%,#094a4e99,transparent 56%);
+}
+.back-to-your-name .sleeve::before {background:linear-gradient(94deg,#da29ff 10%,#441b7066 48%,#14eace 88%)}
+.back-to-your-name .sleeve::after {border-color:#90fce05e;transform:rotate(38deg)}
+.back-to-your-name .line,.back-to-your-name .actions {color:#ece4ff}
+.back-to-your-name .transport button {box-shadow:0 0 30px #66f4dd38;color:#091b1c}
+.back-to-your-name .transport button:hover {background:#ccfff7}
+.back-to-your-name .genre,.back-to-your-name .send-link {color:#efaaff}
+.back-to-your-name .genre i {background:currentColor}
+.back-to-your-name h1 em {font-size:1.05em}
+.back-to-your-name .listen-line {
+  display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:6px 0;cursor:pointer;
+  color:var(--peach);font:italic 500 clamp(23px,3.2vw,34px)/1.15 var(--book);background:none;border:0;
+}
+.listen-line svg,.listen-line small {font:500 13px/1.2 system-ui;color:#efaaff}
+.back-to-your-name .listen-line:hover {color:white}
+@media(max-width:820px){
+  .back-to-your-name h1 {font-size:min(10.8vw,70px)}
+  .back-to-your-name .genre {letter-spacing:.17em}
+  .back-to-your-name .line {font-size:clamp(18px,5.52vw,23px)}
+  .lives .companion {gap:12px}
+}

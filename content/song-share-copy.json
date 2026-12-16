@@ -810,6 +810,17 @@
         "media/songs/2026/12/a-thousand-lives/cover.jpg",
         "media/songs/2026/12/a-thousand-lives/A-Thousand-Lives.mp3"
       ]
+    },
+    "back-to-your-name": {
+      "headline": "I got two songs out of the same words by accident.",
+      "text": "I got two songs out of the same words by accident.\n\n“Every road I take somehow\nKeeps bringing me back to your name”\n\nHear MusicSubject sing Back to Your Name, then play A Thousand Lives and tell me which one got you.",
+      "description": "MusicSubject sings the words from A Thousand Lives over a heavier dubstep beat. At two minutes, the bass drops out and he hangs on one word, “favorite.”",
+      "sources": [
+        "content/releases/2026-12-15-back-to-your-name.json",
+        "back-to-your-name/index.html",
+        "media/songs/2026/12/back-to-your-name/cover.jpg",
+        "media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3"
+      ]
     }
   }
 }

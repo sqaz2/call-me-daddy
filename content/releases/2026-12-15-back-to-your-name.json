@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "song": {
+    "id": "back-to-your-name",
+    "title": "Back to Your Name",
+    "artist": "MusicSubject x CallMeDaddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-15",
+    "aliases": [
+      "A 1000 Lives",
+      "A Thousand Lives (MusicSubject vocal)"
+    ],
+    "description": "MusicSubject sings the words from A Thousand Lives over a heavier dubstep beat. At two minutes, the bass drops out and he hangs on one word, “favorite.”",
+    "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3",
+    "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
+    "experience": "/back-to-your-name/",
+    "shareUrl": "/back-to-your-name/?version=main",
+    "kind": "Melodic dubstep",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "dubstep",
+    "discoveryMoods": [
+      "romantic",
+      "emotional",
+      "hopeful",
+      "high-energy"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "MusicSubject vocals",
+        "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3",
+        "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
+        "date": "2026-12-15",
+        "duration": 223.224,
+        "genre": "Melodic dubstep",
+        "experience": "/back-to-your-name/?version=main",
+        "shareUrl": "/back-to-your-name/?version=main",
+        "analysis": {
+          "bpmEstimate": 142.5,
+          "tempoStatus": "estimated",
+          "keyEstimate": "E-flat major",
+          "keyStatus": "provisional",
+          "analyzedAt": "2026-12-15",
+          "sourceSha256": "aff0a304213acb09c9e6200025b071714b90dff9a420a281c02e1e4062bf5265",
+          "sourceBytes": 5767311,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "142.5",
+          "tempoAlternatives": [
+            71.3
+          ],
+          "tempoNote": "Primary tracker: 142.5 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 71.3 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: E-flat major, C minor. 2/4 profile/method votes support E-flat major; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
+        }
+      }
+    ]
+  },
+  "radio": {
+    "surprise": 89,
+    "laugh": 0,
+    "think": 65,
+    "level-up": 20,
+    "heavy": 96,
+    "old-files": 0
+  },
+  "update": {
+    "id": "release-back-to-your-name",
+    "published": "2026-12-15T20:12:47-06:00",
+    "type": "New release",
+    "songId": "back-to-your-name",
+    "variantId": "main",
+    "title": "Back to Your Name",
+    "summary": "I thought I was done with A Thousand Lives. Then I made a second song by accident.",
+    "href": "/back-to-your-name/",
+    "sharePath": "/updates/release-back-to-your-name/",
+    "cta": "Play Back to Your Name",
+    "featured": true,
+    "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
+    "cardLines": [
+      "Back to",
+      "Your Name"
+    ],
+    "cardTag": "Melodic dubstep",
+    "cardSummary": "Same words as A Thousand Lives. MusicSubject on vocals. A heavier drop.",
+    "badge": "New release",
+    "intent": "heavy"
+  },
+  "lyrics": {
+    "text": "[Intro]\n[Instrumental Hook]\n[Verse 1]\nMaybe I'd wake up somewhere new\nMaybe the whole world would rearrange\nBut every road I take somehow\nKeeps bringing me back to your name\n[Build]\nMaybe I'd wake up somewhere new\nMaybe the whole world would rearrange\nEvery road I take somehow—\n[Drop]\n[Instrumental Hook]\n[Verse 2]\nMaybe we'd meet in a crowded room\nOr miss each other by a mile\nMaybe I'd choose a quieter life\nMaybe you'd never know my smile\nBut if the cards get dealt again\nAnd every detail shifts its place\nI'd find the one thing that stays the same\nYour mind would still be my favorite\n[Build]\nEvery road I take somehow\nKeeps bringing me back to your name\n[Drop]\n[Instrumental Hook]\n[Bridge]\nLet the years and the maps all change\nLet the old plans fall apart\nI can lose the shape of everything\nAnd still know where you are\nIf I get one thing to choose\nWhen the whole world starts anew\nI'll find you in a thousand lives\nAnd I'll still choose you\n[Final Drop]\n[Instrumental Hook]\n[Outro]\nA thousand lives, a thousand ways\nYou'd still be my type",
+    "snippet": "But every road I take somehow\nKeeps bringing me back to your name",
+    "source": "artist-supplied"
+  }
+}

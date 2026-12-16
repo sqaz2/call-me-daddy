@@ -1,6 +1,62 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "back-to-your-name",
+    "title": "Back to Your Name",
+    "artist": "MusicSubject x CallMeDaddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-15",
+    "aliases": [
+      "A 1000 Lives",
+      "A Thousand Lives (MusicSubject vocal)"
+    ],
+    "description": "MusicSubject sings the words from A Thousand Lives over a heavier dubstep beat. At two minutes, the bass drops out and he hangs on one word, “favorite.”",
+    "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3",
+    "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
+    "experience": "/back-to-your-name/",
+    "shareUrl": "/back-to-your-name/?version=main",
+    "kind": "Melodic dubstep",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "dubstep",
+    "discoveryMoods": [
+      "romantic",
+      "emotional",
+      "hopeful",
+      "high-energy"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "MusicSubject vocals",
+        "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3",
+        "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
+        "date": "2026-12-15",
+        "duration": 223.224,
+        "genre": "Melodic dubstep",
+        "experience": "/back-to-your-name/?version=main",
+        "shareUrl": "/back-to-your-name/?version=main",
+        "analysis": {
+          "bpmEstimate": 142.5,
+          "tempoStatus": "estimated",
+          "keyEstimate": "E-flat major",
+          "keyStatus": "provisional",
+          "analyzedAt": "2026-12-15",
+          "sourceSha256": "aff0a304213acb09c9e6200025b071714b90dff9a420a281c02e1e4062bf5265",
+          "sourceBytes": 5767311,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "142.5",
+          "tempoAlternatives": [
+            71.3
+          ],
+          "tempoNote": "Primary tracker: 142.5 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 71.3 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: E-flat major, C minor. 2/4 profile/method votes support E-flat major; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
+        }
+      }
+    ]
+  },
+  {
     "id": "a-thousand-lives",
     "title": "A Thousand Lives",
     "artist": "MusicSubject x CallMeDaddy",
