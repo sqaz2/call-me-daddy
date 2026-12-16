@@ -26,6 +26,7 @@
     'her-story':'deep',
     'the-roads-were-bad':'deep',
     'a-thousand-lives':'deep',
+    'back-to-your-name':'deep',
     // Sqaz has an independent opt-in gate; selecting a heavy lane cannot enable it.
     'sqaz-kill-you':'deep',
     'live-it-right':'deep',
