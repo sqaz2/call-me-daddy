@@ -121,6 +121,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "motherfuckin-grinch": {
+    "surprise": 90,
+    "laugh": 100,
+    "think": 0,
+    "level-up": 10,
+    "heavy": 76,
+    "old-files": 0
+  },
   "back-to-your-name": {
     "surprise": 89,
     "laugh": 0,

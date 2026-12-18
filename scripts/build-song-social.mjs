@@ -120,6 +120,8 @@ export function buildSongSocial({ catalog = loadCatalog(), copies = loadShareCop
   return data;
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { assembleReleaseMedia } = await import('./assemble-release-media.mjs');
+  assembleReleaseMedia();
   const data = buildSongSocial();
   console.log(`Song artwork: ${Object.keys(data.songs).length} songs, ${Object.values(data.songs).reduce((n, s) => n + Object.keys(s.versions).length, 0)} recordings, ${Object.keys(data.pages).length} pages. Revision ${data.revision}`);
 }

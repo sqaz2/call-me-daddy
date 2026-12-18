@@ -967,6 +967,13 @@ export const AUDIO_FACTS = {
     "channels": 2,
     "bytes": 3810510
   },
+  "/media/songs/2026/12/motherfuckin-grinch/Motherfuckin-Grinch.mp3": {
+    "seconds": 161.04,
+    "format": "MP3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "bytes": 6962300
+  },
   "/media/songs/2026/12/roast-me-gentle/roast-me-gentle.mp3": {
     "seconds": 175.58,
     "format": "MP3",
