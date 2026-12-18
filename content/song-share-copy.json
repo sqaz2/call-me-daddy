@@ -821,6 +821,17 @@
         "media/songs/2026/12/back-to-your-name/cover.jpg",
         "media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3"
       ]
+    },
+    "motherfuckin-grinch": {
+      "headline": "The naughty list got so long I had to take it to Staples.",
+      "text": "“Naughty list long, had to print that bitch at Staples”\n\nI put two twelves in a sleigh. Watch Motherfuckin’ Grinch and tell me which line should’ve got me banned from the North Pole.",
+      "description": "One night, eight deer and two twelves in the trunk. Watch Call Me Daddy take the sleigh for a spin, or jump straight to your favourite line.",
+      "sources": [
+        "content/releases/2026-12-18-motherfuckin-grinch.json",
+        "motherfuckin-grinch/index.html",
+        "media/songs/2026/12/motherfuckin-grinch/Motherfuckin-Grinch.mp3",
+        "media/songs/2026/12/motherfuckin-grinch/cover.jpg"
+      ]
     }
   }
 }

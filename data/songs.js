@@ -1,6 +1,61 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "motherfuckin-grinch",
+    "title": "Motherfuckin’ Grinch",
+    "artist": "Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-18",
+    "aliases": [
+      "Grinch",
+      "Motherfuckin' Grinch"
+    ],
+    "description": "One night, eight deer and two twelves in the trunk. Watch Call Me Daddy take the sleigh for a spin, or jump straight to your favourite line.",
+    "audio": "/media/songs/2026/12/motherfuckin-grinch/Motherfuckin-Grinch.mp3",
+    "cover": "/media/songs/2026/12/motherfuckin-grinch/cover.jpg",
+    "video": "/media/songs/2026/12/motherfuckin-grinch/video.mp4",
+    "experience": "/motherfuckin-grinch/",
+    "shareUrl": "/motherfuckin-grinch/?version=main",
+    "kind": "Christmas trap",
+    "shareToExperience": true,
+    "shareCategory": "jokes",
+    "shareGenre": "hiphop",
+    "discoveryMoods": [
+      "comedy",
+      "high-energy",
+      "playful"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Full song",
+        "audio": "/media/songs/2026/12/motherfuckin-grinch/Motherfuckin-Grinch.mp3",
+        "cover": "/media/songs/2026/12/motherfuckin-grinch/cover.jpg",
+        "date": "2026-12-18",
+        "duration": 161.045,
+        "genre": "Hip-hop · Trap",
+        "experience": "/motherfuckin-grinch/",
+        "shareUrl": "/motherfuckin-grinch/?version=main",
+        "analysis": {
+          "bpmEstimate": 139.9,
+          "tempoStatus": "estimated",
+          "tempoAlternatives": [
+            69.9
+          ],
+          "keyEstimate": "C minor",
+          "keyStatus": "provisional",
+          "analyzedAt": "2026-12-18",
+          "sourceSha256": "548049dfe6512a76aa996d9d05a1cc8644afd29fa70409fecd8ec235295f904f",
+          "sourceBytes": 6962300,
+          "method": "Spectral flux autocorrelation and Krumhansl–Schmuckler pitch profiles across the full recording and four sections.",
+          "tempoNote": "Strong peaks at 139.9 BPM and 69.9 BPM in half time.",
+          "keyNote": "C minor ranked first in all four sections. C major scored nearly as high in the outro."
+        }
+      }
+    ]
+  },
+  {
     "id": "back-to-your-name",
     "title": "Back to Your Name",
     "artist": "MusicSubject x CallMeDaddy",
