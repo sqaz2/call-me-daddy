@@ -1,0 +1,68 @@
+﻿cut,in,out,take,source,look,cue,direction,start_frame,end_frame,source_frame
+1,00:00.00,00:04.87,01,0.00,Open,Music box,Let the mansion come alive inside the glass.,0,146,0
+2,00:04.87,00:06.93,02,0.57,Glint,Intro fill,Match the snow in the globe to the crystal in the beard.,146,208,17
+3,00:06.93,00:08.73,03,0.00,Hit,I’m a motherfuckin’ Grinch,First reveal. Snap to his eyes as the low vocal hits.,208,262,0
+4,00:08.73,00:09.57,04,0.00,Wide,Say it loud,Drop to the steps and keep both women in frame.,262,287,0
+5,00:09.57,00:10.47,04,0.87,Tight,Say it twice,Jump closer on the second nod without repeating the words.,287,314,26
+6,00:10.47,00:13.83,04,1.73,Wide,Keep the tree,Pull back as the lining fans open.,314,415,52
+7,00:13.83,00:17.80,05,0.27,Flash,"One night, eight deer",Cut on the bright chandelier to the moon.,415,534,8
+8,00:17.80,00:21.63,06,0.10,Hit,I’d rather steal yo’ girl,Land on the women trading a look and the rapper laughing.,534,649,3
+9,00:21.63,00:25.37,07,0.00,Split,"Jingle bells, two twelves",The sleigh banks across the skyline.,649,761,0
+10,00:25.37,00:29.47,08,0.00,Wide,Why she textin’ me?,Let the phone lead the eye to her expression.,761,884,0
+11,00:29.47,00:33.00,09,0.00,Hit,"Big sack, black mask",Trunk POV. Hold on the black mask and the sack.,884,990,0
+12,00:33.00,00:36.40,10,0.00,Flash,"Red guts, snow white",Match the red velvet to the seats and chrome.,990,1092,0
+13,00:36.40,00:38.10,10,3.40,Tight,Tires kickin’ slush,Punch into the wheel spray.,1092,1143,102
+14,00:38.10,00:40.30,11,0.00,Split,Sideways,Enter the tilted street shot through the slush.,1143,1209,0
+15,00:40.30,00:43.67,11,2.20,Hit,Whole block lit,Snap in as the lights run down the street.,1209,1310,66
+16,00:43.67,00:46.90,12,0.00,Tight,Pine in the pack,Start closer on the branches and the bow.,1310,1407,0
+17,00:46.90,00:48.97,12,3.23,Wide,Whole tree in a Jeep?,Reveal the whole car. Let the shrug land.,1407,1469,97
+18,00:48.97,00:50.63,03,2.40,Tight,Jeep punchline,Deadpan reaction. Hold the smirk.,1469,1519,72
+19,00:50.63,00:54.03,13,0.00,Glint,Cookies on the counter,Lead with the eggnog toast.,1519,1621,0
+20,00:54.03,00:56.27,13,3.40,Tight,Baby mama,Use their laughing shoulder bump as the visual joke.,1621,1688,102
+21,00:56.27,00:58.43,02,2.90,Hit,Headlock,Cut to the links wrapping his collar.,1688,1753,87
+22,00:58.43,01:01.83,14,0.20,Flash,Naughty list,Cut from the chain to the paper loops. Keep his stare dry.,1753,1855,6
+23,01:01.83,01:05.17,15,0.00,Wide,Underneath the dinner table,Move up the money toward his chair.,1855,1955,0
+24,01:05.17,01:07.33,15,3.33,Tight,Financially stable,Jump closer as he settles back.,1955,2020,100
+25,01:07.33,01:08.57,16,0.00,Glint,Setup to the down payment,Cut on a candle glint to the key.,2020,2057,0
+26,01:08.57,01:12.83,16,1.27,Hit,Down payment on the whole North Pole,Let the whole palace light up. Save the brightest frame for the next cut.,2057,2185,38
+27,01:12.83,01:14.50,17,0.00,Flash,I’m a motherfuckin’ Grinch,Resolve the palace exterior to its throne.,2185,2235,0
+28,01:14.50,01:16.27,17,1.70,Tight,"Say it loud, say it twice",Push in on the king and both shoulders.,2235,2288,51
+29,01:16.27,01:19.63,18,0.00,Split,Keep the tree,Switch to the spinning overhead angle.,2288,2389,0
+30,01:19.63,01:23.60,05,1.90,Wide,Any house in the world,Follow the reindeer into the bank.,2389,2508,57
+31,01:23.60,01:27.43,06,2.00,Tight,I’d rather steal yo’ girl,Catch the second half of the dance closer.,2508,2623,60
+32,01:27.43,01:31.17,07,2.10,Hit,Jingle bells,Come back to the sleigh on the bank.,2623,2735,63
+33,01:31.17,01:34.77,08,2.20,Tight,Why she textin’ me?,Use the side-eye and his reaction.,2735,2843,66
+34,01:34.77,01:37.77,19,0.00,Glint,Candy cane paint,Turn the red phone into peppermint stripes.,2843,2933,0
+35,01:37.77,01:39.80,19,3.03,Tight,Wrist so cold,Cut closer to the frost on the bezel.,2933,2994,91
+36,01:39.80,01:41.20,02,0.20,Glint,December,Match the frost to the snowflake on the beard.,2994,3036,6
+37,01:41.20,01:44.63,20,0.00,Wide,Red-nosed plug,Let the whisper play in profile.,3036,3139,0
+38,01:44.63,01:46.87,20,3.43,Tight,Bring snow,The reindeer exhales. Let the red light cut through.,3139,3206,103
+39,01:46.87,01:49.07,11,2.80,Split,Forecast twice,Pay it off with a street full of snow.,3206,3272,84
+40,01:49.07,01:52.30,21,0.00,Wide,You bought her red lace,Hold the eye contact as the ribbon drops.,3272,3369,0
+41,01:52.30,01:54.67,21,3.23,Tight,I ain’t keepin’ the tag,Follow the swing of the tag.,3369,3440,97
+42,01:54.67,01:55.70,22,0.00,Wide,Pickup to Silent Night,Settle on the finger at his lips.,3440,3471,0
+43,01:55.70,01:57.10,22,1.03,Freeze,Silent night,Freeze the whole window for the first two words.,3471,3513,31
+44,01:57.10,01:59.20,22,1.13,Tight,Noise complaint,Release the freeze as the hand drops.,3513,3576,34
+45,01:59.20,02:01.47,22,3.23,Shake,Snow off the windowpane,"One sharp vibration, then the powder falls.",3576,3644,97
+46,02:01.47,02:02.53,23,0.00,Split,Bass pickup,Match the floating snow to the speaker dust.,3644,3676,0
+47,02:02.53,02:04.43,23,1.07,Shake,Two twelves in the trunk,Punch both speakers together.,3676,3733,32
+48,02:04.43,02:06.00,01,2.67,Shake,Whole globe shake,The same pulse rattles the mansion in his hand.,3733,3780,80
+49,02:06.00,02:10.33,24,0.17,Hit,Sub in a one-horse sleigh,Match the driver cone to the one on the sleigh.,3780,3910,5
+50,02:10.33,02:12.00,18,0.00,Hit,I’m a motherfuckin’ Grinch,Cut straight up to his foreshortened gesture.,3910,3960,0
+51,02:12.00,02:12.87,03,1.87,Tight,Say it loud,Jump to the direct stare.,3960,3986,56
+52,02:12.87,02:13.73,18,1.80,Split,Say it twice,One fast overhead answer.,3986,4012,54
+53,02:13.73,02:17.10,25,0.00,Flash,Keep the tree,Reveal the cast living inside the snow globe.,4012,4113,0
+54,02:17.10,02:19.20,05,0.50,Wide,"One night, eight deer",Open the sky up one last time.,4113,4176,15
+55,02:19.20,02:21.07,16,2.90,Tight,Any house in the world,Return to the palace he just bought.,4176,4232,87
+56,02:21.07,02:23.03,06,0.60,Hit,I’d rather steal yo’ girl,Hit the ballroom with the confetti.,4232,4291,18
+57,02:23.03,02:24.90,04,3.10,Wide,Girl,The three of them leave together.,4291,4347,93
+58,02:24.90,02:26.67,23,0.40,Shake,"Jingle bells, two twelves",Short speaker impact. Cut on the next rhyme.,4347,4400,12
+59,02:26.67,02:28.63,07,1.17,Split,Candy-painted sleigh,The runners leave a trail through the night.,4400,4459,35
+60,02:28.63,02:30.63,08,2.20,Tight,If that’s yo’ girl,One final shared glance in the back seat.,4459,4519,66
+61,02:30.63,02:33.20,26,0.00,Wide,Why she textin’ me?,They leave the red phone behind.,4519,4596,0
+62,02:33.20,02:34.80,26,2.57,Hit,Four missed calls,Jump closer to the vibrating phone.,4596,4644,77
+63,02:34.80,02:36.37,26,4.20,Tight,Three drunk texts,Push in again. No fake message graphics.,4644,4691,126
+64,02:36.37,02:38.30,27,0.00,Wide,Two little words,Drop the spectacle. Only the face and green rim light remain.,4691,4749,0
+65,02:38.30,02:39.10,00,0.00,Black,Breath,Cut the picture to black. Leave the master playing.,4749,4773,0
+66,02:39.10,02:40.60,27,2.00,Hit,MOTHERFUCKIN’ GRINCH,Smash back to the eyes. The mouth delivers the last two words.,4773,4818,60
+67,02:40.60,02:41.00,27,3.50,Freeze,Last look,"Hold the crooked smile. Cut out with the song, no end card.",4818,4830,105

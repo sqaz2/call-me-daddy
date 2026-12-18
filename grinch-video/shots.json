@@ -1,0 +1,347 @@
+{
+  "title": "Motherfuckin’ Grinch",
+  "artist": "Call Me Daddy",
+  "duration_seconds": 161,
+  "fps": 30,
+  "source_clip_seconds": 6,
+  "png_list": "https://callmedaddy.musicsubject.com/grinch-video/images.txt",
+  "edit_list": "https://callmedaddy.musicsubject.com/grinch-video/timeline.csv",
+  "stills": [
+    {
+      "take": "01",
+      "title": "Whole world in one hand",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/01-globe.png",
+      "image_name": "01-globe.png",
+      "alt": "A tiny Christmas mansion and a white car inside a snow globe held by a black glove.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. A gloved hand slowly tips the snow globe toward us. A small spiral of snow lifts inside the sphere as its mansion lights switch on from the ground floor up. Glide toward the arched front door. Keep the curved glass and base perfectly round. No people appear. Preserve the exact objects, colors and proportions. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:00.00",
+        "02:04.43"
+      ]
+    },
+    {
+      "take": "02",
+      "title": "Ice in the beard",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/02-macro.png",
+      "image_name": "02-macro.png",
+      "alt": "Snow frozen into a copper beard above diamond chains and a green pendant.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Track upward just an inch from the diamond pendant to the copper beard. Focus moves from the chain to that one tiny snowflake. A single pinpoint of gold travels along the polished beard and stops at the flake. Let the chain barely swing. Stay in macro detail. Preserve the exact objects, colors and proportions. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:04.87",
+        "00:56.27",
+        "01:39.80"
+      ]
+    },
+    {
+      "take": "03",
+      "title": "First drop",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/03-hero.png",
+      "image_name": "03-hero.png",
+      "alt": "Call Me Daddy in green fur and diamonds with the white sedan outside the mansion.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. The rapper locks eyes with us, tips his chin forward on the downbeat and mouths “I’m a motherfuckin’ Grinch” once, immediately, finishing in about 1.7 seconds. Give him one eyebrow lift and then a tight smirk. The camera snaps in several inches and settles. Snow sails past his face. Keep his beard sharp and full. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:06.93",
+        "00:48.97",
+        "02:12.00"
+      ]
+    },
+    {
+      "take": "04",
+      "title": "Palace walkout",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/04-crew.png",
+      "image_name": "04-crew.png",
+      "alt": "The artist opens his fur coat on the palace steps between two women in red.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Track backward from knee level while the three stride down one step together. The rapper opens the garnet lining toward the lens, then nods twice with the beat. The two women keep their own pace and look straight down the lens. Preserve the three silhouettes and the low angle. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:08.73",
+        "00:09.57",
+        "00:10.47",
+        "02:23.03"
+      ]
+    },
+    {
+      "take": "05",
+      "title": "Eight deer",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/05-flight.png",
+      "image_name": "05-flight.png",
+      "alt": "A red sleigh with eight reindeer crosses the moon above a snowy city.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Track parallel to the sleigh team high above the city. The reindeer bound through the night in formation with natural leg motion. The team crosses the moon and the lights below slide by in parallax. Ease into a bank. Keep the same team, harnesses and geography. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:13.83",
+        "01:19.63",
+        "02:17.10"
+      ]
+    },
+    {
+      "take": "06",
+      "title": "Stolen dance",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/06-dance.png",
+      "image_name": "06-dance.png",
+      "alt": "Three dancers at a Christmas party surrounded by gold confetti.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. The two women trade a look and turn their shoulders in time with the beat. The rapper laughs and rocks back with them. A shower of gold confetti hangs in the air in half speed while the camera moves through a shallow arc. Keep all three faces distinct. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:17.80",
+        "01:23.60",
+        "02:21.07"
+      ]
+    },
+    {
+      "take": "07",
+      "title": "Candy paint",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/07-sleigh.png",
+      "image_name": "07-sleigh.png",
+      "alt": "The rapper rides a metallic red sleigh above the city under the aurora.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Fly beside the red sleigh as it banks gently toward the city. The rapper holds the rail, looks sideways at the lens and tips his chin. Wind pulls his green fur behind him. Send a fine arc of spark particles off the runners. Keep the moon fixed in the sky and the sleigh rigid. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:21.63",
+        "01:27.43",
+        "02:26.67"
+      ]
+    },
+    {
+      "take": "08",
+      "title": "Why she textin’",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/08-call.png",
+      "image_name": "08-call.png",
+      "alt": "A woman reads her phone in the red leather back seat beside the rapper.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. The woman glances at her phone, taps once with her thumb, then side-eyes the rapper. He catches her look, holds back a laugh and glances toward the camera. Slide gently along the side of the car. Keep the phone screen hidden and the red cabin unchanged. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:25.37",
+        "01:31.17",
+        "02:28.63"
+      ]
+    },
+    {
+      "take": "09",
+      "title": "Trunk camera",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/09-haul.png",
+      "image_name": "09-haul.png",
+      "alt": "A velvet gift sack and black mask from inside the car trunk.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Look up from the trunk. The rapper pulls the velvet sack toward his shoulder, exposing the wrapped boxes. He smirks as the sack swings just past the lens. The black mask stays on the gifts. Keep the hinge and frame of the trunk stationary. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:29.47"
+      ]
+    },
+    {
+      "take": "10",
+      "title": "Kickin’ slush",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/10-slush.png",
+      "image_name": "10-slush.png",
+      "alt": "A white luxury sedan sliding through slush outside the mansion.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Follow the white sedan at wheel height. The tires spin and catch, the car slides sideways in a controlled arc on the empty drive, then straightens. A sheet of slush flies past the lens. Keep its grille, wheels and body proportions intact. No collision. Preserve the exact objects, colors and proportions. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:33.00",
+        "00:36.40"
+      ]
+    },
+    {
+      "take": "11",
+      "title": "Whole block lit",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/11-block.png",
+      "image_name": "11-block.png",
+      "alt": "Call Me Daddy performing in the middle of a street glowing with Christmas lights.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Backpedal as the rapper takes a heavy step and throws one arm wide on the beat. He mouths a short bar with conviction. A wave of Christmas lights brightens down the block behind him. Keep the angle tilted and make the coat move with his shoulders. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:38.10",
+        "00:40.30",
+        "01:46.87"
+      ]
+    },
+    {
+      "take": "12",
+      "title": "A whole tree",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/12-pine.png",
+      "image_name": "12-pine.png",
+      "alt": "A Christmas tree with scarlet bows spilling out of the open Jeep.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Slide along the stranded pine branches to reveal the open trunk. The tree springs back a few inches and drops snow. The rapper gives the camera one big palms-up shrug and holds it absolutely deadpan. Keep the absurd tree firmly wedged in place. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:43.67",
+        "00:46.90"
+      ]
+    },
+    {
+      "take": "13",
+      "title": "Counter toast",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/13-eggnog.png",
+      "image_name": "13-eggnog.png",
+      "alt": "An eggnog toast over gingerbread cookies with the blonde party guest.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. The rapper lifts the drink toward the lens in a short toast without spilling. The blonde woman laughs and bumps his shoulder playfully. Rack focus from the cookies to their faces as the lights sparkle. Both stay relaxed, upright and close. No grabbing. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:50.63",
+        "00:54.03"
+      ]
+    },
+    {
+      "take": "14",
+      "title": "Naughty list",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/14-list.png",
+      "image_name": "14-list.png",
+      "alt": "An impossibly long list spiraling out of a copy machine.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. The copier feeds the long paper ribbon across the floor. Its loose loops rise and unfurl in a draft while he holds one end. He looks down the length of it and then straight at the camera, unimpressed. Pan slightly to reveal the ridiculous scale. Never turn the print into legible words. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "00:58.43"
+      ]
+    },
+    {
+      "take": "15",
+      "title": "Under the glass",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/15-table.png",
+      "image_name": "15-table.png",
+      "alt": "Stacks of money under a glass dining table lit by candles.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Start on the cash visible under the glass. Glide forward along the table toward the rapper. He leans back, then drums a gloved finger once on the armrest. Candle flames tremble and reflect on the glass. Keep the bundles neatly packed and his eyes on the camera. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "01:01.83",
+        "01:05.17"
+      ]
+    },
+    {
+      "take": "16",
+      "title": "Bought the North Pole",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/16-pole.png",
+      "image_name": "16-pole.png",
+      "alt": "The rapper holding a gold key beside an ice palace under the northern lights.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. He raises the gold key two inches and turns it until it catches a single flare. The ice palace lights up behind him in a wave. The camera slides toward the key so its round opening passes near the center of frame. Keep the key rigid and let the aurora drift. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "01:07.33",
+        "01:08.57",
+        "02:19.20"
+      ]
+    },
+    {
+      "take": "17",
+      "title": "Ice royalty",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/17-throne.png",
+      "image_name": "17-throne.png",
+      "alt": "Two women in red flank the rapper seated on a crystal throne.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Move slowly toward the throne from below. The rapper leans forward, mouths the short title line once and nods. The women shift their weight on opposite sides with calm confidence. A cold glint sweeps across the crystal spikes. Hold the centered symmetry. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "01:12.83",
+        "01:14.50"
+      ]
+    },
+    {
+      "take": "18",
+      "title": "Overhead flex",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/18-rocket.png",
+      "image_name": "18-rocket.png",
+      "alt": "Overhead view of the rapper reaching up from a swirling gold and green floor.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. The rapper snaps his gloved hand toward the overhead lens and pulls it back, performing a short line into camera. Roll the camera clockwise just fifteen degrees as the two women turn outward. His open green coat and their red skirts sweep arcs across the floor. Keep his face centered. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "01:16.27",
+        "02:10.33",
+        "02:12.87"
+      ]
+    },
+    {
+      "take": "19",
+      "title": "December ice",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/19-wrist.png",
+      "image_name": "19-wrist.png",
+      "alt": "A diamond watch with an emerald dial in front of peppermint stripes.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. The rapper rolls his wrist once. A white highlight chases the watch bezel, then a few frost crystals form on its edge. Pull focus from the watch to his smirk and back. The peppermint lights behind him run in a short spiral. Keep the dial rigid. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "01:34.77",
+        "01:37.77"
+      ]
+    },
+    {
+      "take": "20",
+      "title": "The plug",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/20-deer.png",
+      "image_name": "20-deer.png",
+      "alt": "The artist whispering to a reindeer with a red light on its bridle.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. The rapper leans in to whisper, then lowers his hand. The reindeer flicks one ear and breathes a visible cloud into the cold. Its little red lamp glows brighter. A gust drives snow sideways through the headlights. Keep the antlers unchanged and the animal natural. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "01:41.20",
+        "01:44.63"
+      ]
+    },
+    {
+      "take": "21",
+      "title": "Keep the tag",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/21-lace.png",
+      "image_name": "21-lace.png",
+      "alt": "A woman dangling a red lace ribbon over a black glove.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. She holds the scarlet ribbon above his open glove and releases the paper tag. It swings like a pendulum while she keeps the ribbon. He looks at her, then down at the tag with a wry grin. Ease in on the swinging tag, leaving it blank. No extra hands. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "01:49.07",
+        "01:52.30"
+      ]
+    },
+    {
+      "take": "22",
+      "title": "Noise complaint",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/22-window.png",
+      "image_name": "22-window.png",
+      "alt": "A gloved finger to the lips behind a frosted window.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Hold the finger to his lips for a beat, then he lowers it and gives one small nod. A pulse shakes the glass, throwing the loose snow off the outer sill in a single puff. The camera stays outside. Keep the pane unbroken and his face perfectly clear. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "01:54.67",
+        "01:55.70",
+        "01:57.10",
+        "01:59.20"
+      ]
+    },
+    {
+      "take": "23",
+      "title": "Two twelves",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/23-bass.png",
+      "image_name": "23-bass.png",
+      "alt": "Two green-ringed subwoofers kicking up snow in a red trunk.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Straight-on locked camera. Both black speaker cones pump in unison in two short bursts. Dry snow lifts off the cones in two distinct rings, hangs in the air and falls. Keep the trim rigid, the red lights steady and exactly two cones. Preserve the exact objects, colors and proportions. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "02:01.47",
+        "02:02.53",
+        "02:24.90"
+      ]
+    },
+    {
+      "take": "24",
+      "title": "One-horse bass",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/24-subride.png",
+      "image_name": "24-subride.png",
+      "alt": "A sleigh with a huge rear subwoofer pulled by a single white horse.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Track low beside the sleigh as the horse pulls forward over the frozen lake with a natural gait. The giant woofer pulses and throws a low ring of powder across the ice. The rapper looks back for one beat, then turns forward. Maintain the harness and runners. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "02:06.00"
+      ]
+    },
+    {
+      "take": "25",
+      "title": "Shake the globe",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/25-orbit.png",
+      "image_name": "25-orbit.png",
+      "alt": "The three performers inside the snow globe from the opening.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Begin with the glass globe steady. The trio nods as one, the rapper steps forward and the two women turn toward him. A single circular wave of snow rises from their boots until the mansion almost vanishes. Ease backward to reveal the rim of glass. Keep the three people inside. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "02:13.73"
+      ]
+    },
+    {
+      "take": "26",
+      "title": "Missed calls",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/26-texting.png",
+      "image_name": "26-texting.png",
+      "alt": "The red phone left on the hood as the three walk away together.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. Stay low to the car hood. Make the red phone vibrate against the thin layer of snow in short, distinct bursts. The small gold bell rolls slightly and stops. The blurred group walks away in the distance. Inch closer to the phone. Keep it face down and show no interface. Preserve the exact objects, colors and proportions. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "02:30.63",
+        "02:33.20",
+        "02:34.80"
+      ]
+    },
+    {
+      "take": "27",
+      "title": "Two little words",
+      "image_url": "https://callmedaddy.musicsubject.com/grinch-video/stills/27-outro.png",
+      "image_name": "27-outro.png",
+      "alt": "Final tight portrait against black with green light on the copper beard.",
+      "prompt": "Use the attached frame as the opening image. One continuous horizontal 16:9 take, six seconds, cinematic Christmas trap video. He holds a silent, unblinking look for the first two seconds. At two seconds he leans in and mouths just “motherfuckin’ Grinch” over one and a half seconds. A green edge light sweeps along the perfect copper beard. Finish in a crooked grin. Black background and locked camera throughout. Preserve every face, the precisely edged copper beard, heavy build, green fur, chains and wardrobe. No new people. No scene changes, morphs, words on screen, added music or audible speech.",
+      "edit_cues": [
+        "02:36.37",
+        "02:39.10",
+        "02:40.60"
+      ]
+    }
+  ]
+}
