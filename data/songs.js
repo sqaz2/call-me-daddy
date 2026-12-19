@@ -1,6 +1,64 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "krampus",
+    "title": "Krampus – Wrong Fucking List",
+    "artist": "MusicSubject x CallMeDaddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-18",
+    "aliases": [
+      "Krampus",
+      "Wrong Fucking List",
+      "Wrong Fucking List Buddy"
+    ],
+    "description": "Krampus kicks in the door. Dad grabs a bat. Grandma slips him a twenty. A Christmas dubstep single by MusicSubject x CallMeDaddy.",
+    "audio": "/media/songs/2026/12/krampus/Krampus.mp3",
+    "cover": "/media/songs/2026/12/krampus/cover.jpg",
+    "experience": "/krampus/",
+    "shareUrl": "/krampus/?version=main",
+    "kind": "Christmas dubstep",
+    "shareToExperience": true,
+    "shareCategory": "jokes",
+    "shareGenre": "dubstep",
+    "discoveryMoods": [
+      "comedy",
+      "high-energy",
+      "playful"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Buddy Mix",
+        "audio": "/media/songs/2026/12/krampus/Krampus.mp3",
+        "cover": "/media/songs/2026/12/krampus/cover.jpg",
+        "date": "2026-12-18",
+        "duration": 115.853,
+        "genre": "Dubstep",
+        "experience": "/krampus/",
+        "shareUrl": "/krampus/?version=main",
+        "analysis": {
+          "bpmEstimate": 136,
+          "tempoStatus": "estimated",
+          "tempoAlternatives": [
+            68
+          ],
+          "bpmRange": "135–136",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-18",
+          "sourceSha256": "6d427ab9457b51dbe6c10004258f52e8f37e2fec11452b978f9ce05f44f0f05c",
+          "sourceBytes": 5221399,
+          "integratedLufs": -12.2,
+          "loudnessRangeLu": 4.3,
+          "method": "Spectral flux autocorrelation on two instrumental passages of the stereo master. EBU R128 on the tagged MP3.",
+          "tempoNote": "The first drop measures 136 BPM and the later one measures about 135 BPM. The half-time pulse is around 68 BPM.",
+          "keyNote": "The bass returns to G. The pitch profile and the minor third in the melody give conflicting modes."
+        }
+      }
+    ]
+  },
+  {
     "id": "motherfuckin-grinch",
     "title": "Motherfuckin’ Grinch",
     "artist": "Call Me Daddy",

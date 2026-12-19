@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "song": {
+    "id": "krampus",
+    "title": "Krampus – Wrong Fucking List",
+    "artist": "MusicSubject x CallMeDaddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-18",
+    "aliases": [
+      "Krampus",
+      "Wrong Fucking List",
+      "Wrong Fucking List Buddy"
+    ],
+    "description": "Krampus kicks in the door. Dad grabs a bat. Grandma slips him a twenty. A Christmas dubstep single by MusicSubject x CallMeDaddy.",
+    "audio": "/media/songs/2026/12/krampus/Krampus.mp3",
+    "cover": "/media/songs/2026/12/krampus/cover.jpg",
+    "experience": "/krampus/",
+    "shareUrl": "/krampus/?version=main",
+    "kind": "Christmas dubstep",
+    "shareToExperience": true,
+    "shareCategory": "jokes",
+    "shareGenre": "dubstep",
+    "discoveryMoods": [
+      "comedy",
+      "high-energy",
+      "playful"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Buddy Mix",
+        "audio": "/media/songs/2026/12/krampus/Krampus.mp3",
+        "cover": "/media/songs/2026/12/krampus/cover.jpg",
+        "date": "2026-12-18",
+        "duration": 115.853,
+        "genre": "Dubstep",
+        "experience": "/krampus/",
+        "shareUrl": "/krampus/?version=main",
+        "analysis": {
+          "bpmEstimate": 136,
+          "tempoStatus": "estimated",
+          "tempoAlternatives": [
+            68
+          ],
+          "bpmRange": "135–136",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-18",
+          "sourceSha256": "6d427ab9457b51dbe6c10004258f52e8f37e2fec11452b978f9ce05f44f0f05c",
+          "sourceBytes": 5221399,
+          "integratedLufs": -12.2,
+          "loudnessRangeLu": 4.3,
+          "method": "Spectral flux autocorrelation on two instrumental passages of the stereo master. EBU R128 on the tagged MP3.",
+          "tempoNote": "The first drop measures 136 BPM and the later one measures about 135 BPM. The half-time pulse is around 68 BPM.",
+          "keyNote": "The bass returns to G. The pitch profile and the minor third in the melody give conflicting modes."
+        }
+      }
+    ]
+  },
+  "radio": {
+    "surprise": 88,
+    "laugh": 100,
+    "think": 0,
+    "level-up": 5,
+    "heavy": 95,
+    "old-files": 0
+  },
+  "update": {
+    "id": "release-krampus",
+    "published": "2026-12-18T20:16:00-06:00",
+    "type": "New release",
+    "songId": "krampus",
+    "variantId": "main",
+    "title": "Krampus – Wrong Fucking List",
+    "summary": "Dad grabs a bat. Grandma stuffs a twenty in the guy’s Santa hat. Hear what she says when somebody mentions the cops.",
+    "href": "/krampus/",
+    "sharePath": "/updates/release-krampus/",
+    "cta": "Play Krampus",
+    "featured": true,
+    "cover": "/media/songs/2026/12/krampus/cover.jpg",
+    "cardLines": [
+      "Krampus",
+      "Wrong Fucking List"
+    ],
+    "cardTag": "Christmas dubstep · Explicit",
+    "cardSummary": "Krampus kicks in the door. Grandma tips him twenty bucks.",
+    "badge": "New single",
+    "intent": "laugh"
+  },
+  "lyrics": {
+    "text": "Santa?\nWrong fucking list.\n\nHooves on the hardwood, chains on the floor\nBig goat bastard kicks in the door\nDad grabs a bat\nMom grabs the cat\nGrandma stuffs a twenty in his Santa hat\n\nWhich one of you fuckers been naughty?\nGrandma stands up\nGrandma takes her teeth out\nPut your teeth back\nSanta finally read my fucking letter\n\nKrampus\nClank, clank\nGrandma\nPut your teeth back\nKrampus\nClank, clank\nGran!\nStay out the fucking sack!\n\nWrong fucking list, buddy!\n\nGran?\nShould we call the cops?\nCall the cops?\nThen you’re out of the will!",
+    "snippet": "Dad grabs a bat\nMom grabs the cat\nGrandma stuffs a twenty in his Santa hat",
+    "source": "artist-supplied"
+  }
+}
