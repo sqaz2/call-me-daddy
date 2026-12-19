@@ -64,6 +64,7 @@
     'roast-me-gentle':'light',
     'crazy-2026':'light',
     'motherfuckin-grinch':'light',
+    'krampus':'light',
     'time-after-time':'light',
     'keep-building-your-future':'light',
     'everybody-thinks-theyre-hot':'light',

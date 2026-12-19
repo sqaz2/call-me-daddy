@@ -17,8 +17,8 @@ test('every published catalogue entry and exact audio version is discoverable, a
   for(const v of s.variants?.some(v=>v.audio)?s.variants.filter(v=>v.audio):s.audio?[{id:'main',audio:s.audio}]:[])assert.equal(found.tracks.find(t=>t.variantId===v.id)?.audio,v.audio);
  }
  assert.equal(new Set(tracks.map(trackKey)).size,tracks.length);
- assert.equal(catalog.length,142);
- assert.equal(tracks.filter(t=>t.audio).length,192);
+ assert.equal(catalog.length,143);
+ assert.equal(tracks.filter(t=>t.audio).length,193);
  assert.equal(tracks.filter(t=>t.external).length,3);
  assert.ok(!tracks.some(t=>t.audio?.includes('audiobook')||t.songId==='unwritten-skies-ambience'));
  assert.ok(catalog.every(s=>s.groups.some(id=>GROUPS.some(g=>g.id===id&&g.kind==='mood'))));
@@ -76,7 +76,8 @@ test('exact song titles rank before broader mood matches, even when their words 
 
 test('browse moods and dropdowns share one filter; comedy replaces cinematic',()=>{
  const broad=filterCatalog(catalog,{mood:'comedy'});
- assert.equal(broad.length,20);
+ assert.equal(broad.length,21);
+ assert.ok(broad.some(song=>song.id==='krampus'));
  assert.deepEqual(filterCatalog(catalog,{group:'cinematic',mood:'comedy'}).map(s=>s.id),broad.map(s=>s.id));
  assert.deepEqual(filterCatalog(catalog,{group:'comedy'}).map(s=>s.id),broad.map(s=>s.id));
  assert.deepEqual(filterCatalog(catalog,{group:'comedy',genre:'country'}).map(s=>s.id).sort(),['ashes-in-eastwood','big-dick-willy']);

@@ -967,6 +967,13 @@ export const AUDIO_FACTS = {
     "channels": 2,
     "bytes": 3810510
   },
+  "/media/songs/2026/12/krampus/Krampus.mp3": {
+    "seconds": 115.85,
+    "format": "MP3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "bytes": 5221399
+  },
   "/media/songs/2026/12/motherfuckin-grinch/Motherfuckin-Grinch.mp3": {
     "seconds": 161.04,
     "format": "MP3",

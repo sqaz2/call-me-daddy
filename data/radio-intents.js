@@ -121,6 +121,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "krampus": {
+    "surprise": 88,
+    "laugh": 100,
+    "think": 0,
+    "level-up": 5,
+    "heavy": 95,
+    "old-files": 0
+  },
   "motherfuckin-grinch": {
     "surprise": 90,
     "laugh": 100,
