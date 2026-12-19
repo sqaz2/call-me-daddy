@@ -153,7 +153,7 @@
       body.cmd-universal-open{padding-bottom:var(--cmd-player-clearance,108px)!important}
       .cmd-universal-player{--accent:#d5efaf;--surface:#141619;--muted:#bebfc4;position:fixed;inset:auto 0 0;z-index:2147483500;isolation:isolate;margin:0;padding:0 0 env(safe-area-inset-bottom);width:100%;max-width:none;border:0;border-top:1px solid #ffffff24;background:var(--surface);color:#fff;box-shadow:0 -5px 24px #0003;font:500 14px/1.3 system-ui,sans-serif;text-align:left;letter-spacing:normal;text-transform:none}
       .cmd-universal-player *{box-sizing:border-box;letter-spacing:normal}
-      .cmd-universal-shell{position:relative;display:grid;align-items:center;grid-template-columns:44px minmax(160px,1.25fr) auto minmax(100px,1fr) auto repeat(5,40px);grid-template-areas:"art copy transport seek time like share words more close";gap:6px;max-width:1680px;margin:auto;padding:7px max(14px,env(safe-area-inset-right)) 7px max(14px,env(safe-area-inset-left))}
+      .cmd-universal-shell{position:relative;display:grid;align-items:center;grid-template-columns:44px minmax(160px,1.25fr) auto minmax(100px,1fr) auto repeat(5,44px);grid-template-areas:"art copy transport seek time like share words more close";gap:6px;max-width:1680px;margin:auto;padding:7px max(14px,env(safe-area-inset-right)) 7px max(14px,env(safe-area-inset-left))}
       .cmd-universal-player button,.cmd-universal-player summary{appearance:none;display:inline-grid;place-items:center;align-content:center;min-height:0;margin:0;padding:0;line-height:1;cursor:pointer;border:0;border-radius:50%;color:inherit;background:none;box-shadow:none;font:inherit;text-transform:none}
       .cmd-universal-player :is(button,summary,a):hover{background-color:#ffffff16;color:#fff}
       .cmd-universal-player :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
@@ -170,7 +170,7 @@
       .cmd-universal-player .cmd-universal-detail{font-size:13px;color:var(--muted);margin-top:2px}
       .cmd-universal-controls{display:contents}
       .cmd-transport{grid-area:transport;display:flex;align-items:center;gap:3px}
-      .cmd-universal-controls button,.cmd-universal-player .cmd-close,.cmd-universal-player .cmd-show-lyrics,.cmd-universal-player summary{width:40px;height:40px;font-size:20px;line-height:1}
+      .cmd-universal-controls button,.cmd-universal-player .cmd-close,.cmd-universal-player .cmd-show-lyrics,.cmd-universal-player summary{width:44px;height:44px;font-size:20px;line-height:1}
       .cmd-universal-controls .cmd-universal-toggle{background:#f7f8f6;color:#111;font-size:16px;font-weight:900}
       .cmd-universal-controls .cmd-universal-toggle,.cmd-universal-controls .cmd-universal-share:not(.is-copy-link){font-size:0}
       .cmd-universal-toggle::before{content:"";width:15px;height:17px;background:currentColor;clip-path:polygon(12% 0,100% 50%,12% 100%)}
@@ -211,20 +211,22 @@
       .cmd-universal-player .cmd-lyric-lines button{display:block;width:100%;padding:9px;border-radius:8px;text-align:center;font-size:clamp(18px,2.3vw,32px);font-weight:700;line-height:1.35;color:#a8a8a8;white-space:normal;text-wrap:balance}
       .cmd-universal-player .cmd-lyric-lines button[aria-current=true]{color:var(--accent);background:#c7eea40c}
       @media(min-width:1400px){.cmd-universal-shell{gap:10px}.cmd-universal-player .cmd-universal-detail,.cmd-universal-times{font-size:15px}.cmd-universal-player .cmd-universal-title{font-size:17px}}
-      @media(max-width:1000px){.cmd-universal-shell{gap:2px;padding-inline:6px;grid-template-columns:44px minmax(140px,1.35fr) auto minmax(72px,1fr) auto repeat(5,40px)}}
+      @media(max-width:1000px){.cmd-universal-shell{gap:2px;padding-inline:6px;grid-template-columns:44px minmax(140px,1.35fr) auto minmax(72px,1fr) auto repeat(5,44px)}}
       @media(max-width:760px){
         .cmd-sheet-head{padding:4px 8px;gap:4px}.cmd-universal-player .cmd-sheet-head button{font-size:12px;padding:6px 8px}
         .cmd-universal-shell{grid-template-columns:40px 1fr 1fr repeat(5,38px);grid-template-areas:"art copy copy like share words more close" "transport transport seek seek seek seek time time";gap:1px 0;padding:5px 5px 4px}
         .cmd-universal-player .cmd-universal-art{width:39px;height:39px}
         .cmd-universal-player .cmd-universal-title{font-size:14px}
         .cmd-universal-player .cmd-universal-detail{font-size:12px}
-        .cmd-universal-controls button,.cmd-universal-player .cmd-close,.cmd-universal-player summary{width:38px;height:38px}
+        .cmd-universal-controls button,.cmd-universal-player .cmd-close,.cmd-universal-player summary{width:38px;height:42px}
         .cmd-transport{gap:2px}
         .cmd-universal-times{justify-content:center;font-size:11px;gap:2px}
         .cmd-universal-player .cmd-show-lyrics{font-size:11px}
         .cmd-universal-progress{margin:0 12px}
       }
-      @media(max-width:405px){.cmd-universal-shell{grid-template-columns:40px 80px minmax(0,1fr) repeat(5,36px)}.cmd-universal-controls button,.cmd-universal-player .cmd-close,.cmd-universal-player summary{width:36px}}
+      @media(max-width:405px){.cmd-universal-shell{grid-template-columns:40px 92px minmax(0,1fr) repeat(5,35px)}.cmd-universal-controls button,.cmd-universal-player .cmd-close,.cmd-universal-player summary{width:35px}}
+      .cmd-universal-player .cmd-transport button{width:44px;height:44px}
+      @media(max-width:440px){.cmd-transport{gap:0}}
       @media(max-height:470px){.cmd-lyric-lines{height:40dvh}.cmd-universal-player .cmd-lyric-lines button{font-size:17px;padding:6px}}
     `;
     document.head.appendChild(style);
