@@ -11,7 +11,8 @@
   function owner() {
     let player = window.CMDUniversalPlayer;
     try { player = window.top.CMDUniversalPlayer || player; } catch {}
-    const audio = player?.getMedia?.() || el('releaseAudio');
+    const local = el('releaseAudio');
+    const audio = !local.paused && local.src === track ? local : player?.getMedia?.() || local;
     return audio?.isConnected && audio.src === track ? audio : null;
   }
   function controls() {

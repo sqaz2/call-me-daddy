@@ -19,6 +19,9 @@ export function handleShortLink(request, links = data) {
   const headers = { 'cache-control': 'public, max-age=60', 'x-content-type-options': 'nosniff' };
   if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...headers, allow: 'GET, HEAD' } });
   if (url.pathname === '/.well-known/music-links') return new Response(request.method === 'HEAD' ? null : JSON.stringify({ service: 'musicsubject-song-links', revision: links.revision }), { headers: { ...headers, 'content-type': 'application/json', 'access-control-allow-origin': '*' } });
+  if (url.hostname === 'jokes.win' && /^\/(?:xmas|christmas)\/?$/i.test(url.pathname)) {
+    return new Response(null, {status: 302, headers: {...headers, location: 'https://xmas.jokes.win/heist'}});
+  }
   if (shortHost && url.pathname === '/') return new Response(null, { status: 302, headers: { ...headers, location: `${data.origin}/music/` } });
   const match = /^\/([1-9]\d*)(?:\/([1-9]\d*))?\/?$/.exec(url.pathname);
   const row = match && links.rows.find(item => item.number === Number(match[1]) && item.slot === Number(match[2] || 1));

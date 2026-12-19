@@ -48,3 +48,30 @@ test('the narrow satans.loan route leaves other paths with their current origin'
  assert.equal(await siteWorker.fetch(request,env),upstream);
  assert.equal(passthrough.mock.calls[0].arguments[0],request);
 });
+
+test('Jokes keeps its music home and sends only the Christmas shortcuts to the puzzle start',async()=>{
+ const entry='https://jokes.win';
+ assert.equal((await handleRequest(new Request(entry),env)).headers.get('location'),origin+'/music/');
+ for(const name of ['/xmas','/Christmas/','/christmas?step=6','/XMAS/'])for(const method of ['GET','HEAD']){
+  const response=await handleRequest(new Request(entry+name,{method}),env);
+  assert.equal(response.status,302);
+  assert.equal(response.headers.get('location'),'https://xmas.jokes.win/heist');
+ }
+ assert.equal((await handleRequest(new Request('https://hiphop.bid/xmas'),env)).status,404);
+});
+
+test('the published lyric index keeps timestamps, breaks and separate recordings',async()=>{
+ const {buildPlayerLyrics}=await import('../scripts/build-player-lyrics.mjs');
+ const data=buildPlayerLyrics(false);
+ const rows=Object.values(data);
+ assert.ok(new Set(rows.map(row=>row.song)).size>=73);
+ assert.equal(rows.find(s=>s.song==='motherfuckin-grinch').cues[0][0],6.93);
+ assert.deepEqual(rows.find(s=>s.song==='krampus').cues.slice(0,2),[[4.44,'Santa?'],[5.36,'']]);
+ assert.equal(rows.filter(s=>s.song==='nobody-wants-to-listen').length,5);
+ assert.notDeepEqual(rows.find(s=>s.song==='nobody-wants-to-listen'&&s.version==='chant').lines,rows.find(s=>s.song==='nobody-wants-to-listen'&&s.version==='main').lines);
+ assert.ok(rows.every(s=>s.cues?.length||s.lines?.length));
+ assert.ok(rows.find(s=>s.song==='pull-me-like-that').lines[0].startsWith('Streetlight'));
+ assert.ok(!rows.some(s=>s.song==='cut-from-the-same-fabric-instrumental'));
+ assert.ok(!rows.some(s=>s.song==='numbness-as-a-trap'||s.song==='broke-my-mug-not-my-song'));
+ assert.ok(rows.find(s=>s.song==='namaste-hamster').lines.some(line=>/Namaste hamster/i.test(line)));
+});

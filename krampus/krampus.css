@@ -141,3 +141,7 @@ body.krampus{
   .filmBar{padding-inline:3px;gap:1px;font-size:12px}
   #cinema #audioOnly{top:5px;right:5px;font-size:12px;min-height:32px}
 }
+
+.krampus .mast .christmas-start{color:var(--copper);white-space:nowrap}
+@media(max-width:850px){.krampus .mast nav{gap:12px;font-size:13px}.mast nav a:first-child{display:none}}
+@media(max-width:535px){.krampus .mast{gap:4px;flex-wrap:wrap}.krampus .mast nav{gap:9px}.krampus .mast a{min-height:40px}}

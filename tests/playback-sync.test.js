@@ -258,7 +258,7 @@ test('returning from browsing opens the playing recording instead of the origina
   const env=persistentEnvironment();env.rootAudio.src='/armando.mp3';
   env.api.connect({id:'radio-owner',media:env.rootAudio,track:songs[1]});env.rootAudio.play();await flush();
   env.site.open('/home/');
-  env.document.body.querySelector('.cmd-site-session-pill').querySelector('button').emit('click');await flush();
+  env.root().querySelector('.cmd-universal-title').emit('click');await flush();
   const frame=env.document.body.querySelector('iframe');
   assert.equal(frame?.src,'https://example.test/now-playing/?song=armando&version=main');
   assert.equal(env.rootAudio.paused,false);assert.equal(env.rootAudio.src,'/armando.mp3');
@@ -383,4 +383,39 @@ test('replacing a controller on the same audio element binds metadata and contro
   assert.equal(env.navigator.mediaSession.metadata.title,'StarMuff B');
   env.api.control('next');assert.equal(audio.src,'/starmuff-c.mp3');assert.equal(env.api.getTrack().songId,'star-c');
   audio.currentTime=0;env.api.control('previous');assert.equal(audio.src,'/starmuff-b.mp3');assert.equal(env.api.getTrack().songId,'star-b');
+});
+
+test('the music continues close action pauses, dismisses and preserves the page until playback resumes',async()=>{
+  const env=persistentEnvironment();
+  const audio=env.rootAudio;
+  const handle=env.api.connect({id:'owner',media:audio,track:songs[0]});
+  audio.play();await flush();env.site.open('/motherfuckin-grinch/');
+  const frame=env.document.body.querySelector('iframe'),src=frame.src;
+  env.document.body.querySelector('.cmd-site-session-pill').querySelector('button').emit('click');
+  audio.emit('timeupdate');handle.update({show:true});await flush();
+  assert.equal(audio.paused,true);assert.equal(audio.currentTime,30);
+  assert.equal(env.root().hidden,true);
+  assert.equal(frame.src,src);assert.ok(src.endsWith('/motherfuckin-grinch/'));
+  audio.play();await flush();assert.equal(env.root().hidden,false);
+});
+test('a dismissed adopted player ignores late passive updates from its owner frame',async()=>{
+  const top=environment(),child=environment(),audio=new Media('/armando.mp3');
+  const frame=top.document.createElement('iframe');frame.contentWindow=child.window;
+  top.document.body.appendChild(frame);child.window.top=top.window;
+  const handle=child.api.connect({id:'frame',media:audio,track:songs[1]});
+  audio.play();await flush();top.api.dismiss();handle.update({show:true});
+  assert.equal(audio.paused,true);assert.equal(top.root().hidden,true);assert.equal(child.root().hidden,true);
+  audio.play();await flush();assert.equal(top.root().hidden,false);
+});
+
+test('estimated lyrics follow saved line times without reversing the timeline',()=>{
+  const context=vm.createContext({window:{}});
+  vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../player-lyrics.js'),'utf8'),context);
+  const {estimate,mark}=context.window.CMDPlayerLyrics;
+  const sheet=['One','Two','Three','Four'];
+  let anchors=mark([],1,18);
+  anchors=mark(anchors,3,36);
+  const cues=estimate(sheet,40,anchors);
+  assert.equal(cues[1][0],18);assert.equal(cues[3][0],36);assert.equal(cues[2][0],27);
+  assert.deepEqual(Array.from(mark(anchors,2,12),p=>p[0]),[2,3]);
 });

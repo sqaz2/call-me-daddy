@@ -4,12 +4,12 @@
     const visit=document.createElement('script');visit.src='/visit-history.js?v=20260908-latest-1';
     document.head.appendChild(visit);
   }
-  const VERSION='20260926-background-1';
+  const VERSION='20261219-slim-1';
   const CLAIM='cmd:claim-playback';
   const PAUSE='cmd:pause-playback';
   const REFRESH='cmd:refresh-clearance';
   const pauseMedia=el=>{try{const controller=el.__cmdContinuousPlaybackController;if(controller)controller.pause();else el.pause()}catch{}};
-  const isAudibleMedia=el=>el instanceof HTMLAudioElement||(el instanceof HTMLVideoElement&&!el.muted);
+  const isAudibleMedia=el=>el instanceof HTMLAudioElement||el?.tagName==='AUDIO'||((el instanceof HTMLVideoElement||el?.tagName==='VIDEO')&&!el.muted);
 
   if(window.top!==window.self){
     if(window.CMDPersistentSite?.version===VERSION)return;
@@ -83,10 +83,36 @@
   };
   const frameForWindow=win=>[...frames].find(f=>f.contentWindow===win)||null;
   const cleanupFrames=()=>{const ownerFrame=frameForWindow(ownerWindow);[...frames].forEach(frame=>{if(frame===viewFrame||frame===ownerFrame)return;frame.remove();frames.delete(frame)})};
+  // Inspect the page in front, not a retained (potentially still playing) owner.
+  const viewingDocument=()=>viewFrame?.contentDocument||document;
+  function syncVideoMode(){
+    const doc=viewingDocument();
+    const cinema=doc?.querySelector?.('#cinema:not([hidden]) video');
+    const native=[...(doc?.querySelectorAll?.('video[controls]')||[])].some(video=>
+      !video.paused&&!video.ended&&video.getClientRects().length);
+    const on=Boolean(cinema||native||doc?.fullscreenElement);
+    const html=document.documentElement;
+    if(html.classList.contains('cmd-video-view')===on)return;
+    html.classList[on?'add':'remove']('cmd-video-view');
+    if(on){removeResumePrompt();window.CMDUniversalPlayer?.closePanels?.()}
+    scheduleClearance();
+  }
+  function watchVideo(doc){
+    const stage=doc?.getElementById?.('cinema');
+    if(stage)new MutationObserver(syncVideoMode).observe(stage,{attributes:true,attributeFilter:['hidden']});
+    for(const name of ['play','pause','ended','fullscreenchange','emptied'])
+      doc?.addEventListener(name,syncVideoMode,true);
+    syncVideoMode();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>watchVideo(document),{once:true});
+  else watchVideo(document);
   const updatePillState=()=>{
     if(!overlay)return;const pill=overlay.querySelector('.cmd-site-session-pill');if(!pill)return;
     const viewOwns=viewFrame&&viewFrame.contentWindow===ownerWindow;
-    pill.hidden=!overlay.classList.contains('is-open')||!session||Boolean(viewOwns);
+    // The close button in the dock replaces the duplicate floating badge.
+    const dock=document.querySelector('.cmd-universal-player');
+    pill.hidden=!overlay.classList.contains('is-open')||!session||Boolean(viewOwns)||
+      Boolean(dock&&!dock.hidden)||document.documentElement.classList.contains('cmd-video-view');
   };
   const claimOwner=win=>{
     if(!win)return;removeResumePrompt();
@@ -114,7 +140,7 @@
       const doc=viewFrame?.contentDocument,body=doc?.body;if(!body)return;
       if(doc.head&&doc.createElement&&!doc.getElementById('cmd-frame-player-clearance')){
         const style=doc.createElement('style');style.id='cmd-frame-player-clearance';
-        style.textContent='html{scroll-padding-bottom:var(--cmd-player-clearance,240px)}body{padding-bottom:var(--cmd-player-clearance,240px)!important}';doc.head.appendChild(style);
+        style.textContent='html{scroll-padding-bottom:var(--cmd-player-clearance,0px)}body{padding-bottom:var(--cmd-player-clearance,0px)!important}';doc.head.appendChild(style);
       }
       clearanceObserver=new MutationObserver(scheduleClearance);clearanceObserver.observe(body,{subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
     }catch{}
@@ -123,12 +149,17 @@
   const bindFrame=frame=>{
     try{
       const doc=frame.contentDocument;if(!doc)return;
+      watchVideo(doc);
+      if(viewFrame===frame&&doc.location?.origin===location.origin&&doc.location.href!==location.href){
+        // Keep the address and title action in step after redirects inside the frame.
+        history.replaceState({...history.state,cmdView:doc.location.href},'',doc.location.href);
+      }
       doc.addEventListener('play',event=>{if(isAudibleMedia(event.target))claimOwner(frame.contentWindow)},true);
       doc.addEventListener('click',event=>{const a=event.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;const url=sameOriginUrl(a.href);if(!url)return;const frameUrl=new URL(frame.contentWindow.location.href);if(url.pathname===frameUrl.pathname&&url.search===frameUrl.search&&url.hash)return;event.preventDefault();navigateInside(frame,url)},true);
     }catch{}
   };
   const makeFrame=url=>{
-    ensureOverlay();const frame=document.createElement('iframe');frame.className='cmd-site-frame';frame.title='Call Me Daddy site';frame.style.zIndex=String(1+frames.size);overlay.insertBefore(frame,overlay.querySelector('.cmd-site-session-pill'));frames.add(frame);viewFrame=frame;
+    ensureOverlay();const frame=document.createElement('iframe');frame.className='cmd-site-frame';frame.allowFullscreen=true;frame.title='Call Me Daddy site';frame.style.zIndex=String(1+frames.size);overlay.insertBefore(frame,overlay.querySelector('.cmd-site-session-pill'));frames.add(frame);viewFrame=frame;
     frame.addEventListener('load',()=>{bindFrame(frame);watchFrameLayout();updatePillState();try{if(frame===viewFrame)document.title=frame.contentDocument.title}catch{}window.CMDUniversalPlayer?.refresh?.()});
     frame.src=url.href;cleanupFrames();return frame;
   };
@@ -143,24 +174,30 @@
       .cmd-site-session-pill button{width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font:700 16px/1 system-ui;cursor:pointer}
       .cmd-now-song-link{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;min-height:34px;padding:0 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.045);color:#f4f0e8;text-decoration:none;font:850 11px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
       .cmd-now-song-link[hidden]{display:none!important}`;
-    document.head.appendChild(style);overlay=document.createElement('div');overlay.className='cmd-site-view';overlay.innerHTML='<div class="cmd-site-session-pill" hidden><span>♪ music continues</span><button type="button" aria-label="Return to playing song">×</button></div>';document.body.appendChild(overlay);overlay.querySelector('button').addEventListener('click',()=>{
-      const player=window.CMDUniversalPlayer;
-      if(player?.getTrack?.()&&player.openCurrentTrack){void player.openCurrentTrack();return;}
-      returnToOwner();
+    document.head.appendChild(style);overlay=document.createElement('div');overlay.className='cmd-site-view';overlay.innerHTML='<div class="cmd-site-session-pill" hidden><span>♪ music continues</span><button type="button" aria-label="Pause music and close player">×</button></div>';document.body.appendChild(overlay);overlay.querySelector('button').addEventListener('click',()=>{
+      if(window.CMDUniversalPlayer?.dismiss)window.CMDUniversalPlayer.dismiss();
+      else{pauseWindow(ownerWindow);endSession()}
     });
   };
+  function endSession(){
+    session=false;
+    removeResumePrompt();
+    const saved=readPlaybackSnapshot();
+    if(saved)try{sessionStorage.setItem(PLAYBACK_KEY,JSON.stringify({...saved,wantsPlayback:false}))}catch{}
+    updatePillState();scheduleClearance();
+  }
   const openView=(url,{push=true}={})=>{
-    ensureOverlay();session=true;overlay.classList.add('is-open');document.documentElement.style.overflow='hidden';if(push&&!internalNav)history.pushState({cmdView:url.href},'',url.href);internalNav=false;
+    ensureOverlay();overlay.classList.add('is-open');document.documentElement.style.overflow='hidden';if(push&&!internalNav)history.pushState({cmdView:url.href},'',url.href);internalNav=false;
     if(viewFrame&&viewFrame.contentWindow!==ownerWindow)viewFrame.src=url.href;else makeFrame(url);updatePillState();scheduleClearance();
   };
-  function openBackTarget(url){ensureOverlay();session=true;overlay.classList.add('is-open');document.documentElement.style.overflow='hidden';try{history.pushState({cmdView:url.href,cmdBackView:true},'',url.href)}catch{}makeFrame(url);updatePillState();scheduleClearance()}
+  function openBackTarget(url){ensureOverlay();overlay.classList.add('is-open');document.documentElement.style.overflow='hidden';try{history.pushState({cmdView:url.href,cmdBackView:true},'',url.href)}catch{}makeFrame(url);updatePillState();scheduleClearance()}
   function returnToOwner(){
     if(ownerWindow===window){closeView();return}const ownerFrame=frameForWindow(ownerWindow);if(!ownerFrame)return;[...frames].forEach(frame=>{if(frame!==ownerFrame){frame.remove();frames.delete(frame)}});viewFrame=ownerFrame;ownerFrame.style.zIndex='1';
     try{history.pushState({cmdView:ownerWindow.location.href},'',ownerWindow.location.href)}catch{}
-    updatePillState();watchFrameLayout();
+    syncVideoMode();updatePillState();watchFrameLayout();
   }
   function closeView({historyBack=false}={}){
-    if(!overlay)return;if(ownerWindow!==window){returnToOwner();return}overlay.classList.remove('is-open');document.documentElement.style.overflow='';clearanceObserver?.disconnect();clearanceObserver=null;[...frames].forEach(f=>f.remove());frames.clear();viewFrame=null;
+    if(!overlay)return;if(ownerWindow!==window){returnToOwner();return}overlay.classList.remove('is-open');document.documentElement.style.overflow='';clearanceObserver?.disconnect();clearanceObserver=null;[...frames].forEach(f=>f.remove());frames.clear();viewFrame=null;syncVideoMode();scheduleClearance();
     if(!historyBack){internalNav=true;history.pushState({cmdHome:true},'',originUrl);internalNav=false}
   }
   function navigateInside(fromFrame,url){history.pushState({cmdView:url.href},'',url.href);if(fromFrame.contentWindow===ownerWindow)makeFrame(url);else{viewFrame=fromFrame;fromFrame.src=url.href}updatePillState()}
@@ -183,7 +220,7 @@
     version:VERSION,open:url=>{const u=sameOriginUrl(url);if(u)openView(u)},
     setSession:value=>{session=Boolean(value);if(value)claimOwner(window);updatePillState()},
     claimPlayback:source=>{if(source&&source!==window&&!frameForWindow(source))return;const owner=source||window;if(ownerWindow!==owner||!session)claimOwner(owner)},
-    refreshClearance:scheduleClearance,
+    refreshClearance:scheduleClearance,endSession,viewingDocument,
     followTrack:track=>window.CMDUniversalPlayer?.followTrack?.(track),cancelFollow:()=>window.CMDUniversalPlayer?.cancelFollow?.(),
     makeSongLink(container,track,{show=false}={}){if(!container)return null;let link=container.querySelector('.cmd-now-song-link');if(!link){link=document.createElement('a');link.className='cmd-now-song-link';link.textContent='Open this song →';container.appendChild(link)}const href=track?.experience||'';link.hidden=!(show&&href);if(href)link.href=href;return link}
   };
