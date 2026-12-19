@@ -43,10 +43,10 @@ const {chromium}=require('playwright');
   await page.getByRole('button',{name:'Share current song',exact:true}).tap();
   assert.ok((await page.evaluate(()=>window.__sourceShares.at(-1).text)).includes('the superstore effect'));
 
-  // The close/return pill must follow the current song, not the old Satan's Loan
-  // page that still owns the continuous audio after advancing to Superstore.
+  // The title returns to the actual recording, even when a previous page
+  // owns the audio. The separate close action is tested in player-controls.
   await open('/');
-  await page.getByRole('button',{name:'Return to playing song',exact:true}).tap();
+  await page.locator('.cmd-universal-title').tap();
   await page.waitForURL(url=>url.pathname==='/superstore-effect/');
   await playing('superstore-effect');
   assert.equal(await page.evaluate(()=>window.CMDUniversalPlayer.getMedia()===window.__sourceOwner),true);

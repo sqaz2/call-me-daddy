@@ -48,7 +48,7 @@ export default { async fetch(request, env) {
   if (library) return library;
   const response = await handleRequest(request, env);
   // Revalidate playback code and the service worker on subsequent visits.
-  if (/^\/(?:continuous-playback\.js|universal-player\.js|persistent-site-browser\.js|share\.js|listener-taste\.js|song-moments\.js|quiet-tip(?:-ui)?\.js|sw\.js|app\/install\.js|my-music\/(?:library|page)\.js|music\/(?:music|listening)\.js)$/.test(new URL(request.url).pathname)) {
+  if (/^\/(?:continuous-playback\.js|universal-player\.js|player-lyrics\.js|data\/player-lyrics\.json|persistent-site-browser\.js|share\.js|listener-taste\.js|song-moments\.js|quiet-tip(?:-ui)?\.js|sw\.js|app\/install\.js|my-music\/(?:library|page)\.js|music\/(?:music|listening)\.js)$/.test(new URL(request.url).pathname)) {
     const headers = new Headers(response.headers);
     headers.set('cache-control', 'no-cache');
     return new Response(response.body, {status:response.status, statusText:response.statusText, headers});

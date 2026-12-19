@@ -17,7 +17,8 @@
     catch { return window.CMDUniversalPlayer; }
   }
   function owner() {
-    const media = dock()?.getMedia?.() || byId('releaseAudio');
+    const local = byId('releaseAudio');
+    const media = !local.paused && local.src === track ? local : dock()?.getMedia?.() || local;
     return media?.isConnected && media.src === track ? media : null;
   }
   function setPosition(t) {

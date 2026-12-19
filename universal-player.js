@@ -1,7 +1,7 @@
 (()=>{
   if(window.CMDUniversalPlayer)return;
 
-  const VERSION='1.4.2';
+  const VERSION='1.5.0';
   const CONTACT_URL='https://facebook.com/callmedaddy';
   const FALLBACK_COVER=window.CMD_ARTWORK?.fallbackCover||'/media/site/image-coming-soon.jpg';
   const adapters=new Map();
@@ -46,7 +46,7 @@
     const stale=Boolean(source&&track?.audio&&absolute(track.audio)!==source)
       ||Boolean(catalog&&reportedId&&reportedId!==catalog.songId);
     const resolved=stale?(catalog||{audio:source,title:'Uncatalogued recording'}):(track||catalog||{});
-    return {...resolved,title:resolved.title||media?.dataset?.title||'Call Me Daddy',artist:resolved.artist||'MusicSubject × Call Me Daddy',cover:resolved.cover||FALLBACK_COVER,audio:resolved.audio||source};
+    return {...resolved,title:resolved.title||media?.dataset?.title||'Call Me Daddy',artist:resolved.artist||'MusicSubject × Call Me Daddy',cover:resolved.cover||catalog?.cover||FALLBACK_COVER,audio:resolved.audio||source};
   };
   // A retained owner frame may still run an older adapter. Reconcile its report
   // here as well, at the document that actually renders the shared dock.
@@ -99,6 +99,11 @@
   async function followTrack(track){
     if(stationView()||document.visibilityState==='hidden'||!track||!(track.songId||track.id)||!active?.playing()||active.followPages===false)return false;
     const key=trackKey(track);
+    const front=window.CMDPersistentSite?.viewingDocument?.();
+    if(track.songId&&front?.body?.dataset?.songId===track.songId&&front.querySelector('#cinema:not([hidden])')){
+      followKey=key;
+      return false;
+    }
     if(!key||key===followKey||followPending?.key===key)return false;
     const generation=++followGeneration;
     followPending={key,generation};
@@ -124,28 +129,105 @@
     return {songId:catalog?.songId||track?.songId||String(track?.id||'').split(':')[0],variantId:catalog?.variantId||track?.variantId||'main'};
   }
 
+  let dismissed=false,lyricDisplay=null;
+  function closePanels(){
+    if(nodes?.options)nodes.options.open=false;
+    lyricDisplay?.close();
+  }
+  function dismiss(){
+    dismissed=true;
+    cancelFollow();
+    closePanels();
+    active?.pause();
+    if(root)root.hidden=true;
+    document.body.classList.remove('cmd-universal-open');
+    window.CMDPersistentSite?.endSession?.();
+    window.CMDPersistentSite?.refreshClearance?.();
+  }
   function injectStyles(){
     if(document.getElementById('cmd-universal-player-style'))return;
     const style=document.createElement('style');style.id='cmd-universal-player-style';
     style.textContent=`
-      .cmd-universal-replaced{display:none!important}
-      body.cmd-universal-open{padding-bottom:calc(148px + env(safe-area-inset-bottom))!important}
-      .cmd-universal-player{position:fixed;z-index:2147483500;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));width:min(980px,calc(100% - 24px));margin:auto;color:#f4f0e8;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-      .cmd-universal-player[hidden]{display:none!important}
-      .cmd-universal-shell{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr) auto;grid-template-rows:auto 32px;align-items:center;gap:10px 14px;padding:12px 14px 14px;border:1px solid rgba(255,255,255,.17);border-radius:24px;background:rgba(8,8,9,.96);box-shadow:0 22px 74px rgba(0,0,0,.58);backdrop-filter:blur(22px);overflow:hidden}
-      .cmd-universal-art{position:relative;grid-row:1;width:58px;height:58px;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.15);border-radius:13px;background:#171717;color:#fff;cursor:pointer}
-      .cmd-universal-art img{display:block;width:100%;height:100%;object-fit:cover}
-      .cmd-universal-art span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.38);font-size:1rem;text-shadow:0 2px 8px #000;opacity:.92}
-      .cmd-universal-copy{min-width:0;align-self:center}.cmd-universal-copy small,.cmd-universal-copy span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmd-universal-context{color:#c7a968;font-size:.64rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.cmd-universal-title{display:block;width:100%;margin:3px 0 2px;padding:0;overflow:hidden;border:0;background:transparent;color:#f5f1ea;font:900 1.03rem/1.15 system-ui,sans-serif;text-align:left;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.cmd-universal-detail{color:#aaa59d;font-size:.7rem}.cmd-universal-story{display:inline-flex!important;width:max-content;max-width:100%;margin-top:4px;color:#d7d1c7!important;font-size:.68rem!important;font-weight:850;text-decoration:none}.cmd-universal-story.is-coming{color:#d7b266!important}.cmd-universal-controls{display:flex;align-items:center;gap:6px}.cmd-universal-controls button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:#191919;color:#f5f1ea;font:900 .95rem/1 system-ui,sans-serif;cursor:pointer}.cmd-universal-controls .cmd-universal-toggle{width:50px;height:50px;background:#f2efe8;color:#080808;font-size:1.02rem}.cmd-universal-controls button:disabled{cursor:not-allowed;opacity:.34}.cmd-universal-controls button:focus-visible,.cmd-universal-art:focus-visible,.cmd-universal-title:focus-visible,.cmd-universal-progress:focus-visible{outline:2px solid #f2efe8;outline-offset:2px}.cmd-universal-progress{--progress:0%;position:relative;grid-column:1/-1;height:32px;margin:0;border:0;border-radius:0;background:transparent;cursor:pointer;overflow:visible;touch-action:none;-webkit-user-select:none;user-select:none}.cmd-universal-progress::before{content:"";position:absolute;left:0;right:0;top:50%;height:10px;transform:translateY(-50%);border-radius:999px;background:#2b2927;pointer-events:none}.cmd-universal-progress span{position:absolute;left:0;top:50%;width:0;height:10px;transform:translateY(-50%);border-radius:999px;background:linear-gradient(90deg,#d7b266,#f4f0e8);pointer-events:none}.cmd-universal-thumb{position:absolute;top:50%;left:var(--progress);width:18px;height:18px;border:2px solid #f4f0e8;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e8,#d7b266 58%,#9a7428);box-shadow:0 1px 6px rgba(0,0,0,.55),0 0 0 3px rgba(215,178,102,.22);transform:translate(-50%,-50%);pointer-events:none}.cmd-universal-progress.is-scrubbing .cmd-universal-thumb{width:22px;height:22px;box-shadow:0 2px 10px rgba(0,0,0,.6),0 0 0 4px rgba(215,178,102,.32)}.cmd-universal-times{position:absolute;right:14px;bottom:5px;display:flex;gap:7px;color:#77736d;font-size:.58rem;pointer-events:none}.cmd-universal-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-      @media(max-width:680px){body.cmd-universal-open{padding-bottom:calc(172px + env(safe-area-inset-bottom))!important}.cmd-universal-player{right:8px;bottom:max(8px,env(safe-area-inset-bottom));left:8px;width:calc(100% - 16px)}.cmd-universal-shell{grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto 32px;padding:10px 11px 12px;border-radius:21px;gap:8px 10px}.cmd-universal-art{width:48px;height:48px;border-radius:11px}.cmd-universal-controls{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.cmd-universal-controls button,.cmd-universal-controls .cmd-universal-toggle{width:100%;height:38px;border-radius:999px}.cmd-universal-title{font-size:.96rem}.cmd-universal-detail{font-size:.66rem}.cmd-universal-story{font-size:.64rem!important}.cmd-universal-times{display:none}}
-      .cmd-listening-options{grid-column:1/-1;font-size:.78rem}.cmd-listening-options summary{min-height:32px;display:flex;align-items:center;cursor:pointer;color:#d7d1c7}.cmd-listening-options[open]{max-height:180px;overflow:auto}.cmd-listening-options p{margin:8px 0;color:#aaa59d}.cmd-listening-options button,.cmd-listening-options .cmd-my-music{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #555;border-radius:10px;background:#191919;color:#f5f1ea;font:inherit;text-decoration:none}.cmd-listening-options button:focus-visible,.cmd-listening-options summary:focus-visible{outline:2px solid #f2efe8;outline-offset:2px}.cmd-listening-options [hidden]{display:none!important}.cmd-moment-copy{width:100%;box-sizing:border-box;margin:6px 0;padding:10px;background:#111;color:#f5f1ea;border:1px solid #555;border-radius:8px}.cmd-universal-controls button{min-height:44px}.cmd-universal-times{position:static;grid-column:1/-1;grid-row:3;justify-content:flex-end}
-      body.cmd-universal-open{padding-bottom:var(--cmd-player-clearance,240px)!important}
-      .cmd-universal-controls .cmd-universal-like[aria-pressed="true"]{background:#d6ebc5;color:#172010;border-color:#d6ebc5}
-      .cmd-universal-controls .cmd-universal-share.is-copy-link{font-size:.75rem;line-height:1.15;padding:0 4px}.cmd-copy-song-link{margin-right:6px}
-      .cmd-universal-copy,.cmd-universal-art{touch-action:pan-y;user-select:none;-webkit-user-select:none}
-      .cmd-universal-times{display:flex;grid-row:auto;color:#b5b1a8;font-size:.66rem}
-      @media(max-width:680px){.cmd-universal-controls{grid-template-columns:repeat(5,minmax(0,1fr))}}
-      @media(prefers-reduced-motion:reduce){.cmd-universal-player *{scroll-behavior:auto!important}}
+      .cmd-universal-replaced,.cmd-universal-player[hidden],.cmd-universal-player [hidden],
+      html.cmd-video-view .cmd-universal-player,html.cmd-video-view .cmd-site-session-pill,html.cmd-video-view .cmd-resume-music{display:none!important}
+      body.cmd-universal-open{padding-bottom:var(--cmd-player-clearance,108px)!important}
+      .cmd-universal-player{--accent:#d5efaf;--surface:#141619;--muted:#bebfc4;position:fixed;inset:auto 0 0;z-index:2147483500;isolation:isolate;margin:0;padding:0 0 env(safe-area-inset-bottom);width:100%;max-width:none;border:0;border-top:1px solid #ffffff24;background:var(--surface);color:#fff;box-shadow:0 -5px 24px #0003;font:500 14px/1.3 system-ui,sans-serif;text-align:left;letter-spacing:normal;text-transform:none}
+      .cmd-universal-player *{box-sizing:border-box;letter-spacing:normal}
+      .cmd-universal-shell{position:relative;display:grid;align-items:center;grid-template-columns:44px minmax(160px,1.25fr) auto minmax(100px,1fr) auto repeat(5,44px);grid-template-areas:"art copy transport seek time like share words more close";gap:6px;max-width:1680px;margin:auto;padding:7px max(14px,env(safe-area-inset-right)) 7px max(14px,env(safe-area-inset-left))}
+      .cmd-universal-player button,.cmd-universal-player summary{appearance:none;display:inline-grid;place-items:center;align-content:center;min-height:0;margin:0;padding:0;line-height:1;cursor:pointer;border:0;border-radius:50%;color:inherit;background:none;box-shadow:none;font:inherit;text-transform:none}
+      .cmd-universal-player :is(button,summary,a):hover{background-color:#ffffff16;color:#fff}
+      .cmd-universal-player :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+      .cmd-universal-player button:disabled{cursor:default;opacity:.4}
+      .cmd-universal-player .cmd-universal-art{grid-area:art;position:relative;width:44px;height:44px;overflow:hidden;border-radius:6px;background:#292b2f}
+      .cmd-universal-art img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+      .cmd-universal-art span{position:absolute;inset:0;place-items:center;display:grid;background:#0008;opacity:0}
+      .cmd-universal-art:is(:hover,:focus-visible) span{opacity:1}
+      .cmd-universal-copy,.cmd-universal-art{touch-action:pan-y;user-select:none}
+      .cmd-universal-copy{grid-area:copy;min-width:0;padding-inline:5px}
+      .cmd-universal-player .cmd-universal-title,.cmd-universal-player .cmd-universal-detail{display:block;max-width:100%;width:100%;background:none;border-radius:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;text-align:left;line-height:1.35}
+      .cmd-universal-player .cmd-universal-title{font-weight:750;font-size:15px}
+      .cmd-universal-player .cmd-universal-title:hover{text-decoration:underline}
+      .cmd-universal-player .cmd-universal-detail{font-size:13px;color:var(--muted);margin-top:2px}
+      .cmd-universal-controls{display:contents}
+      .cmd-transport{grid-area:transport;display:flex;align-items:center;gap:3px}
+      .cmd-universal-controls button,.cmd-universal-player .cmd-close,.cmd-universal-player .cmd-show-lyrics,.cmd-universal-player summary{width:44px;height:44px;font-size:20px;line-height:1}
+      .cmd-universal-controls .cmd-universal-toggle{background:#f7f8f6;color:#111;font-size:16px;font-weight:900}
+      .cmd-universal-controls .cmd-universal-toggle,.cmd-universal-controls .cmd-universal-share:not(.is-copy-link){font-size:0}
+      .cmd-universal-toggle::before{content:"";width:15px;height:17px;background:currentColor;clip-path:polygon(12% 0,100% 50%,12% 100%)}
+      .cmd-universal-toggle[aria-label="Pause"]::before{clip-path:none;background:linear-gradient(90deg,currentColor 34%,transparent 34% 66%,currentColor 66%)}
+      .cmd-universal-controls .cmd-universal-share:not(.is-copy-link)::before{content:"";width:16px;height:16px;background:currentColor;clip-path:polygon(20% 0,100% 0,100% 80%,87% 80%,87% 22%,9% 100%,0 91%,78% 13%,20% 13%)}
+      .cmd-listening-options:not([open]) .cmd-menu{display:none}
+      .cmd-universal-controls .cmd-universal-toggle:hover{background:var(--accent);color:#111}
+      .cmd-universal-controls .cmd-universal-like{grid-area:like;font-size:24px}
+      .cmd-universal-controls .cmd-universal-like[aria-pressed=true],.cmd-universal-player .cmd-show-lyrics[aria-expanded=true],.cmd-listening-options[open] summary{color:var(--accent)}
+      .cmd-universal-controls .cmd-universal-share{grid-area:share}
+      .cmd-universal-controls .cmd-universal-share.is-copy-link{font-size:11px;line-height:1.1}
+      .cmd-universal-player .cmd-show-lyrics{grid-area:words;width:100%;font-size:12px;font-weight:700}
+      .cmd-universal-player .cmd-close{grid-area:close;font-size:24px;color:var(--muted)}
+      .cmd-universal-progress{grid-area:seek;position:relative;height:32px;margin:0 8px;touch-action:none;user-select:none;cursor:pointer}
+      .cmd-universal-progress::before,.cmd-universal-progress span,.cmd-universal-thumb{position:absolute;left:0;top:50%;transform:translateY(-50%);height:5px;border-radius:10px;background:var(--accent);pointer-events:none}
+      .cmd-universal-progress::before{content:"";width:100%;background:#ffffff40}
+      .cmd-universal-progress span{width:0}
+      .cmd-universal-thumb{transform:translate(-50%,-50%);width:11px;height:11px;background:#fff}
+      .cmd-universal-progress:is(:hover,:focus-visible,.is-scrubbing) .cmd-universal-thumb{width:15px;height:15px}
+      .cmd-universal-times{grid-area:time;display:flex;gap:4px;font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap;color:var(--muted)}
+      .cmd-universal-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .cmd-listening-options{grid-area:more;position:static;display:block;margin:0;padding:0;border:0;background:none;box-shadow:none}
+      .cmd-universal-player .cmd-listening-options summary{list-style:none;font-size:0}
+      .cmd-universal-player .cmd-listening-options summary::before{content:"•••";font:700 16px/1 system-ui;letter-spacing:1px}
+      .cmd-listening-options summary::-webkit-details-marker,.cmd-listening-options summary::after{display:none}
+      .cmd-menu,.cmd-lyric-panel{position:absolute;bottom:100%;right:8px;width:min(390px,calc(100% - 16px));max-height:calc(100dvh - 130px - env(safe-area-inset-bottom));padding:16px;background:#17191c;border:1px solid #ffffff29;border-radius:16px 16px 0 0;box-shadow:0 -12px 48px #0006;overflow:auto;overscroll-behavior:contain;text-align:left}
+      .cmd-listening-options .cmd-menu{font-size:14px;line-height:1.35}
+      .cmd-menu p{margin:8px 0;color:var(--muted);font:inherit}
+      .cmd-menu .cmd-listening-next{font-weight:750;color:#f5f5f5}
+      .cmd-universal-player .cmd-menu :is(a,button),.cmd-universal-player .cmd-sheet-head button{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 11px;margin:3px 0;border-radius:9px;background:#ffffff0d;font-size:14px;color:#fafafa;text-decoration:none}
+      .cmd-menu .cmd-universal-context,.cmd-lyric-mode{color:var(--accent);font-size:13px;font-weight:650}
+      .cmd-menu .cmd-moment-copy{width:100%;margin:4px 0;padding:9px;background:#111;color:white;border:1px solid #aaa}
+      .cmd-lyric-panel{width:min(850px,calc(100% - 16px));left:0;right:0;margin:auto;overflow:hidden;display:flex;flex-direction:column;padding:0}
+      .cmd-sheet-head .cmd-lyric-mode{flex:1}
+      .cmd-universal-player .cmd-sheet-head button[aria-pressed=true]{background:var(--accent);color:#111}
+      .cmd-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 16px;border-bottom:1px solid #ffffff21}
+      .cmd-lyric-lines{position:relative;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;height:min(56dvh,540px);padding:10px 12px 16px}
+      .cmd-universal-player .cmd-lyric-lines button{display:block;width:100%;padding:9px;border-radius:8px;text-align:center;font-size:clamp(18px,2.3vw,32px);font-weight:700;line-height:1.35;color:#a8a8a8;white-space:normal;text-wrap:balance}
+      .cmd-universal-player .cmd-lyric-lines button[aria-current=true]{color:var(--accent);background:#c7eea40c}
+      @media(min-width:1400px){.cmd-universal-shell{gap:10px}.cmd-universal-player .cmd-universal-detail,.cmd-universal-times{font-size:15px}.cmd-universal-player .cmd-universal-title{font-size:17px}}
+      @media(max-width:1000px){.cmd-universal-shell{gap:2px;padding-inline:6px;grid-template-columns:44px minmax(140px,1.35fr) auto minmax(72px,1fr) auto repeat(5,44px)}}
+      @media(max-width:760px){
+        .cmd-sheet-head{padding:4px 8px;gap:4px}.cmd-universal-player .cmd-sheet-head button{font-size:12px;padding:6px 8px}
+        .cmd-universal-shell{grid-template-columns:40px 1fr 1fr repeat(5,38px);grid-template-areas:"art copy copy like share words more close" "transport transport seek seek seek seek time time";gap:1px 0;padding:5px 5px 4px}
+        .cmd-universal-player .cmd-universal-art{width:39px;height:39px}
+        .cmd-universal-player .cmd-universal-title{font-size:14px}
+        .cmd-universal-player .cmd-universal-detail{font-size:12px}
+        .cmd-universal-controls button,.cmd-universal-player .cmd-close,.cmd-universal-player summary{width:38px;height:42px}
+        .cmd-transport{gap:2px}
+        .cmd-universal-times{justify-content:center;font-size:11px;gap:2px}
+        .cmd-universal-player .cmd-show-lyrics{font-size:11px}
+        .cmd-universal-progress{margin:0 12px}
+      }
+      @media(max-width:405px){.cmd-universal-shell{grid-template-columns:40px 92px minmax(0,1fr) repeat(5,35px)}.cmd-universal-controls button,.cmd-universal-player .cmd-close,.cmd-universal-player summary{width:35px}}
+      .cmd-universal-player .cmd-transport button{width:44px;height:44px}
+      @media(max-width:440px){.cmd-transport{gap:0}}
+      @media(max-height:470px){.cmd-lyric-lines{height:40dvh}.cmd-universal-player .cmd-lyric-lines button{font-size:17px;padding:6px}}
     `;
     document.head.appendChild(style);
   }
@@ -154,17 +236,49 @@
     root=document.createElement('section');root.className='cmd-universal-player';root.hidden=true;root.setAttribute('aria-label','Site-wide music player');
     root.innerHTML=`<div class="cmd-universal-shell">
       <button class="cmd-universal-art" type="button" aria-label="Play or pause"><img alt=""><span aria-hidden="true">▶</span></button>
-      <div class="cmd-universal-copy"><small class="cmd-universal-context">Play the site</small><button class="cmd-universal-title" type="button">Choose a song</button><span class="cmd-universal-detail">Ready</span><a class="cmd-universal-story" href="/music/">Browse music →</a></div>
-      <div class="cmd-universal-controls" role="group" aria-label="Playback controls"><button class="cmd-universal-prev" type="button" aria-label="Previous song">↶</button><button class="cmd-universal-toggle" type="button" aria-label="Play">▶</button><button class="cmd-universal-next" type="button" aria-label="Next song">↷</button><button class="cmd-universal-like" type="button" aria-label="Like current song" aria-pressed="false" disabled>♡</button><button class="cmd-universal-share" type="button" aria-label="Share current song">↗</button></div>
+      <div class="cmd-universal-copy"><button class="cmd-universal-title" type="button">Choose a song</button><span class="cmd-universal-detail">Ready</span></div>
+      <div class="cmd-universal-controls" role="group" aria-label="Playback controls"><div class="cmd-transport"><button class="cmd-universal-prev" type="button" aria-label="Previous song"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 3h2v14H3zm14 0L6 10l11 7z"/></svg></button><button class="cmd-universal-toggle" type="button" aria-label="Play">▶</button><button class="cmd-universal-next" type="button" aria-label="Next song"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M15 3h2v14h-2zM3 3l11 7-11 7z"/></svg></button></div><button class="cmd-universal-like" type="button" aria-label="Like current song" aria-pressed="false" disabled>♡</button><button class="cmd-universal-share" type="button" aria-label="Share current song">↗</button></div>
       <div class="cmd-universal-progress" role="slider" tabindex="0" aria-label="Seek through song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span><i class="cmd-universal-thumb" aria-hidden="true"></i></div>
-      <div class="cmd-universal-times"><span class="cmd-universal-current">0:00</span><span>/</span><span class="cmd-universal-duration">0:00</span></div><details class="cmd-listening-options"><summary>Up next &amp; listening options</summary><p class="cmd-listening-next"></p><a class="cmd-my-music" href="/my-music/">My Music</a> <button class="cmd-share-moment" type="button" disabled>Share this moment · 0:00</button><p class="cmd-moment-status" role="status"></p><input class="cmd-moment-copy" aria-label="Song moment link — select and copy" type="url" readonly hidden><p>Swipe the artwork or title left for next, right for previous. Tap the title to return to the playing song.</p><button class="cmd-song-break" type="button">Take a break from this song</button><p>Skips this song and its versions for 30 days on this browser. You can still choose it directly.</p><p class="cmd-break-message" role="status"></p><button class="cmd-undo-break" type="button" hidden>Undo song break</button></details><span class="cmd-universal-live" aria-live="polite"></span></div>`;
+      <div class="cmd-universal-times"><span class="cmd-universal-current">0:00</span><span>/</span><span class="cmd-universal-duration">0:00</span></div>
+      <button class="cmd-show-lyrics" type="button" aria-expanded="false" aria-controls="cmd-lyrics" disabled>Lyrics</button>
+      <div class="cmd-lyric-panel" id="cmd-lyrics" hidden data-no-swipe>
+        <div class="cmd-sheet-head"><span class="cmd-lyric-mode"></span><button type="button" class="cmd-match-line" hidden>Match lines</button><button type="button" class="cmd-reset-lines" hidden>Reset</button><button type="button" class="cmd-sheet-close" aria-label="Hide lyrics">×</button></div>
+        <div class="cmd-lyric-lines" tabindex="0" role="region" aria-label="Song lyrics"></div>
+      </div>
+      <details class="cmd-listening-options"><summary title="Up next &amp; listening options">Up next &amp; listening options</summary><div class="cmd-menu"><small class="cmd-universal-context">Play the site</small><p class="cmd-listening-next"></p><a class="cmd-universal-story" href="/music/">Browse music →</a> <a href="https://xmas.jokes.win/heist" target="_blank" rel="noopener">Christmas puzzle</a> <a class="cmd-my-music" href="/my-music/">My Music</a> <button class="cmd-share-moment" type="button" disabled>Share this moment · 0:00</button><p class="cmd-moment-status" role="status"></p><input class="cmd-moment-copy" aria-label="Song moment link — select and copy" type="url" readonly hidden><p>Swipe the artwork or title left for next, right for previous. Tap the title to return to the playing song.</p><button class="cmd-song-break" type="button">Take a break from this song</button><p>Skips this song and its versions for 30 days on this browser. You can still choose it directly.</p><p class="cmd-break-message" role="status"></p><button class="cmd-undo-break" type="button" hidden>Undo song break</button></div></details>
+      <button class="cmd-close" type="button" aria-label="Pause music and close player" title="Pause and close">×</button><span class="cmd-universal-live" aria-live="polite"></span></div>`;
     document.body.appendChild(root);
     const q=s=>root.querySelector(s);
     nodes={art:q('.cmd-universal-art'),image:q('img'),icon:q('.cmd-universal-art span'),context:q('.cmd-universal-context'),title:q('.cmd-universal-title'),detail:q('.cmd-universal-detail'),story:q('.cmd-universal-story'),previous:q('.cmd-universal-prev'),toggle:q('.cmd-universal-toggle'),next:q('.cmd-universal-next'),share:q('.cmd-universal-share'),progress:q('.cmd-universal-progress'),bar:q('.cmd-universal-progress span'),thumb:q('.cmd-universal-thumb'),current:q('.cmd-universal-current'),duration:q('.cmd-universal-duration'),live:q('.cmd-universal-live'),options:q('.cmd-listening-options'),upcoming:q('.cmd-listening-next'),songBreak:q('.cmd-song-break'),breakMessage:q('.cmd-break-message'),undoBreak:q('.cmd-undo-break')};
-    nodes.options.addEventListener('toggle',()=>window.CMDPersistentSite?.refreshClearance?.());
+    nodes.options.addEventListener('toggle',()=>{
+      if(nodes.options.open)lyricDisplay?.close();
+      window.CMDPersistentSite?.refreshClearance?.();
+    });
+    q('.cmd-close')?.addEventListener('click',dismiss);
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&(nodes.options.open||lyricDisplay?.isOpen())){
+        const key=nodes.options.open?q('summary'):q('.cmd-show-lyrics');
+        closePanels();key?.focus();
+      }
+    });
+    document.addEventListener('pointerdown',event=>{
+      if(nodes.options.open&&!nodes.options.contains(event.target))nodes.options.open=false;
+    },true);
+    if(q('.cmd-show-lyrics')&&!parentPlayer()){
+      loadFeature('CMDPlayerLyrics','/player-lyrics.js?v=20261219-1').then(feature=>{
+        if(!feature)return;
+        lyricDisplay=feature.mount(root,seconds=>{
+          if(!active)return;
+          active.seek(seconds);
+          if(!active.playing())active.play();
+          render();
+        });
+        render();
+      });
+    }
     nodes.shareMoment=q('.cmd-share-moment');nodes.momentStatus=q('.cmd-moment-status');nodes.momentCopy=q('.cmd-moment-copy');
     const copySong=document.createElement('button');copySong.className='cmd-copy-song-link';copySong.type='button';copySong.textContent='Copy song link';
-    nodes.options.insertBefore(copySong,nodes.options.querySelector('.cmd-share-moment'));
+    (q('.cmd-menu')||nodes.options).insertBefore(copySong,nodes.options.querySelector('.cmd-share-moment'));
     copySong.addEventListener('click',()=>void shareActive(true));
     nodes.shareMoment?.addEventListener('click',()=>void shareMoment());
     nodes.like=q('.cmd-universal-like');
@@ -174,7 +288,7 @@
       taste.like(identity.songId,identity.variantId);render();
     });
     loadFeature('CMDSwipeNav','/swipe-nav.js?v=20260911-player').then(swipe=>swipe?.attach({
-      target:root,ignore:'.cmd-universal-controls, .cmd-universal-progress, details, a, input, textarea, select, [data-no-swipe]',
+      target:root,ignore:'.cmd-close, .cmd-show-lyrics, .cmd-universal-controls, .cmd-universal-progress, details, a, input, textarea, select, [data-no-swipe]',
       onNext:()=>active?.next?.(),onPrev:()=>{if(active?.previous){active.seek(0);active.previous()}}
     }));
     if(typeof ResizeObserver==='function')new ResizeObserver(()=>window.CMDPersistentSite?.refreshClearance?.()).observe(root);
@@ -259,7 +373,10 @@
     nodes.like.disabled=!identity.songId||!taste;nodes.like.textContent=liked?'♥':'♡';
     nodes.like.setAttribute('aria-pressed',String(liked));nodes.like.setAttribute('aria-label',`${liked?'Unlike':'Like'} ${track.title}`);
     const detail=message||active.status()||(playing?(upcoming?`Next: ${upcoming.title}`:'Playing'):media?.ended?'Loading next…':media?.paused?'Paused':'Ready');
-    nodes.detail.textContent=detail;const spoken=`${track.title}. ${playing?'Playing':detail}`;if(nodes.live.textContent!==spoken)nodes.live.textContent=spoken;
+    const words=!root.hidden&&lyricDisplay?.update(track,time,duration,media?.ended);
+    const subtitle=words&&!message&&!active.status()?words:detail;
+    if(nodes.detail.textContent!==subtitle)nodes.detail.textContent=subtitle;
+    const spoken=`${track.title}. ${playing?'Playing':detail}`;if(nodes.live.textContent!==spoken)nodes.live.textContent=spoken;
     nodes.icon.textContent=playing?'❚❚':'▶';nodes.toggle.textContent=playing?'❚❚':'▶';nodes.toggle.setAttribute('aria-label',playing?'Pause':'Play');nodes.art.setAttribute('aria-label',playing?`Pause ${track.title}`:`Play ${track.title}`);
     nodes.previous.disabled=typeof active.previous!=='function';nodes.next.disabled=typeof active.next!=='function';nodes.share.disabled=typeof active.share!=='function';
     const copyInFacebook=Boolean(window.CMDShare?.isFacebookBrowser?.());
@@ -278,14 +395,18 @@
       if((key!==lastMediaKey||nav.mediaSession.metadata?.title!==track.title)&&Metadata)try{nav.mediaSession.metadata=new Metadata({title:track.title,artist:track.artist,album:track.project||'Play the site',artwork:track.cover?[{src:absolute(track.cover)}]:[]});lastMediaKey=key}catch{}
       try{nav.mediaSession.playbackState=playing?'playing':'paused';if(Number.isFinite(duration)&&duration>0)nav.mediaSession.setPositionState({duration,playbackRate:media?.playbackRate||1,position:Math.min(time,duration)})}catch{}
     }
-    if(playing)void followTrack(track);
+    if(playing&&!dismissed)void followTrack(track);
   }
   function activate(adapter,{show=true,message='',passive=false}={}){
     if(!adapter)return;
     // Idle setup/time events from another player must not steal the dock.
+    if(dismissed){
+      if(passive&&!adapter.playing())return;
+      dismissed=false;
+    }
     if(passive&&active&&active!==adapter&&!adapter.playing())return;
     active=adapter;if(!parentPlayer())configureMediaSession(adapter);
-    if(show&&mount()){root.hidden=false;document.body.classList.add('cmd-universal-open');window.CMDPersistentSite?.refreshClearance?.()}
+    if(show&&!parentPlayer()&&mount()){root.hidden=false;document.body.classList.add('cmd-universal-open');window.CMDPersistentSite?.refreshClearance?.()}
     render(message);
   }
   function connect(options={}){
@@ -342,7 +463,7 @@
       activate(adapter,{show:true,passive:true});return true;
     }catch{return false}
   }
-  window.CMDUniversalPlayer={version:VERSION,connect,observeContinuous,adopt,followTrack,cancelFollow,resolveRoute,fallbackRoute,openCurrentTrack,getActive:()=>active?.handle||null,getTrack:activeTrack,getMedia:()=>active?.media()||null,control:(action,...args)=>{if(action==='share')return shareActive();if(action==='shareMoment')return shareMoment();if(['play','pause','toggle','next','previous','seek'].includes(action))return active?.[action]?.(...args)},refresh:()=>render(),contactUrl:CONTACT_URL};
+  window.CMDUniversalPlayer={version:VERSION,dismiss,closePanels,connect,observeContinuous,adopt,followTrack,cancelFollow,resolveRoute,fallbackRoute,openCurrentTrack,getActive:()=>active?.handle||null,getTrack:activeTrack,getMedia:()=>active?.media()||null,control:(action,...args)=>{if(action==='share')return shareActive();if(action==='shareMoment')return shareMoment();if(['play','pause','toggle','next','previous','seek'].includes(action))return active?.[action]?.(...args)},refresh:()=>render(),contactUrl:CONTACT_URL};
   loadFeature('CMDListenerTaste','/listener-taste.js?v=20260926-library-1').then(()=>render());
   loadFeature('CMDSongMoments','/song-moments.js?v=20260926-moments-1').then(()=>render());
   loadFeature('CMDShare','/share.js?v=20261019-story-share-1').then(()=>render());

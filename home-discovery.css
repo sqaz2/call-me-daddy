@@ -70,3 +70,10 @@
   .home-page .latest-head p { margin: 0; font-size: .9rem; }
   .home-page .briefing-head { gap: 12px; }
 }
+
+.home-search-actions .christmas-start { background: #163831; border-color: #518f75; color: #edffe9; }
+.home-search-actions .christmas-start:hover { background: #245346; }
+@media(max-width:520px) {
+  .home-search-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .home-search-actions .btn { padding-inline:5px; text-align:center; font-size:clamp(.72rem,3.5vw,.85rem); }
+}

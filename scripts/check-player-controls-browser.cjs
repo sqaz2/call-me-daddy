@@ -101,6 +101,31 @@ const {chromium}=require('playwright');
   assert.ok(panel.y>=0&&panel.y+panel.height<=720,'Expanded dock stays inside a narrow viewport');
   assert.ok(footer.y+footer.height<=panel.y,'The footer remains above the expanded player');
   assert.equal(await browsed.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  // An HDMI laptop can have only 600 CSS pixels left after browser chrome.
+  // Exercise the real paused owner and a separate, foreground release page.
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({width:1280,height:610});
+  await page.evaluate(()=>window.CMDPersistentSite.open('/motherfuckin-grinch/'));
+  await page.waitForFunction(()=>[...document.querySelectorAll('iframe')].some(f=>f.contentDocument?.getElementById('cinema')&&f.contentDocument.readyState==='complete'));
+  const cinema=page.frames().find(f=>f.parentFrame()&&new URL(f.url()).pathname==='/motherfuckin-grinch/');
+  await dock.getByRole('button',{name:'Pause',exact:true}).click();
+  assert.ok((await dock.boundingBox()).height<=64,'The desktop transport takes just one row');
+  assert.equal(await page.locator('.cmd-site-session-pill:visible').count(),0);
+  await dock.locator('.cmd-close').click();
+  await dock.waitFor({state:'hidden'});
+  assert.equal(await page.evaluate(()=>window.CMDUniversalPlayer.getMedia().paused),true);
+  assert.equal(new URL(page.url()).pathname,'/motherfuckin-grinch/');
+  await cinema.locator('#play').click();
+  await dock.waitFor();
+  await dock.locator('.cmd-show-lyrics').click();
+  await dock.locator('.cmd-lyric-lines button').nth(2).click();
+  await page.waitForFunction(()=>window.CMDUniversalPlayer.getMedia().currentTime>=10.46);
+  // Isolate layout from CI browser codec support.
+  await cinema.locator('#cinema').evaluate(el=>{el.hidden=false});
+  await dock.waitFor({state:'hidden'});
+  await cinema.locator('#cinema').evaluate(el=>{el.hidden=true});
+  await dock.waitFor();
+  assert.equal(await dock.locator('.cmd-lyric-panel').isVisible(),false);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({exactVersionLike:true,homeLikesUpdate:true,likesPersist:true,returnToSong:true,swipeNextPrevious:true,verticalAndSeekSafe:true,oneAudioOwner:true,narrowPlayerAndFooterFit:true,errors}));
  }finally{await browser.close()}
