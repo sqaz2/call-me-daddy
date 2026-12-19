@@ -72,6 +72,7 @@ test('the published lyric index keeps timestamps, breaks and separate recordings
  assert.ok(rows.every(s=>s.cues?.length||s.lines?.length));
  assert.ok(rows.find(s=>s.song==='pull-me-like-that').lines[0].startsWith('Streetlight'));
  assert.ok(!rows.some(s=>s.song==='cut-from-the-same-fabric-instrumental'));
- assert.ok(!rows.some(s=>s.song==='numbness-as-a-trap'||s.song==='broke-my-mug-not-my-song'));
+ for(const row of rows.filter(s=>s.song==='numbness-as-a-trap'))assert.match(row.lines.join(' '),/ketamine/i);
+ for(const row of rows.filter(s=>s.song==='broke-my-mug-not-my-song'))assert.match(row.lines.join(' '),/\bmug\b/i);
  assert.ok(rows.find(s=>s.song==='namaste-hamster').lines.some(line=>/Namaste hamster/i.test(line)));
 });

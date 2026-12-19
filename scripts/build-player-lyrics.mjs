@@ -11,11 +11,53 @@ import {loadCatalog} from './sync-song-links.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 
+// Selected releases have the words in their actual MP3 but no usable
+// song-level sheet. Only read the relevant ID3 frames, never audio or artwork.
+// Tags can be stale too, so require matching words from the released song.
+const checks={
+  'big-dick-willy':/big dick willy/i,
+  'cheap-to-inform':/you gave me a roof/i,
+  'numbness-as-a-trap':/ketamine, take me out/i,
+  'will-to-live':/will to live don't leave/i,
+  'broke-my-mug-not-my-song':/\bmug\b/i,
+  'sqaz-kill-you':/\bkill you\b/i,
+  'ashes-in-eastwood':/\bmarshmallows?\b/i,
+  'find-your-people':/find your people/i
+};
+export function embeddedLyrics(file){
+  if(!fs.existsSync(file))return '';
+  const fd=fs.openSync(file,'r');
+  const header=Buffer.alloc(10);
+  const size=offset=>header.subarray(offset,offset+4).reduce((a,b)=>a*128+b,0);
+  try{
+    if(fs.readSync(fd,header,0,10,0)!==10||header.toString('ascii',0,3)!=='ID3')return '';
+    const version=header[3],end=10+size(6);
+    if(![3,4].includes(version)||header[5]&0xc0)return '';
+    for(let at=10;at+10<=end;){
+      if(fs.readSync(fd,header,0,10,at)!==10)break;
+      const type=header.toString('ascii',0,4);
+      const length=version===3?header.readUInt32BE(4):size(4);
+      if(!length||!header[0]||at+10+length>end)break;
+      if(type==='USLT'&&length>5&&length<65536&&!header[9]){
+        const body=Buffer.alloc(length);
+        if(fs.readSync(fd,body,0,length,at+10)!==length)break;
+        const codec=['latin1','utf-16','utf-16be','utf-8'][body[0]];
+        if(!codec)break;
+        const tag=new TextDecoder(codec).decode(body.subarray(4));
+        const split=tag.indexOf('\0');
+        if(split>=0)return tag.slice(split+1).replace(/\0/g,'').trim();
+      }
+      at+=10+length;
+    }
+    return '';
+  }finally{fs.closeSync(fd)}
+}
+
 export function lyricLines(raw=''){
   const text=raw.split(/^(?:# LYRICS|\[Lyrics\])\s*$/im).at(-1);
   const lines=[];
   for(const source of text.split(/\r?\n/)){
-    const line=source.replace(/\[[^\]]*\]/g,'').trim();
+    const line=source.replace(/^Verse 1\]/i,'').replace(/\[[^\]]*\]/g,'').trim();
     if(!line||/^(?:tags:|---|song lyrics:|title:|#|“Under Watch”|ONE BRICK$|THE COMMUNITY BOYFRIEND$|I’d Pick You First$)/i.test(line))continue;
     if(/^(?:(?:final|pre)[- ]?)?(?:verse|chorus|intro|outro|bridge|hook|pre|drop(?: \/ hook)?|refrain|instrumental|breakdown)(?:\s*\d+)?\s*[:.]?(?:\s*\(.*\))?$/i.test(line))continue;
     // A few archive sheets store a whole verse on one line. Wrap at word
@@ -73,10 +115,21 @@ export function buildPlayerLyrics(write=true){
       if(song.id==='her-story'&&v.id==='opening')continue;
       const editorial=EDITORIAL[song.id];
       const review=editorial?.variants?.[v.id]?.lyricsReview??editorial?.lyricsReview;
-      const lines=exact?null:lyricLines(versions[v.id]||(review?'':fallback)||versions.main);
+      let text=versions[v.id]||(review?'':fallback)||versions.main;
+      const check=checks[song.id];
+      if(!exact&&!text&&check){
+        const words=embeddedLyrics(path.join(root,decodeURIComponent(key)));
+        if(check.test(words))text=words;
+      }
+      const lines=exact?null:lyricLines(text);
       if(!exact&&!lines.length)continue;
       index[key]={song:song.id,version:v.id,...(exact?{cues}:{lines})};
     }
+  }
+  if(write){
+    const rows=Object.values(index);
+    console.log('Player lyrics for %d recordings and %d songs (%d with authored timings).',
+      rows.length,new Set(rows.map(r=>r.song)).size,rows.filter(r=>r.cues).length);
   }
   if(write)fs.writeFileSync(path.join(root,'data/player-lyrics.json'),JSON.stringify(index)+'\n');
   return index;
