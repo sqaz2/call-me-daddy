@@ -14,10 +14,10 @@ window.CMD_BRIEFING = {
       "songId": "krampus",
       "variantId": "main",
       "title": "Krampus – Wrong Fucking List",
-      "summary": "Dad grabs a bat. Grandma stuffs a twenty in the guy’s Santa hat. Hear what she says when somebody mentions the cops.",
+      "summary": "Dad grabs a bat. Grandma slips Krampus a twenty. Watch her face when someone asks, “Should we call the cops?”",
       "href": "/krampus/",
       "sharePath": "/updates/release-krampus/",
-      "cta": "Play Krampus",
+      "cta": "Watch the video",
       "featured": true,
       "cover": "/media/songs/2026/12/krampus/cover.jpg",
       "cardLines": [
@@ -25,8 +25,8 @@ window.CMD_BRIEFING = {
         "Wrong Fucking List"
       ],
       "cardTag": "Christmas dubstep · Explicit",
-      "cardSummary": "Krampus kicks in the door. Grandma tips him twenty bucks.",
-      "badge": "New single",
+      "cardSummary": "Grandma tips Krampus twenty bucks. Watch the music video.",
+      "badge": "New video",
       "intent": "laugh",
       "featuredOrder": 0.0017421602787456446
     },

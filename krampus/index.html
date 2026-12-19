@@ -8,11 +8,11 @@
   <link rel="canonical" href="https://callmedaddy.musicsubject.com/krampus/">
   <link rel="icon" type="image/jpeg" href="/media/songs/2026/12/krampus/cover.jpg">
   <link rel="apple-touch-icon" href="/media/songs/2026/12/krampus/cover.jpg">
-  <meta name="description" content="Krampus kicks in the door. Dad grabs a bat. Grandma slips him a twenty. A Christmas dubstep single by MusicSubject x CallMeDaddy.">
+  <meta name="description" content="Krampus kicks in the door. Dad grabs a bat. Grandma slips him a twenty. Watch the music video for Wrong Fucking List by MusicSubject x CallMeDaddy.">
   <meta property="og:type" content="music.song">
   <meta property="og:site_name" content="Call Me Daddy">
   <meta property="og:title" content="Santa finally read Grandma’s letter. — Krampus – Wrong Fucking List">
-  <meta property="og:description" content="Krampus kicks in the door. Dad grabs a bat. Grandma slips him a twenty. A Christmas dubstep single by MusicSubject x CallMeDaddy.">
+  <meta property="og:description" content="Krampus kicks in the door. Dad grabs a bat. Grandma slips him a twenty. Watch the music video for Wrong Fucking List by MusicSubject x CallMeDaddy.">
   <meta property="og:image" content="https://callmedaddy.musicsubject.com/media/songs/2026/12/krampus/cover.jpg">
   <meta property="og:image:alt" content="Krampus in a black shearling coat and ridged goat horns kicks a red Christmas door off its latch.">
   <meta property="og:image:width" content="1254">
@@ -26,7 +26,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicRecording", "name": "Krampus – Wrong Fucking List", "url": "https://callmedaddy.musicsubject.com/krampus/", "image": "https://callmedaddy.musicsubject.com/media/songs/2026/12/krampus/cover.jpg", "duration": "PT1M56S", "byArtist": [{"@type": "MusicGroup", "name": "MusicSubject"}, {"@type": "MusicGroup", "name": "CallMeDaddy"}], "audio": {"@type": "AudioObject", "contentUrl": "https://callmedaddy.musicsubject.com/media/songs/2026/12/krampus/Krampus.mp3", "encodingFormat": "audio/mpeg"}, "genre": "Dubstep", "datePublished": "2026-12-18", "isFamilyFriendly": false}</script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/share.css">
-  <link rel="stylesheet" href="/krampus/krampus.css">
+  <link rel="stylesheet" href="/krampus/krampus.css?v=video">
 </head>
 <body class="song-release krampus" data-song-id="krampus" data-radio-intent="laugh" data-default-version="main">
 <a class="skipSong" href="#listen">Skip to the song</a>
@@ -36,10 +36,31 @@
 </header>
 <main class="bound">
   <section id="listen" aria-labelledby="title">
-    <button type="button" id="releasePlay" aria-label="Play Krampus" aria-pressed="false">
-      <img src="/media/songs/2026/12/krampus/cover.jpg" alt="Krampus in a black shearling coat and ridged goat horns kicks a red Christmas door off its latch." width="1254" height="1254" fetchpriority="high">
-      <span class="disc"><svg class="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="start" d="M6 3.5a1 1 0 0 1 1.5-.9l14 8.5a1 1 0 0 1 0 1.8l-14 8.5a1 1 0 0 1-1.5-.9z"/><path class="stop" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></span>
-    </button>
+    <div class="visual">
+      <div id="cover">
+        <button type="button" id="releasePlay" aria-label="Play Krampus" aria-pressed="false">
+          <img src="/media/songs/2026/12/krampus/cover.jpg" alt="Krampus in a black shearling coat and ridged goat horns kicks a red Christmas door off its latch." width="1254" height="1254" fetchpriority="high">
+          <span class="disc"><svg class="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="start" d="M6 3.5a1 1 0 0 1 1.5-.9l14 8.5a1 1 0 0 1 0 1.8l-14 8.5a1 1 0 0 1-1.5-.9z"/><path class="stop" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></span>
+        </button>
+        <button id="watch" type="button" aria-controls="cinema" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4Z"/></svg>
+          Watch video
+        </button>
+      </div>
+      <div id="cinema" role="group" aria-label="Krampus music video" tabindex="-1" hidden>
+        <video id="film" muted playsinline preload="none" disablepictureinpicture data-src="/media/songs/2026/12/krampus/video.mp4" poster="/krampus/poster.jpg" aria-label="Wrong Fucking List"></video>
+        <button id="audioOnly" type="button" aria-label="Return to audio only">Audio only <span aria-hidden="true">×</span></button>
+        <div id="captions" hidden></div>
+        <div class="filmBar">
+          <button id="filmPlay" type="button" aria-label="Play" aria-pressed="false"><svg class="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="start" d="M6 3.5a1 1 0 0 1 1.5-.9l14 8.5a1 1 0 0 1 0 1.8l-14 8.5a1 1 0 0 1-1.5-.9z"/><path class="stop" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+          <span id="filmTime">0:00</span>
+          <input id="filmSeek" aria-label="Video position" type="range" min="0" max="115.82" step=".01" value="0">
+          <button id="cc" type="button" aria-label="Lyrics captions" aria-pressed="false">CC</button>
+          <button id="expand" type="button" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+        </div>
+      </div>
+      <p id="filmError" role="status" hidden>Video couldn’t load. <a href="/media/songs/2026/12/krampus/video.mp4">Open the MP4</a></p>
+    </div>
     <div class="record">
       <div class="label">Christmas dubstep <i></i> Buddy Mix <b aria-label="Explicit">E</b></div>
       <h1 id="title">Krampus <span>Wrong Fucking List</span></h1>
@@ -65,14 +86,15 @@
       <nav class="actions" aria-label="Song links">
         <a href="#words"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 10h14M3 15h18M3 20h10"/></svg>Lyrics</a>
         <a href="/media/songs/2026/12/krampus/Krampus.mp3" download="Krampus.mp3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v14m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download MP3</a>
+        <a href="/media/songs/2026/12/krampus/video.mp4" download="Krampus-Wrong-Fucking-List.mp4"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4Z"/></svg>MP4</a>
       </nav>
       <noscript><a href="/media/songs/2026/12/krampus/Krampus.mp3">Play the MP3</a></noscript>
     </div>
   </section>
-  <nav class="picks" aria-label="Skip to a moment">
-    <button type="button" data-cue="letter"><svg class="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="start" d="M6 3.5a1 1 0 0 1 1.5-.9l14 8.5a1 1 0 0 1 0 1.8l-14 8.5a1 1 0 0 1-1.5-.9z"/><path class="stop" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg><span>Grandma’s letter</span><small>0:57</small></button>
-    <button type="button" data-cue="buddy"><svg class="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="start" d="M6 3.5a1 1 0 0 1 1.5-.9l14 8.5a1 1 0 0 1 0 1.8l-14 8.5a1 1 0 0 1-1.5-.9z"/><path class="stop" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg><span>Wrong list, buddy</span><small>1:27</small></button>
-    <button type="button" data-cue="cops"><svg class="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="start" d="M6 3.5a1 1 0 0 1 1.5-.9l14 8.5a1 1 0 0 1 0 1.8l-14 8.5a1 1 0 0 1-1.5-.9z"/><path class="stop" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg><span>Call the cops?</span><small>1:40</small></button>
+  <nav class="picks" aria-label="Watch a scene">
+    <button type="button" data-cue="letter"><img src="/krampus/letter.jpg" width="300" height="165" alt=""><span>Grandma’s letter</span><small>0:57</small></button>
+    <button type="button" data-cue="buddy"><img src="/krampus/buddy.jpg" width="300" height="165" alt=""><span>Wrong list, buddy</span><small>1:27</small></button>
+    <button type="button" data-cue="cops"><img src="/krampus/cops.jpg" width="300" height="165" alt=""><span>Call the cops?</span><small>1:40</small></button>
   </nav>
   <section id="words" aria-labelledby="lyricsHeading">
     <div class="aside">
@@ -121,7 +143,7 @@
   </section>
   <section id="send" aria-labelledby="shareHeading">
     <h2 id="shareHeading">Who’s on your list?</h2>
-    <div data-share data-share-title="Krampus – Wrong Fucking List — MusicSubject x CallMeDaddy" data-share-label="Share Krampus" data-share-text="Dad grabs a bat. Grandma stuffs a twenty in the guy’s Santa hat. Hear what she says when somebody mentions the cops." data-share-url="https://callmedaddy.musicsubject.com/krampus/?version=main"></div>
+    <div data-share data-share-title="Krampus – Wrong Fucking List — MusicSubject x CallMeDaddy" data-share-label="Share Krampus" data-share-text="Dad grabs a bat. Grandma slips Krampus a twenty. Watch her face when someone asks, “Should we call the cops?”" data-share-url="https://callmedaddy.musicsubject.com/krampus/?version=main"></div>
   </section>
   <a class="companion" href="/motherfuckin-grinch/">
     <img src="/media/songs/2026/12/motherfuckin-grinch/cover.jpg" alt="" width="78" height="78" loading="lazy">
@@ -131,10 +153,10 @@
 </main>
 <footer class="bound"><a href="/music/">← All music</a><a href="#listen">Back to the song ↑</a></footer>
 <audio id="releaseAudio" preload="none" hidden></audio>
-<script src="/data/songs.js?v=20261218-krampus"></script>
-<script src="/data/song-lyrics.js?v=20261218-krampus"></script>
+<script src="/data/songs.js?v=20261218-krampus-video"></script>
+<script src="/data/song-lyrics.js?v=20261218-krampus-video"></script>
 <script src="/data/archive-catalog.js?v=20260824-3"></script>
-<script src="/data/radio-intents.js?v=20261218-krampus"></script>
+<script src="/data/radio-intents.js?v=20261218-krampus-video"></script>
 <script src="/data/2026-08-25-uploads.js?v=20260904-1"></script>
 <script src="/data/2026-08-26-uploads.js?v=20260827-3"></script>
 <script src="/data/2026-08-27-uploads.js?v=20260828-2"></script>
@@ -146,7 +168,8 @@
 <script src="/universal-player.js?v=20260911-source-sync"></script>
 <script src="/continuous-playback.js?v=20260911-source-sync"></script>
 <script src="/release-page/player.js?v=20260930-1"></script>
-<script src="/share.js?v=20261218-krampus"></script>
+<script src="/share.js?v=20261218-krampus-video"></script>
 <script src="/a-thousand-lives/lives.js?v=20261215-pair"></script>
+<script src="/krampus/video.js?v=1"></script>
 </body>
 </html>
