@@ -12,8 +12,9 @@
       "Wrong Fucking List",
       "Wrong Fucking List Buddy"
     ],
-    "description": "Krampus kicks in the door. Dad grabs a bat. Grandma slips him a twenty. A Christmas dubstep single by MusicSubject x CallMeDaddy.",
+    "description": "Krampus kicks in the door. Dad grabs a bat. Grandma slips him a twenty. Watch the music video for Wrong Fucking List by MusicSubject x CallMeDaddy.",
     "audio": "/media/songs/2026/12/krampus/Krampus.mp3",
+    "video": "/media/songs/2026/12/krampus/video.mp4",
     "cover": "/media/songs/2026/12/krampus/cover.jpg",
     "experience": "/krampus/",
     "shareUrl": "/krampus/?version=main",
@@ -73,10 +74,10 @@
     "songId": "krampus",
     "variantId": "main",
     "title": "Krampus – Wrong Fucking List",
-    "summary": "Dad grabs a bat. Grandma stuffs a twenty in the guy’s Santa hat. Hear what she says when somebody mentions the cops.",
+    "summary": "Dad grabs a bat. Grandma slips Krampus a twenty. Watch her face when someone asks, “Should we call the cops?”",
     "href": "/krampus/",
     "sharePath": "/updates/release-krampus/",
-    "cta": "Play Krampus",
+    "cta": "Watch the video",
     "featured": true,
     "cover": "/media/songs/2026/12/krampus/cover.jpg",
     "cardLines": [
@@ -84,8 +85,8 @@
       "Wrong Fucking List"
     ],
     "cardTag": "Christmas dubstep · Explicit",
-    "cardSummary": "Krampus kicks in the door. Grandma tips him twenty bucks.",
-    "badge": "New single",
+    "cardSummary": "Grandma tips Krampus twenty bucks. Watch the music video.",
+    "badge": "New video",
     "intent": "laugh"
   },
   "lyrics": {

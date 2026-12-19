@@ -32,3 +32,14 @@ test('Krampus cues follow the words in the Buddy performance', () => {
   assert.match(page, /id="buddy" data-at="87.22">Wrong fucking list, buddy!/);
   for (const [,id] of page.matchAll(/data-cue="([a-z]+)"/g)) assert.ok(page.includes('id="' + id + '" data-at='));
 });
+
+test('Krampus streams the verified fast-start video alongside the original player', () => {
+  const video = Buffer.concat(['00','01','02'].map(n => data('content/video/krampus/video.part' + n)));
+  assert.equal(createHash('sha256').update(video).digest('hex'), '825e330e31a0561034efc5766d95bcc780298f20be0e99f31c0d7ae10a01904a');
+  assert.ok(video.length < 25 * 1024 * 1024);
+  assert.ok(video.indexOf('moov') > 0 && video.indexOf('moov') < video.indexOf('mdat'));
+  assert.match(page, /<video id="film" muted playsinline preload="none"/);
+  assert.ok(page.includes('data-src="' + song.video + '"'));
+  assert.ok(page.includes('href="' + song.video + '" download'));
+  assert.match(page, /src="\/krampus\/video.js/);
+});

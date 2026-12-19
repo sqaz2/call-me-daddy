@@ -12,8 +12,9 @@ window.CMD_SONGS = [
       "Wrong Fucking List",
       "Wrong Fucking List Buddy"
     ],
-    "description": "Krampus kicks in the door. Dad grabs a bat. Grandma slips him a twenty. A Christmas dubstep single by MusicSubject x CallMeDaddy.",
+    "description": "Krampus kicks in the door. Dad grabs a bat. Grandma slips him a twenty. Watch the music video for Wrong Fucking List by MusicSubject x CallMeDaddy.",
     "audio": "/media/songs/2026/12/krampus/Krampus.mp3",
+    "video": "/media/songs/2026/12/krampus/video.mp4",
     "cover": "/media/songs/2026/12/krampus/cover.jpg",
     "experience": "/krampus/",
     "shareUrl": "/krampus/?version=main",
