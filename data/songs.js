@@ -1,6 +1,60 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "silence-is-violence",
+    "title": "Silence Is Violence",
+    "artist": "Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-21",
+    "aliases": [
+      "Random Acts of Kindness",
+      "Random Acts of Violence"
+    ],
+    "description": "A 21-second voice memo becomes a dubstep track. A choir sings the hook, the guitars take over, and one voice gets the last word.",
+    "audio": "/media/songs/2026/12/silence-is-violence/Silence-Is-Violence.mp3",
+    "cover": "/media/songs/2026/12/silence-is-violence/cover.jpg",
+    "experience": "/silence-is-violence/",
+    "shareUrl": "/silence-is-violence/?version=main",
+    "kind": "Dark melodic dubstep",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "dubstep",
+    "discoveryMoods": [
+      "reflective",
+      "tense",
+      "intense",
+      "cinematic"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Progressive Mix",
+        "audio": "/media/songs/2026/12/silence-is-violence/Silence-Is-Violence.mp3",
+        "cover": "/media/songs/2026/12/silence-is-violence/cover.jpg",
+        "date": "2026-12-21",
+        "duration": 298.08,
+        "genre": "Dubstep",
+        "experience": "/silence-is-violence/?version=main",
+        "shareUrl": "/silence-is-violence/?version=main",
+        "analysis": {
+          "bpmEstimate": 88,
+          "tempoStatus": "estimated",
+          "bpmRange": "88–90",
+          "keyEstimate": "F-sharp minor",
+          "keyStatus": "estimated",
+          "analyzedAt": "2026-12-21",
+          "sourceSha256": "97789823fc2d97a724815271bbc5995eccd3c492df4dd44a1fca9e0b85f43cb0",
+          "sourceBytes": 12529886,
+          "integratedLufs": -12,
+          "loudnessRangeLu": 3.8,
+          "method": "Arrangement timing and master key tag. EBU R128 loudness of the approved stereo mix.",
+          "tempoNote": "The opening follows an 88 BPM pulse. The guitar section gradually pushes it toward 90 BPM."
+        }
+      }
+    ]
+  },
+  {
     "id": "krampus",
     "title": "Krampus – Wrong Fucking List",
     "artist": "MusicSubject x CallMeDaddy",

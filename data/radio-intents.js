@@ -121,6 +121,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "silence-is-violence": {
+    "surprise": 88,
+    "laugh": 0,
+    "think": 97,
+    "level-up": 14,
+    "heavy": 94,
+    "old-files": 0
+  },
   "krampus": {
     "surprise": 88,
     "laugh": 100,

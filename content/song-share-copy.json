@@ -843,6 +843,16 @@
         "media/songs/2026/12/krampus/Krampus.mp3",
         "media/songs/2026/12/krampus/cover.jpg"
       ]
+    },
+    "silence-is-violence": {
+      "headline": "Who does your silence protect?",
+      "text": "Random acts of kindness. Random acts of violence.\n\nOne word changes the hook. Hear how a 21-second voice memo became Silence Is Violence, and stay for the last voice after the beat drops out.",
+      "description": "A 21-second voice memo becomes a dubstep track. A choir sings the hook, the guitars take over, and one voice gets the last word.",
+      "sources": [
+        "content/releases/2026-12-21-silence-is-violence.json",
+        "silence-is-violence/index.html",
+        "media/songs/2026/12/silence-is-violence/Silence-Is-Violence.mp3"
+      ]
     }
   }
 }
