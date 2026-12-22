@@ -3,13 +3,51 @@ const { chromium } = require('playwright');
 const { song } = require('../content/releases/2026-12-22-gimme-a-minute.json');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8765';
 const url = path => new URL(path, base).href;
+
+// Watch and Close are view changes. Even a quick pause/play, reload or
+// corrective seek on the song would be audible and must fail this check.
+async function monitor(page, seconds) {
+  await page.evaluate(t => { window.CMDUniversalPlayer.getMedia().currentTime = t; }, seconds);
+  await page.waitForFunction(t => {
+    const a = window.CMDUniversalPlayer.getMedia();
+    return !a.paused && !a.seeking && a.currentTime > t + .2;
+  }, seconds);
+  await page.evaluate(() => {
+    const a = window.CMDUniversalPlayer.getMedia();
+    const events = [], controller = new AbortController();
+    window.probe = { a, src:a.src, start:a.currentTime, events, controller };
+    for (const type of ['pause','play','seeking','emptied','loadstart','ended']) {
+      a.addEventListener(type, () => events.push(type), { signal:controller.signal });
+    }
+  });
+}
+async function checkAudio(page, stop = true) {
+  const result = await page.evaluate(stop => {
+    const { a, src, start, events, controller } = window.probe;
+    if (stop) controller.abort();
+    return { same:a === window.CMDUniversalPlayer.getMedia() && a.src === src,
+      advancing:!a.paused && a.currentTime > start, events };
+  }, stop);
+  assert.deepEqual(result, { same:true, advancing:true, events:[] });
+}
+async function synced(view, variant) {
+  await view.waitForFunction(src => {
+    const a = window.top.CMDUniversalPlayer.getMedia();
+    return !cinema.hidden && !cinema.classList.contains('syncing') && film.src === src &&
+      film.muted && !film.paused && !film.seeking && film.currentTime > .1 &&
+      Math.abs(film.currentTime - a.currentTime) < .12;
+  }, url(variant.video.replace(/\.mp4$/, '.picture.mp4')));
+}
+
 (async () => {
   const browser = await chromium.launch({ headless:true });
   try {
     const errors = [];
     const open = async (path, mobile = true) => {
       const p = await browser.newPage(mobile ? { viewport:{ width:390, height:844 }, isMobile:true, hasTouch:true } : {});
-      p.setDefaultTimeout(12000);
+      p.setDefaultTimeout(process.env.BASE_URL ? 30000 : 12000);
+      await p.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin
+        ? route.continue() : route.abort());
       p.on('pageerror', e => errors.push(e.message));
       await p.goto(url(path));
       return p;
@@ -24,13 +62,10 @@ const url = path => new URL(path, base).href;
         const a = window.CMDUniversalPlayer.getMedia();
         return a?.src === src && !a.paused && a.currentTime > .12;
       }, url(v.audio));
-      await p.evaluate(() => { window.CMDUniversalPlayer.getMedia().currentTime = 9; });
+      await monitor(p, 45);
       await p.locator('[data-watch="' + v.id + '"]').click();
-      await p.waitForFunction(src => {
-        const a = window.CMDUniversalPlayer.getMedia();
-        return !cinema.hidden && film.src === src && !film.paused && film.currentTime > 9 &&
-          film.muted && Math.abs(film.currentTime - a.currentTime) < .3;
-      }, url(v.video));
+      await synced(p, v);
+      await checkAudio(p, v === song.variants[0]);
       assert.equal(await p.locator('#filmError').isVisible(), false);
       assert.equal(await p.locator('[data-cut][aria-pressed=true]').getAttribute('data-cut'), v.id);
       assert.equal(await p.evaluate(() => window.CMDUniversalPlayer.getTrack().variantId), v.id);
@@ -44,16 +79,50 @@ const url = path => new URL(path, base).href;
         });
         await p.click('#toggleFilm');
         await p.waitForFunction(() => film.currentTime > 31 && !film.paused);
+        await synced(p, v);
+        await monitor(p, 47);
+        await synced(p, v);
       }
       await p.click('#closeFilm');
       await p.waitForFunction(() => cinema.hidden && !window.CMDUniversalPlayer.getMedia().paused);
+      await checkAudio(p);
       console.log('Audio, video and handoff passed', v.id);
     }
     await p.close();
     const direct = await open(song.variants[4].experience, false);
-    await direct.click('#releasePlay');
+    await direct.click('[data-watch="' + song.variants[4].id + '"]');
     await direct.waitForFunction(src => window.CMDUniversalPlayer.getMedia()?.src === src && !window.CMDUniversalPlayer.getMedia().paused, url(song.variants[4].audio));
+    await synced(direct, song.variants[4]);
     await direct.close();
+
+    // Recreate the main player → Open song story → Watch path. Hold the
+    // first video request until the song has progressed past the tap time.
+    const target = song.variants[4];
+    const story = await open('/music/?song=' + song.id + '&version=' + target.id);
+    await story.tap('#listenPlay');
+    await story.waitForFunction(() => window.CMDUniversalPlayer.getMedia()?.currentTime > .25);
+    await monitor(story, 61);
+    await story.tap('#listenStory');
+    await story.waitForFunction(() => window.CMDPersistentSite.viewingDocument()?.body?.dataset.songId === 'gimme-a-minute');
+    const album = story.frames().find(f => f !== story.mainFrame() && f.url().includes('/gimme-a-minute/'));
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    await story.route('**/*.picture.mp4', async route => { await gate; await route.fallback(); }, { times:1 });
+    try {
+      await album.tap('[data-watch="' + target.id + '"]');
+      await album.waitForSelector('#cinema.syncing #filmSync');
+      await story.waitForFunction(() => {
+        const t = window.probe.a.currentTime;
+        window.atTap ??= t;
+        return t > window.atTap + .65;
+      });
+      await checkAudio(story, false);
+    } finally { release(); }
+    await synced(album, target);
+    await album.click('#closeFilm');
+    await checkAudio(story);
+    console.log('Song story, delayed video, and uninterrupted return to listening passed', target.id);
+    await story.close();
     const home = await open('/');
     assert.equal(await home.locator('[data-home-song="gimme-a-minute"]').count(), 1);
     assert.equal(await home.locator('[data-home-song="gimme-a-minute"] a').getAttribute('href'), song.experience);
@@ -69,7 +138,7 @@ const url = path => new URL(path, base).href;
     await home.waitForFunction(() => window.CMDPersistentSite.viewingDocument().body.dataset.songId === 'gimme-a-minute');
     const view = home.frames().find(f => f !== home.mainFrame() && f.url().includes('/gimme-a-minute/'));
     await view.locator('[data-watch="' + playing.id + '"]').click();
-    await view.waitForFunction(() => !film.paused && film.currentTime > .1);
+    await synced(view, song.variants.find(v => v.id === playing.id));
     assert.equal(await home.evaluate(() => window.originalAudio === window.CMDUniversalPlayer.getMedia()), true);
     await view.click('#closeFilm');
     await home.evaluate(() => { originalAudio.currentTime = originalAudio.duration - .4; });

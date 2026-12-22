@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/share.css">
-  <link rel="stylesheet" href="/gimme-a-minute/album.css?v=1">
+  <link rel="stylesheet" href="/gimme-a-minute/album.css?v=20261222-sync">
 </head>
 <body class="song-release album" data-song-id="gimme-a-minute" data-radio-intent="laugh">
 <div class="sleeve">
@@ -42,7 +42,10 @@
     <section class="side" aria-label="Album tracks">
       <p id="filmTitle"></p>
       <section id="cinema" tabindex="-1" data-no-swipe hidden aria-label="Music video">
-        <video id="film" muted playsinline preload="none" disablepictureinpicture aria-label="Music video"></video>
+        <div class="screen">
+          <video id="film" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Music video"></video>
+          <span id="filmSync" role="status">Syncing video…</span>
+        </div>
         <div class="film-controls">
           <button id="toggleFilm" aria-label="Pause video" type="button">❚❚</button>
           <input type="range" step="0.1" min="0" value="0" id="filmSeek" aria-label="Seek video">
@@ -164,6 +167,6 @@
 <script src="/continuous-playback.js?v=20260911-source-sync"></script>
 <script src="/release-page/player.js?v=20260930-1"></script>
 <script src="/share.js?v=20261222-album"></script>
-<script src="/gimme-a-minute/album.js?v=1"></script>
+<script src="/gimme-a-minute/album.js?v=20261222-sync"></script>
 </body>
 </html>

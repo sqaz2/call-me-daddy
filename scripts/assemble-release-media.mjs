@@ -1,8 +1,42 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 
-// Keep the parts private. Publish one seekable MP4 per recording, after
-// checking it against the approved web file.
+// The album uses fast-start, non-fragmented MP4s with 32-bit box lengths.
+// Return views into the verified data, only at actual box boundaries.
+function boxes(data, name) {
+  const matches = [];
+  for (let start = 0; start < data.length;) {
+    const size = data.readUInt32BE(start);
+    if (size < 8 || start + size > data.length) throw new Error('Invalid album MP4 box');
+    if (data.toString('ascii', start + 4, start + 8) === name) {
+      matches.push(data.subarray(start, start + size));
+    }
+    start += size;
+  }
+  return matches;
+}
+
+// Keep every sample offset, edit list and keyframe intact. Mark the audio
+// track description as padding so mobile players see only a video track.
+// The original file, including its soundtrack, stays available unchanged.
+function pictureOnly(video) {
+  const [movie] = boxes(video, 'moov');
+  const tracks = boxes(movie.subarray(8), 'trak');
+  const handler = track => {
+    const [media] = boxes(track.subarray(8), 'mdia');
+    const [descriptor] = boxes(media.subarray(8), 'hdlr');
+    return descriptor.toString('ascii', 16, 20);
+  };
+  const sound = tracks.find(track => handler(track) === 'soun');
+  if (tracks.length !== 2 || !sound || !tracks.some(track => handler(track) === 'vide')) {
+    throw new Error('Expected one video and one audio track for the album');
+  }
+  sound.write('free', 4, 'ascii');
+  sound.fill(0, 8);
+  return video;
+}
+
+// Keep the parts private. Verify the approved web file before publishing.
 function assembleVideo(slug, parts, expectedHash, name = 'video') {
   const source = new URL(`../content/video/${slug}/`, import.meta.url);
   const output = new URL(`../media/songs/2026/12/${slug}/${name}.mp4`, import.meta.url);
@@ -13,6 +47,9 @@ function assembleVideo(slug, parts, expectedHash, name = 'video') {
     throw new Error(`Video verification failed for ${slug}/${name}.`);
   }
   fs.writeFileSync(output, video);
+  if (slug === 'gimme-a-minute') {
+    fs.writeFileSync(new URL(`${name}.picture.mp4`, output), pictureOnly(video));
+  }
 }
 
 export function assembleReleaseMedia() {
