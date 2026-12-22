@@ -15,6 +15,7 @@
   const date = song => Math.max(0, ...(window.CMD_BRIEFING?.entries || []).filter(e => e.songId === song.id).map(e => Date.parse(e.published) || 0), Date.parse(song.published || song.date) || 0);
   const dates = new Map(songs.map(song => [song.id, date(song)]));
   const destination = (song, variant, exact = false) => {
+    if (song.albumMode === 'random') return exact ? variant.experience : song.experience;
     if (exact && variant?.audio) return `/music/?song=${encodeURIComponent(song.id)}&version=${encodeURIComponent(variant.id)}`;
     return song.experience || `/music/?song=${encodeURIComponent(song.id)}${variant?.id ? `&version=${encodeURIComponent(variant.id)}` : ''}`;
   };
@@ -47,13 +48,13 @@
       const href = destination(song, preferred, Boolean(specific));
       const image = preferred.cover || song.cover;
       const category = row(song, preferred)?.shareCategory === 'jokes' ? 'Jokes & satire' : '';
-      const caption = [category, variants.length > 1 ? `${variants.length} versions` : 'Song'].filter(Boolean).join(' · ');
+      const caption = [category, song.albumMode === 'random' ? `${variants.length} songs + videos` : variants.length > 1 ? `${variants.length} versions` : 'Song'].filter(Boolean).join(' · ');
       return `<article class="home-song" role="listitem" data-home-song="${safe(song.id)}">
         <a class="home-song-open" href="${safe(href)}" aria-label="Open ${safe(song.title)}${specific ? ` — ${safe(specific.label)}` : ''}">
           <span class="home-song-art">${image ? `<img src="${safe(image)}" alt="" loading="lazy" decoding="async">` : '<span aria-hidden="true">♪</span>'}</span>
           <span class="home-song-copy"><strong>${safe(song.title)}</strong><small>${safe(specific ? specific.label : caption)}</small></span><span class="home-song-arrow" aria-hidden="true">→</span>
         </a>
-        ${variants.length > 1 ? `<details class="home-song-versions"><summary>Choose a version</summary><ul>${variants.map(v => `<li><a href="${safe(destination(song, v, true))}">${safe(v.label || v.id)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></details>` : ''}
+        ${song.albumMode !== 'random' && variants.length > 1 ? `<details class="home-song-versions"><summary>Choose a version</summary><ul>${variants.map(v => `<li><a href="${safe(destination(song, v, true))}">${safe(v.label || v.id)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></details>` : ''}
       </article>`;
     }).join('') : '<div class="home-search-empty"><strong>No songs found.</strong><p>Try fewer words, another lyric, or a different category.</p><button type="button" data-home-reset>Show all songs</button></div>';
     results.querySelector('[data-home-reset]')?.addEventListener('click', () => { input.value = ''; filter = 'all'; expanded = true; render(); input.focus(); });

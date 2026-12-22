@@ -8,7 +8,37 @@ const sourceFiles=['data/songs.js','data/archive-catalog.js','data/radio-intents
 function loadRadio(search=''){const storage=new Map();const window={};const context=vm.createContext({window,location:{search},localStorage:{getItem:key=>storage.has(key)?storage.get(key):null,setItem:(key,value)=>storage.set(key,String(value))},crypto:{getRandomValues:values=>{values[0]=123456789;values[1]=987654321;return values;}},URLSearchParams,Date,Math,Uint32Array});sourceFiles.forEach(file=>vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file}));return {window,storage,context};}
 function build(search='',options={}){const {window}=loadRadio(search);const cycle=window.CMDCatalogCycle.build(window.CMD_SONGS,{intent:'surprise',seed:'route-test-42',cycleNumber:1,ignoreHistory:true,...options});return {window,cycle};}
 const ids=cycle=>Array.from(cycle,track=>track.songId);
-test('the same intention and seed rebuild the same route and versions',()=>{const first=build('',{intent:'laugh',seed:'same-route'}).cycle;const second=build('',{intent:'laugh',seed:'same-route'}).cycle;assert.deepEqual(Array.from(first,track=>[track.songId,track.variantId]),Array.from(second,track=>[track.songId,track.variantId]));});
+test('the same intention and seed preserve the route and all non-album versions',()=>{
+  const route=()=>Array.from(build('',{intent:'laugh',seed:'same-route'}).cycle,
+    track=>[track.songId,track.albumMode==='random'?null:track.variantId]);
+  assert.deepEqual(route(),route());
+});
+test('each album draw occupies one slot, can repeat, and keeps every source matched',()=>{
+  const {context,window}=loadRadio();
+  const song=window.CMD_SONGS.find(s=>s.id==='gimme-a-minute');
+  assert.equal(song.variants.length,8);
+  const radio=window.CMDCatalogCycle;
+  for(const i of [7,0,1,2,3,4,4,5,6]){
+    context.Math=Object.assign(Object.create(Math),{random:()=>(i+.5)/8});
+    const [track,...tail]=radio.build([song],{intent:'laugh',seed:'same-route',ignoreHistory:true});
+    assert.equal(tail.length,0);
+    const v=song.variants[i];
+    assert.equal(track.songId,song.id);
+    assert.equal(track.variantId,v.id);
+    assert.equal(track.variantLabel,v.label);
+    for(const field of ['audio','video','experience','shareUrl'])assert.equal(track[field],v[field]);
+  }
+  window.CMDListenerTaste={isKilled:(id,v)=>v!=='july'};
+  assert.equal(radio.selectVariant(song).variantId,'july');
+  window.CMDListenerTaste={isKilled:()=>true};
+  assert.equal(radio.selectVariant(song),null);
+});
+test('an exact recording link wins over the random album draw',()=>{
+  const {cycle}=build('?song=gimme-a-minute&version=super-like&share=1');
+  assert.equal(cycle[0].songId,'gimme-a-minute');
+  assert.equal(cycle[0].variantId,'super-like');
+  assert.equal(cycle.filter(track=>track.songId==='gimme-a-minute').length,1);
+});
 test('a cycle contains each eligible playable song identity once',()=>{const {window,cycle}=build('',{intent:'surprise'});const playable=window.CMD_SONGS.filter(song=>window.CMDCatalogCycle.variants(song).length&&window.CMDCatalogCycle.isRotationAllowed(song));assert.equal(cycle.length,playable.length);assert.equal(new Set(ids(cycle)).size,cycle.length);});
 test('August 25 uploads keep versions under the right song identity',()=>{const {window}=loadRadio();['where-the-teeth-are-kept','one-million-dollars','where-the-bad-girls-at','where-monsters-are','hard-earned-light','survival-mode','the-tune-of-magical-song','side-chick-finder','one-brick'].forEach(id=>assert.ok(window.CMD_SONGS.some(song=>song.id===id),`${id} should exist`));assert.equal(window.CMD_SONGS.find(song=>song.id==='where-the-bad-girls-at').variants.length,2);assert.equal(window.CMD_SONGS.find(song=>song.id==='one-brick').variants.length,1);assert.equal(window.CMD_SONGS.find(song=>song.id==='numbness-as-a-trap').variants.length,3);const will=window.CMD_SONGS.find(song=>song.id==='will-to-live');assert.equal(will.variants.length,4);assert.ok(will.variants.some(version=>version.id==='more-original-2026'));});
 test('Wild Ways remixes and Animal Day aliases remain one identity each',()=>{const {window}=loadRadio();const wild=window.CMD_SONGS.find(song=>song.id==='wild-ways');const animal=window.CMD_SONGS.find(song=>song.id==='make-me-an-animal');assert.ok(wild);assert.ok(animal);assert.equal(wild.variants.length,3);assert.deepEqual(Array.from(animal.variants,v=>v.id),['suno-v6','edm-switch-up-mix','late-night-warehouse-remastered','may-2026-remastered']);assert.ok(wild.aliases.includes('Wild Ways 2019'));assert.ok(animal.aliases.includes('Animal Day'));const cycle=window.CMDCatalogCycle.build(window.CMD_SONGS,{intent:'old-files',seed:'wild-ways-family',cycleNumber:1,ignoreHistory:true});assert.equal(cycle.filter(track=>track.songId==='wild-ways').length,1);assert.equal(cycle.filter(track=>track.songId==='make-me-an-animal').length,1);});
@@ -66,4 +96,20 @@ test('a prebuilt radio cycle rechecks breaks before choosing the next recording'
   assert.equal(radio.next().songId,order[0].songId);
   window.CMDCatalogCycle.takeBreak(order[1].songId);
   assert.equal(radio.next().songId,order[2].songId);
+});
+test('newest-first gives a random album one slot, then continues to another release',()=>{
+  const {window,context}=loadRadio();
+  context.URL=URL;
+  context.location.origin='https://callmedaddy.musicsubject.com';
+  vm.runInContext(fs.readFileSync(path.join(root,'latest-releases.js'),'utf8'),context);
+  const song=window.CMD_SONGS.find(s=>s.id==='gimme-a-minute');
+  const previous=window.CMD_SONGS.find(s=>s.id==='silence-is-violence');
+  const entries=[song,song,previous].map((s,i)=>({songId:s.id,published:'2026-12-2'+(2-i),featured:true,href:s.experience}));
+  for(const i of [0,7,7,3]){
+    context.Math=Object.assign(Object.create(Math),{random:()=>(i+.5)/8});
+    const model=window.CMDLatestReleases.build({songs:[song,previous],entries,now:Date.parse('2027-01-01')});
+    assert.deepEqual(ids(model.tracks),[song.id,previous.id]);
+    assert.equal(model.tracks[0].audio,song.variants[i].audio);
+    assert.equal(model.releaseCount,2);
+  }
 });

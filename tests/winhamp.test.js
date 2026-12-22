@@ -136,3 +136,12 @@ test('StarMuff player and recording shares retain the selected library and exact
  env.elements.sharePlayer.emit('click');await Promise.resolve();
  url=new URL(env.copied[1].split('\n').at(-1));assert.equal(url.searchParams.get('playlist'),'starmuff');assert.equal(url.searchParams.has('song'),false);
 });
+test('an album is one WinHamp slot even with all mixes shown, including for exact shares',()=>{
+ const {model}=environment();
+ const album={...songs[0],albumMode:'random'};
+ const [one,...others]=model.build([album]);
+ assert.equal(others.length,0);
+ assert.equal(one.variantCount,2);
+ assert.equal(model.build([album],{songId:album.id,variantId:'remix'})[0].audio,'/remix.mp3');
+ assert.equal(model.build([album],{audio:'/first.mp3'})[0].audio,'/first.mp3');
+});

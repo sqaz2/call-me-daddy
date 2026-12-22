@@ -37,6 +37,7 @@
     if (songId) return rowForTrack({ songId, variantId: version });
     const candidates = data.rows.filter(row => row.aliases.some(alias => pathname(alias) === pathname(url.href)));
     if (new Set(candidates.map(row => row.songId)).size !== 1) return null;
+    if (!version && candidates[0]?.album) return null;
     return (version?candidates.find(row=>row.version===version):candidates.find(row=>row.version==='main')||candidates.find(row=>row.slot===1))||null;
   }
   const forTrack = track => urlFor(rowForTrack(track));

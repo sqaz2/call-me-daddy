@@ -234,11 +234,14 @@
     return {protectedList,used};
   }
 
-  function selectVariant(song,{seed,cycleNumber,forcedVariantId=''}){
+  // An album occupies a single slot. Draw independently of the radio seed,
+  // then keep the exact source through the preview, pause and history.
+  function selectVariant(song,{seed='',cycleNumber=1,forcedVariantId=''}={}){
     const all=variants(song);
     const list=livingVariants(song);
     if(!list.length)return null;
-    let index=(hash(`${seed}|${song.id}`)+Math.max(0,cycleNumber-1))%list.length;
+    let index=song.albumMode==='random'&&!forcedVariantId?Math.floor(Math.random()*list.length):
+      (hash(`${seed}|${song.id}`)+Math.max(0,cycleNumber-1))%list.length;
     // Some releases keep an editorial opener until trustworthy audience data
     // exists. Device history, random seeds and a few repeat plays cannot elect it.
     // Explicit version links still take precedence, including bonus recordings.
@@ -263,6 +266,7 @@
     const variant=list[index];
     return {
       ...song,
+      ...(song.albumMode==='random'?{...variant,id:song.id}:{}),
       audio:variant.audio,
       cover:variant.cover||song.cover||'',
       variantId:variant.id||String(index),
@@ -412,6 +416,7 @@
     build,
     variants,
     livingVariants,
+    selectVariant,
     count,
     remember,
     readHistory,

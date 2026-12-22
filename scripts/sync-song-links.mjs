@@ -101,6 +101,7 @@ export function buildLinks(catalog, registry) {
       rows.push({ number: saved.number, slot: index + 1, songId: song.id, version: id,
         title: song.title, label: variant.label || '', genre: genreFor(song, variant), shareCategory: shareCategoryFor(song, variant),
         share: { ...copy, title: shareTitle(copy, song, variant) },
+        ...(song.albumMode === 'random' ? { album: true } : {}),
         audio: variant.audio || '', aliases, target: target.pathname + target.search + target.hash });
     }
   }

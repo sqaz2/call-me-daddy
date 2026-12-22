@@ -2,8 +2,13 @@
   'use strict';
   const $ = id => document.getElementById(id), model = window.CMDWinHampModel;
   if (!model || !window.CMDContinuousPlayback) { $('status').textContent = 'The player did not load. Refresh to try again.'; return; }
-  const allTracks = [...model.build(window.CMD_SONGS || []), ...model.build(window.CMD_STARMUFF_SONGS || [])];
-  const params = new URLSearchParams(location.search), requested = allTracks.find(t => t.songId === params.get('song') && (!params.get('version') || t.variantId === params.get('version')));
+  const params = new URLSearchParams(location.search);
+  const snapshot = window.CMDContinuousPlayback.readSnapshot?.();
+  const reload = document.wasDiscarded || performance.getEntriesByType('navigation')[0]?.type === 'reload' || params.get('cmdResume') === '1';
+  const pick = params.has('song') ? { songId:params.get('song'), variantId:params.get('version') }
+    : reload && snapshot?.playerId === 'winhamp' && snapshot.wantsPlayback ? snapshot.track : {};
+  const allTracks = [...model.build(window.CMD_SONGS || [], pick), ...model.build(window.CMD_STARMUFF_SONGS || [])];
+  const requested = allTracks.find(t => t.songId === params.get('song') && (!params.get('version') || t.variantId === params.get('version')));
   let collection = ['callmedaddy', 'starmuff', 'all'].includes(params.get('playlist')) ? params.get('playlist') : requested?.playlist || 'callmedaddy';
   if (requested && collection !== 'all') collection = requested.playlist || 'callmedaddy';
   let tracks = model.collectionTracks(allTracks, collection), playbackCollection = collection;
@@ -48,7 +53,18 @@
       const version = document.createElement('span'); version.className = 'row-version';
       version.textContent = [track.playlist === 'starmuff' ? 'StarMuff soundtrack' : track.variantLabel, track.artist === 'Sqaz' ? 'Sqaz' : '', track.rotation === 'opt-in' && !model.allowed(track) ? 'Explicit · play on request' : ''].filter(Boolean).join(' · ');
       const duration = document.createElement('span'); duration.className = 'row-duration'; duration.textContent = track.duration ? format(track.duration) : '—';
-      copy.append(name, version); row.append(number, copy, duration); row.addEventListener('click', () => start(track));
+      copy.append(name, version); row.append(number, copy, duration); row.addEventListener('click', () => {
+        if (track.albumMode === 'random' && (track !== requested || controller)) {
+          const album = window.CMD_SONGS.find(s => s.id === track.songId);
+          const [next] = model.build([album]);
+          if (!next) return;
+          allTracks[allTracks.indexOf(track)] = next;
+          tracks[tracks.indexOf(track)] = next;
+          renderList();
+          return start(next);
+        }
+        start(track);
+      });
       rows.set(model.key(track), row); fragment.append(row);
     }
     if (!visible.length) { const message = document.createElement('p'); message.className = 'empty'; message.textContent = 'No matches. Try another title or mix.'; fragment.append(message); }
@@ -227,8 +243,6 @@
   renderList(); paintTrack(playingTrack()); syncDock(); requestAnimationFrame(paint);
   if (params.has('song') && !requested) announce('That recording is unavailable. Choose another song below.');
   if (requested) { rows.get(model.key(requested))?.scrollIntoView({ block: 'nearest' }); if (media()) announce('Shared song ready. Tap its row to play.'); }
-  const snapshot = window.CMDContinuousPlayback.readSnapshot?.();
-  const reload = document.wasDiscarded || performance.getEntriesByType('navigation')[0]?.type === 'reload' || params.get('cmdResume') === '1';
   if (reload && snapshot?.playerId === 'winhamp' && snapshot.wantsPlayback && !media() && (!requested || requested.audio === snapshot.track?.audio)) {
     const restore = allTracks.find(t => t.audio === snapshot.track?.audio);
     if (restore) { if (!tracks.includes(restore)) chooseCollection(restore.playlist || 'callmedaddy'); start(restore, true); }

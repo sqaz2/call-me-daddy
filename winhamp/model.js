@@ -1,12 +1,21 @@
 (() => {
   'use strict';
   const key = track => `${track.songId || track.id}:${track.variantId || 'main'}`;
-  function build(songs = []) {
+  function build(songs = [], pick = {}) {
     const used = new Set(), tracks = [];
     for (const song of songs) {
       const variants = window.CMDCatalogCycle?.variants(song) || (song.variants?.some(v => v.audio)
         ? song.variants.filter(v => v.audio) : song.audio ? [{ id: 'main', audio: song.audio }] : []);
-      for (const [index, variant] of variants.entries()) {
+      let list = variants;
+      if (song.albumMode === 'random') {
+        // Keep the album together even in Show all mixes. A shared recording
+        // or a restored session must retain its specific source.
+        const exact = variants.find(v => (pick.songId === song.id && pick.variantId === v.id) || (pick.audio && v.audio === pick.audio));
+        const eligible = variants.filter(v => !window.CMDListenerTaste?.isKilled?.(song.id, v.id));
+        const chosen = exact || eligible[Math.floor(Math.random() * eligible.length)];
+        list = chosen ? [chosen] : [];
+      }
+      for (const [index, variant] of list.entries()) {
         if (!/^\/(?!\/)/.test(variant.audio || '') || used.has(variant.audio)) continue;
         used.add(variant.audio);
         const variantId = variant.id || String(index);

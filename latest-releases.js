@@ -45,7 +45,14 @@
         : localAudio(song.audio) ? [{ id: 'main', label: 'Main version', audio: song.audio }] : [];
       let requested = entry.variantId || '';
       if (!requested) { try { requested = new URL(entry.href || '/', location.origin).searchParams.get('version') || ''; } catch {} }
-      const list = requested ? all.filter(variant => variant.id === requested) : all;
+      let list = requested ? all.filter(variant => variant.id === requested) : all;
+      if (song.albumMode === 'random') {
+        if (releaseIds.has(song.id)) continue;
+        if (!requested) {
+          const eligible = list.filter(v => !window.CMDListenerTaste?.isKilled?.(song.id, v.id));
+          list = eligible.length ? [eligible[Math.floor(Math.random() * eligible.length)]] : [];
+        }
+      }
       for (const [index, variant] of list.entries()) {
         const variantId = variant.id || String(index), key = `${song.id}:${variantId}`;
         const audioKey = new URL(variant.audio, location.origin).href;

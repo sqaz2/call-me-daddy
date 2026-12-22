@@ -6,7 +6,9 @@
   const song=(window.CMD_SONGS||[]).find(s=>s.id===id);
   const variants=song?engine.variants(song):[];
   const requested=params.get('version');
-  const variant=requested?variants.find(v=>v.id===requested):variants[0];
+  const draw=song?.albumMode==='random'&&!requested;
+  const version=draw?catalog.getQueue().find(track=>track.songId===id)?.variantId||engine.selectVariant(song)?.variantId:requested;
+  const variant=version?variants.find(v=>v.id===version):draw?null:variants[0];
   const picked=song&&variant?{...song,...variant,songId:song.id,title:song.title,variantId:variant.id,variantLabel:variant.label,variantCount:variants.length,cover:variant.cover||song.cover}:null;
   const moments=window.CMDSongMoments,moment=moments?.readRequest(location.search,picked);
   let momentStarted=false,momentCancelled=false,momentTime=moment?.seconds;
@@ -25,6 +27,7 @@
     getContext:track=>track?.variantLabel||intent?.label||'Radio',play:()=>audio.play(),pause:()=>audio.pause(),
     toggle:()=>audio.paused?audio.play():audio.pause(),next:catalog.next,previous:catalog.previous,
     replaceElement:el('catalogPlayer')});
+  const storyLabel=el('listenStory').textContent;
   let painted='';
   const paint=()=>{
     const track=catalog.getCurrent()||picked;
@@ -48,8 +51,10 @@
       if(key!==painted){
         painted=key;
         const list=engine.variants(currentSong);
-        el('listenVersions').hidden=list.length<2;
-        el('listenVersionLinks').innerHTML=list.map(v=>`<a href="/music/?song=${encodeURIComponent(key)}&amp;version=${encodeURIComponent(v.id)}">${safe(v.label||v.id)}</a>`).join('');
+        const album=currentSong?.albumMode==='random';
+        el('listenStory').textContent=album?'Open album · All songs and videos':storyLabel;
+        el('listenVersions').hidden=album||list.length<2;
+        el('listenVersionLinks').innerHTML=album?'':list.map(v=>`<a href="/music/?song=${encodeURIComponent(key)}&amp;version=${encodeURIComponent(v.id)}">${safe(v.label||v.id)}</a>`).join('');
         const lyrics=window.CMDSongLyrics?.lyrics(key)||'';
         el('listenLyricText').textContent=lyrics;el('listenLyrics').hidden=!lyrics;
         el('listenStory').hidden=!currentSong?.experience;el('listenStory').href=currentSong?.experience||'/';

@@ -853,6 +853,81 @@
         "silence-is-violence/index.html",
         "media/songs/2026/12/silence-is-violence/Silence-Is-Violence.mp3"
       ]
+    },
+    "gimme-a-minute": {
+      "headline": "Grandma’s got a subscription service. The album is free.",
+      "text": "OnlyGrans charges ten bucks a month to hear Grandma say she’s proud of you.\n\nGimme a Minute has eight comedy tracks and eight full videos. Pick your first one.",
+      "description": "Eight comedy tracks and eight videos from Call Me Daddy. Start with OnlyGrans, or take your chances with an Alberta summer.",
+      "sources": [
+        "gimme-a-minute/index.html",
+        "content/releases/2026-12-22-gimme-a-minute.json"
+      ],
+      "variants": {
+        "along-the-way": {
+          "headline": "Can you get popular and smart by September?",
+          "text": "Can you get popular and smart by September?\n\nThe plan was to come back to school smart and good-looking. Along the Way is where that plan got lost. Play Along the Way (Gimme a Minute) or watch the full video on Gimme a Minute.",
+          "description": "The plan was to come back to school smart and good-looking. Along the Way is where that plan got lost.",
+          "sources": [
+            "media/songs/2026/12/gimme-a-minute/along-the-way.mp3"
+          ]
+        },
+        "weird-ai": {
+          "headline": "A LimeWire download ruined Christmas dinner.",
+          "text": "A LimeWire download ruined Christmas dinner.\n\nHe blamed Weird Al. Then track six came on and the ham hit the floor. Play Weird AI (Still Single) or watch the full video on Gimme a Minute.",
+          "description": "He blamed Weird Al. Then track six came on and the ham hit the floor.",
+          "sources": [
+            "media/songs/2026/12/gimme-a-minute/weird-ai.mp3"
+          ]
+        },
+        "technically": {
+          "headline": "Grandma asked if I’d rather be happy or right.",
+          "text": "Grandma asked if I’d rather be happy or right.\n\nHe called it a false dichotomy. Now he gets to make his case in court. Play Technically, I Was Right or watch the full video on Gimme a Minute.",
+          "description": "He called it a false dichotomy. Now he gets to make his case in court.",
+          "sources": [
+            "media/songs/2026/12/gimme-a-minute/technically.mp3"
+          ]
+        },
+        "role-play": {
+          "headline": "He wants you to call him Daddy. Does he have kids?",
+          "text": "He wants you to call him Daddy. Does he have kids?\n\nAn atheist tries to explain role play at church and at a strip club. Both places call the cops. Play Role Play or watch the full video on Gimme a Minute.",
+          "description": "An atheist tries to explain role play at church and at a strip club. Both places call the cops.",
+          "sources": [
+            "media/songs/2026/12/gimme-a-minute/role-play.mp3"
+          ]
+        },
+        "onlygrans": {
+          "headline": "Ten bucks a month for Grandma to say she’s proud of you.",
+          "text": "Ten bucks a month for Grandma to say she’s proud of you.\n\nThe baddies want you to take it off. Gran wants you to zip up your coat before you catch a cold. Play OnlyGrans or watch the full video on Gimme a Minute.",
+          "description": "The baddies want you to take it off. Gran wants you to zip up your coat before you catch a cold.",
+          "sources": [
+            "media/songs/2026/12/gimme-a-minute/onlygrans.mp3"
+          ]
+        },
+        "july": {
+          "headline": "I took my winter tires off. Alberta took that personally.",
+          "text": "I took my winter tires off. Alberta took that personally.\n\nA conversation at the Mustard Seed turns into a summer song about twelve months of snow. Play July, You Lied or watch the full video on Gimme a Minute.",
+          "description": "A conversation at the Mustard Seed turns into a summer song about twelve months of snow.",
+          "sources": [
+            "media/songs/2026/12/gimme-a-minute/july.mp3"
+          ]
+        },
+        "super-like": {
+          "headline": "All I wanted was a purple thumb.",
+          "text": "All I wanted was a purple thumb.\n\nA Facebook reaction tutorial gets wildly out of hand. Somewhere along the way, an ambulance gets involved. Play Super Like (Wrong Thumb) or watch the full video on Gimme a Minute.",
+          "description": "A Facebook reaction tutorial gets wildly out of hand. Somewhere along the way, an ambulance gets involved.",
+          "sources": [
+            "media/songs/2026/12/gimme-a-minute/super-like.mp3"
+          ]
+        },
+        "mostly": {
+          "headline": "Call the next witness. The mattress has a memory.",
+          "text": "Call the next witness. The mattress has a memory.\n\nA game show tackles the question nobody wanted to ask the memory foam. Play Is Squirt Just Pee? (Mostly) or watch the full video on Gimme a Minute.",
+          "description": "A game show tackles the question nobody wanted to ask the memory foam.",
+          "sources": [
+            "media/songs/2026/12/gimme-a-minute/mostly.mp3"
+          ]
+        }
+      }
     }
   }
 }

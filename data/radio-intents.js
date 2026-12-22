@@ -121,6 +121,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "gimme-a-minute": {
+    "surprise": 89,
+    "laugh": 100,
+    "think": 53,
+    "level-up": 24,
+    "heavy": 9,
+    "old-files": 0
+  },
   "silence-is-violence": {
     "surprise": 88,
     "laugh": 0,

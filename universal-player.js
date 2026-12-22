@@ -100,6 +100,18 @@
     if(stationView()||document.visibilityState==='hidden'||!track||!(track.songId||track.id)||!active?.playing()||active.followPages===false)return false;
     const key=trackKey(track);
     const front=window.CMDPersistentSite?.viewingDocument?.();
+    // A track change on an open album stays on its tracklist. Following a
+    // second copy in a frame would cover the controls and reset scroll.
+    if(track.albumMode==='random'&&track.songId&&track.variantId&&front?.body?.dataset?.songId===track.songId){
+      const url=new URL(location.href);
+      if(url.searchParams.get('version')!==track.variantId){
+        url.searchParams.set('version',track.variantId);
+        const state=history.state;
+        history.replaceState(state?.cmdView?{...state,cmdView:url.href}:state,'',url);
+      }
+      followKey=key;
+      return false;
+    }
     if(track.songId&&front?.body?.dataset?.songId===track.songId&&front.querySelector('#cinema:not([hidden])')){
       followKey=key;
       return false;

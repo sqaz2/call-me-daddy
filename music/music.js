@@ -391,6 +391,7 @@
   }
 
   function songShareUrl(song,variant){
+    if(song.albumMode==='random'&&!variant)return new URL(song.experience,location.origin).href;
     const short=window.CMDShortLinks?.forTrack({...song,...variant,songId:song?.id,variantId:variant?.id});
     if(short)return short;
     if(!variant)return new URL(song.experience||song.youtubeUrl||'/music/',location.origin).href;
@@ -585,16 +586,17 @@
     if(hasBackgroundVideo&&song.cover)card.classList.add('has-cover');
 
     const destination=song.experience||song.youtubeUrl||'';
+    const album=song.albumMode==='random';
     const artAction=playable
-      ? `<button class="song-art-hit" type="button" aria-label="Play ${safe(song.title)}"><span class="song-art-cue">▶ Tap artwork to play</span></button>`
+      ? `<button class="song-art-hit" type="button" aria-label="Play ${album?'a random song from ':''}${safe(song.title)}"><span class="song-art-cue">▶ ${album?'Play a random song':'Tap artwork to play'}</span></button>`
       : destination
         ? `<a class="song-art-hit" href="${safe(destination)}" aria-label="Open ${safe(song.title)}"><span class="song-art-cue">↗ Tap artwork to open</span></a>`
         : `<span class="song-art-hit is-disabled" aria-hidden="true"><span class="song-art-cue">Audio coming soon</span></span>`;
-    const experienceLabel=song.youtubeUrl?'Song page →':'Open experience →';
+    const experienceLabel=album?'Open album →':song.youtubeUrl?'Song page →':'Open experience →';
     const backgroundVideo=hasBackgroundVideo
       ? `<video class="song-bg-video" autoplay muted loop playsinline preload="metadata"${song.cover?` poster="${safe(song.cover)}"`:''}><source src="${safe(song.video)}" type="video/mp4"></video>`
       : '';
-    const versionMeta=songVariants.length>1?`${songVariants.length} versions`:song.kind||'song';
+    const versionMeta=album?`${songVariants.length} songs · Explicit`:songVariants.length>1?`${songVariants.length} versions`:song.kind||'song';
     const cardLyrics=resolveLyrics(song);
     const cardSunoUrl=resolveSunoUrl(song);
 
@@ -607,7 +609,7 @@
         <h3>${safe(song.title)}</h3>
         <p>${safe(song.description||'')}</p>
         <div class="song-actions">
-          <button class="song-link song-share-action" type="button">↗ Share song</button>
+          <button class="song-link song-share-action" type="button">↗ Share ${album?'album':'song'}</button>
           ${song.experience&&playable?`<a class="song-link" href="${safe(song.experience)}">${experienceLabel}</a>`:''}
           ${song.youtubeUrl?`<a class="song-link" href="${safe(song.youtubeUrl)}" target="_blank" rel="noopener">YouTube ↗</a>`:''}
           ${song.youtubeMusicUrl?`<a class="song-link" href="${safe(song.youtubeMusicUrl)}" target="_blank" rel="noopener">YouTube Music ↗</a>`:''}
@@ -622,7 +624,7 @@
     if(!song.cover&&hasBackgroundVideo)img?.remove();
     img?.addEventListener('error',()=>card.classList.add('fallback'),{once:true});
     card.querySelector('button.song-art-hit')?.addEventListener('click',()=>selectSong(song));
-    card.querySelector('.song-share-action')?.addEventListener('click',()=>shareSong(song,songVariants[0]||null));
+    card.querySelector('.song-share-action')?.addEventListener('click',()=>shareSong(song,album?null:songVariants[0]||null));
     grid.appendChild(card);
     hydrateYoutubeCard(song,card);
   });
@@ -785,8 +787,21 @@
     else expandSheet();
   });
 
+  // A second visit to a slot in the same cycle gets a fresh pick. Preview
+  // and playback share that pick. Previous and explicit links stay exact.
+  const playedAlbums=new WeakSet();
+  function upcomingTrack(index){
+    const track=cycle[index];
+    if(!track||!playedAlbums.has(track))return track;
+    const song=songs.find(s=>s.id===track.songId);
+    const next=cycleEngine?.selectVariant?.(song);
+    if(!next)return null;
+    return cycle[index]={...track,...next};
+  }
+
   function loadTrack(track,autoplay=true){
     if(!track?.audio)return;
+    if(track.albumMode==='random')playedAlbums.add(track);
     current=track;
     lastSongId=track.songId||track.id;
     audio.src=track.audio;
@@ -842,13 +857,12 @@
       }
     }
     if(targetIndex<0)return;
-    const track=cycle[targetIndex];
     if(current&&(current.songId||current.id)===song.id){
       if(audio.paused)audio.play().catch(()=>{});else audio.pause();
       return;
     }
     cycleIndex=targetIndex;
-    loadTrack(track,true);
+    loadTrack(upcomingTrack(targetIndex),true);
   }
 
   function nextTrack(){
@@ -857,7 +871,7 @@
     ensureCycle();
     for(let attempts=0;attempts<=playableSongs.length;attempts+=1){
       if(cycleIndex>=cycle.length-1)buildCycle();
-      const track=cycle[++cycleIndex];
+      const track=upcomingTrack(++cycleIndex);
       if(!track){audio.pause();return;}
       if(cycleEngine?.isRotationAllowed?.(track)===false)continue;
       if(cycleEngine?.isOnBreak?.(track.songId||track.id))continue;
@@ -1357,7 +1371,10 @@
     getCurrent:()=>current,
     getQueue:()=>cycle.slice(),
     getQueueIndex:()=>cycleIndex,
-    peekNext:()=>cycle.slice(cycleIndex+1).find(track=>cycleEngine?.isRotationAllowed?.(track)!==false&&!cycleEngine?.isOnBreak?.(track.songId||track.id))||null,
+    peekNext:()=>{
+      const index=cycle.findIndex((track,i)=>i>cycleIndex&&cycleEngine?.isRotationAllowed?.(track)!==false&&!cycleEngine?.isOnBreak?.(track.songId||track.id));
+      return upcomingTrack(index)||null;
+    },
     next:nextTrack,
     previous
   };

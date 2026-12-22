@@ -967,6 +967,62 @@ export const AUDIO_FACTS = {
     "channels": 2,
     "bytes": 3810510
   },
+  "/media/songs/2026/12/gimme-a-minute/along-the-way.mp3": {
+    "seconds": 171.44,
+    "format": "MP3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "bytes": 6858903
+  },
+  "/media/songs/2026/12/gimme-a-minute/july.mp3": {
+    "seconds": 113.69,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 4548658
+  },
+  "/media/songs/2026/12/gimme-a-minute/mostly.mp3": {
+    "seconds": 97.82,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 3914112
+  },
+  "/media/songs/2026/12/gimme-a-minute/onlygrans.mp3": {
+    "seconds": 123.3,
+    "format": "MP3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "bytes": 4933135
+  },
+  "/media/songs/2026/12/gimme-a-minute/role-play.mp3": {
+    "seconds": 164.44,
+    "format": "MP3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "bytes": 6578849
+  },
+  "/media/songs/2026/12/gimme-a-minute/super-like.mp3": {
+    "seconds": 104.36,
+    "format": "MP3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "bytes": 4175599
+  },
+  "/media/songs/2026/12/gimme-a-minute/technically.mp3": {
+    "seconds": 161.23,
+    "format": "MP3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "bytes": 6450342
+  },
+  "/media/songs/2026/12/gimme-a-minute/weird-ai.mp3": {
+    "seconds": 138.37,
+    "format": "MP3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "bytes": 5536055
+  },
   "/media/songs/2026/12/krampus/Krampus.mp3": {
     "seconds": 115.85,
     "format": "MP3",

@@ -107,8 +107,10 @@ export function buildSongSocial({ catalog = loadCatalog(), copies = loadShareCop
         const selected = song.versions[version] || song.versions[song.defaultVersion];
         // Preserve authored artwork and the recording association; use reviewed sharing copy.
         record = { ...selected, ...(matching.length ? record : !raw.image ? { title: raw.title || selected.title, description: raw.description || selected.description } : {}), canonical: new URL(route, ORIGIN).href, songId, version };
-        record.title = selected.title;
-        record.description = selected.description;
+        const album = catalog.find(item => item.id === songId && item.albumMode === 'random');
+        record.title = album ? album.title + ' — ' + album.artist : selected.title;
+        record.description = album ? copies[songId].description : selected.description;
+        if (album) { record.type = 'music.album'; delete record.version; }
       }
       if (record.image) pages[route] = record;
     }

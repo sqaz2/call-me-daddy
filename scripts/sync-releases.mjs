@@ -268,7 +268,8 @@ function renderUpdatePage(release, update) {
   const summary = update.summary || song.description;
   const version = update.variantId || song.variants?.[0]?.id || 'main';
   const cover = update.cover || song.variants?.find(variant => variant.id === version)?.cover || song.cover;
-  const player = `/music/?song=${encodeURIComponent(song.id)}&version=${encodeURIComponent(version)}&intent=${encodeURIComponent(update.intent || 'surprise')}&share=1`;
+  const selected = song.albumMode === 'random' && !update.variantId ? '' : `&version=${encodeURIComponent(version)}`;
+  const player = `/music/?song=${encodeURIComponent(song.id)}${selected}&intent=${encodeURIComponent(update.intent || 'surprise')}&share=1`;
   const note = song.lineage || song.description;
   const canonical = absoluteUrl(update.sharePath);
   const image = absoluteUrl(cover);
