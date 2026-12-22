@@ -13,6 +13,7 @@ window.CMD_SONGS = [
     ],
     "description": "A 21-second voice memo becomes a dubstep track. A choir sings the hook, the guitars take over, and one voice gets the last word.",
     "audio": "/media/songs/2026/12/silence-is-violence/Silence-Is-Violence.mp3",
+    "video": "/media/songs/2026/12/silence-is-violence/video.mp4",
     "cover": "/media/songs/2026/12/silence-is-violence/cover.jpg",
     "experience": "/silence-is-violence/",
     "shareUrl": "/silence-is-violence/?version=main",
