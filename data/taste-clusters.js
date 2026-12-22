@@ -20,7 +20,7 @@
       label:'Cinematic Perspectives',
       bleed:'light',
       keywords:['cinematic','fictional','scene-study','perspective','rap'],
-      songIds:['cheap-to-inform','her-story','the-roads-were-bad','a-thousand-lives','back-to-your-name']
+      songIds:['cheap-to-inform','her-story','the-roads-were-bad','a-thousand-lives','back-to-your-name','silence-is-violence']
     },
     {
       id:'melancholy-heavy',

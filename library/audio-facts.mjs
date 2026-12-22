@@ -988,6 +988,13 @@ export const AUDIO_FACTS = {
     "channels": 2,
     "bytes": 4666133
   },
+  "/media/songs/2026/12/silence-is-violence/Silence-Is-Violence.mp3": {
+    "seconds": 298.08,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 12529886
+  },
   "/media/songs/2026/12/the-roads-were-bad/audio.mp3": {
     "seconds": 198.84,
     "format": "MP3",
