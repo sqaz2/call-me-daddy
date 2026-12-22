@@ -140,13 +140,25 @@ async function synced(view, variant) {
     await home.evaluate(() => window.CMDPersistentSite.open('/updates/'));
     await home.waitForFunction(() => window.CMDPersistentSite.viewingDocument()?.location.pathname === '/updates/');
     await home.tap('.cmd-listening-options summary');
+    let finishLoading;
+    const ready = new Promise(resolve => { finishLoading = resolve; });
+    await home.route('**/gimme-a-minute/album.js*', async route => {
+      await ready;
+      await route.fallback();
+    }, { times:1 });
     await home.tap('.cmd-universal-story');
     await home.waitForFunction(() => window.CMDPersistentSite.viewingDocument()?.body?.dataset.songId === 'gimme-a-minute');
     assert.equal(await home.locator('.cmd-listening-options').evaluate(el => el.open), false);
     const view = home.frameLocator('iframe:visible[src*="/gimme-a-minute/"]');
-    await view.locator('[data-watch="' + playing.id + '"]').tap();
+    const watch = view.locator('[data-watch="' + playing.id + '"]');
+    try {
+      await watch.tap();
+      assert.equal(await watch.getAttribute('aria-busy'), 'true');
+      await checkAudio(home, false);
+    } finally { finishLoading(); }
     const albumFrame = await (await view.locator('#film').elementHandle()).ownerFrame();
     await synced(albumFrame, song.variants.find(v => v.id === playing.id));
+    assert.equal(await watch.getAttribute('aria-busy'), null);
     assert.equal(await home.evaluate(() => window.originalAudio === window.CMDUniversalPlayer.getMedia()), true);
     await view.locator('#closeFilm').tap();
     await checkAudio(home);

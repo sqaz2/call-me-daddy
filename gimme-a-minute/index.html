@@ -152,6 +152,40 @@
   </main>
 </div>
 <audio id="releaseAudio" preload="none" hidden></audio>
+<script>
+  // When returning through Song Story, the player in the parent frame is
+  // already running. The tracklist can appear before this page's scripts load.
+  (() => {
+    let player;
+    try { player = window.top.CMDUniversalPlayer; } catch { return; }
+    if (player?.getTrack()?.songId !== document.body.dataset.songId) return;
+    let pending;
+    function clearRequest() {
+      if (!pending) return;
+      pending.button.removeAttribute('aria-busy');
+      pending.button.querySelector('span').textContent = 'Watch';
+      pending = null;
+    }
+    function remember(event) {
+      clearRequest();
+      const button = event.target.closest('[data-watch]');
+      const audio = player.getMedia();
+      if (!button || !audio || audio.paused || player.getTrack()?.variantId !== button.dataset.watch) return;
+      pending = { button, audio, src:audio.src };
+      button.setAttribute('aria-busy', 'true');
+      button.querySelector('span').textContent = 'Syncing…';
+    }
+    document.addEventListener('click', remember);
+    document.addEventListener('DOMContentLoaded', () => {
+      document.removeEventListener('click', remember);
+      if (!pending) return;
+      const { button, audio, src } = pending;
+      clearRequest();
+      if (!document.hidden && document.getElementById('cinema').hidden &&
+          player.getMedia() === audio && audio.src === src && !audio.paused) button.click();
+    }, { once:true });
+  })();
+</script>
 <script src="/data/songs.js?v=20261222-album"></script>
 <script src="/data/archive-catalog.js?v=20260824-3"></script>
 <script src="/data/radio-intents.js?v=20261222-album"></script>
