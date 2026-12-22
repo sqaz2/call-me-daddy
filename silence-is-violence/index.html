@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://callmedaddy.musicsubject.com/media/songs/2026/12/silence-is-violence/cover.jpg">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/share.css">
-  <link rel="stylesheet" href="/silence-is-violence/glass.css">
+  <link rel="stylesheet" href="/silence-is-violence/glass.css?v=video-1">
 </head>
 <body class="song-release silence" data-song-id="silence-is-violence" data-radio-intent="think" data-default-version="main">
 <a class="skipSong" href="#listen">Skip to the song</a>
@@ -42,6 +42,18 @@
   </header>
   <main>
     <section id="listen" aria-labelledby="title">
+      <div id="cinema" data-no-swipe role="group" aria-label="Silence Is Violence music video" tabindex="-1" hidden>
+        <video id="film" muted playsinline preload="none" disablepictureinpicture data-src="/media/songs/2026/12/silence-is-violence/video.mp4" poster="/silence-is-violence/poster.jpg" aria-label="Silence Is Violence"></video>
+        <button id="audioOnly" type="button" aria-label="Return to audio only">Audio only <span aria-hidden="true">×</span></button>
+        <div id="captions" aria-hidden="true" hidden></div>
+        <div class="filmBar">
+          <button id="filmPlay" type="button" aria-label="Play" aria-pressed="false"><svg class="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="start" d="M6 3.5a1 1 0 0 1 1.5-.9l14 8.5a1 1 0 0 1 0 1.8l-14 8.5a1 1 0 0 1-1.5-.9z"/><path class="stop" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+          <span id="filmTime">0:00</span>
+          <input id="filmSeek" aria-label="Video position" type="range" min="0" max="298.04" step=".01" value="0">
+          <button id="cc" type="button" aria-label="Lyrics captions" aria-pressed="false">CC</button>
+          <button id="expand" type="button" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+        </div>
+      </div>
       <button type="button" id="releasePlay" aria-pressed="false" aria-label="Play Silence Is Violence">
         <img src="/media/songs/2026/12/silence-is-violence/cover.jpg" alt="A finger made of red glass shatters against lips pressed shut." width="1254" height="1254" fetchpriority="high">
         <span class="spark" aria-hidden="true"></span>
@@ -94,12 +106,18 @@
             </div>
           </div>
           <p id="releaseStatus" class="sr" role="status">Tap the artwork to play.</p>
+          <button id="watch" type="button" aria-controls="cinema" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4Z"/></svg>
+            Watch video
+          </button>
+          <p id="filmError" role="status" hidden>Video couldn’t load. <a href="/media/songs/2026/12/silence-is-violence/video.mp4">Open the MP4</a></p>
           <nav class="actions" aria-label="Song links">
             <a href="#words" id="read"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16M4 10h11M4 15h15M4 20h8"/></svg>Lyrics</a>
             <a href="#moments"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10v4M7.5 5v14M12 2v20M16.5 8v8M21 6v12"/></svg>Moments</a>
-            <a href="/media/songs/2026/12/silence-is-violence/Silence-Is-Violence.mp3" download="Silence-Is-Violence.mp3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download MP3</a>
+            <a aria-label="Download MP3" href="/media/songs/2026/12/silence-is-violence/Silence-Is-Violence.mp3" download="Silence-Is-Violence.mp3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>MP3</a>
+            <a aria-label="Download music video as MP4" href="/media/songs/2026/12/silence-is-violence/video.mp4" download="Silence-Is-Violence.mp4"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>MP4</a>
           </nav>
-          <noscript><a href="/media/songs/2026/12/silence-is-violence/Silence-Is-Violence.mp3">Play the MP3</a></noscript>
+          <noscript><a href="/media/songs/2026/12/silence-is-violence/Silence-Is-Violence.mp3">Play the MP3</a> · <a href="/media/songs/2026/12/silence-is-violence/video.mp4">Watch video</a></noscript>
         </div>
       </div>
     </section>
@@ -281,6 +299,7 @@
 <script src="/release-page/player.js?v=20260930-1"></script>
 <script src="/share.js?v=20261221-silence"></script>
 <script src="/a-thousand-lives/lives.js?v=20261215-pair"></script>
+<script src="/silence-is-violence/video.js?v=1"></script>
 <script>
   // Show the current verse on opening. Leave the reader free to scroll elsewhere.
   const sheet = document.getElementById('words');

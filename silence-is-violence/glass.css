@@ -170,3 +170,86 @@
   #releasePlay[aria-pressed=true] .spark {animation:none;opacity:.55}
 }
 .silence .cmd-universal-player {--accent:#ff646b;--surface:#141112}
+
+/* A frame from the film doubles as the entry point and loading poster. */
+.silence #watch:not([hidden]) {
+  width:100%;display:flex;align-items:center;gap:10px;margin-top:26px;
+  position:relative;isolation:isolate;overflow:hidden;min-height:clamp(66px,5.6vw,84px);
+  background:#171516;padding:0 5%;border:1px solid #ffffff36;border-radius:5px;
+  color:var(--paper);font-size:clamp(15px,1.24vw,18px);font-weight:700;letter-spacing:-.02em
+}
+#watch::before {
+  content:"";position:absolute;inset:0 0 0 42%;z-index:-1;
+  background:linear-gradient(90deg,#171516,transparent 20%),url(/silence-is-violence/poster.jpg) center 52%/cover
+}
+#watch svg {width:1.4em;height:1.4em;color:var(--light)}
+.silence #watch:not([hidden]):hover {border-color:var(--light)}
+.silence .stage .actions {margin-top:12px;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#filmError {font-size:14px}
+#filmError a {color:var(--light);text-decoration:underline}
+.silence #listen.watching {display:block;min-height:0}
+.silence .watching :is(#releasePlay,#watch:not([hidden])) {display:none}
+.silence .watching .record {width:100%;padding:24px 0}
+.silence .watching .lettering {display:none}
+.silence .watching #title {margin:6px 0 0;font-size:clamp(25px,2.7vw,42px);letter-spacing:-.045em}
+.silence .watching #title .sr {position:static;clip-path:none;white-space:normal}
+.silence .watching #line {margin:10px 0 0;min-height:2.44em;font-size:clamp(18px,1.6vw,25px)}
+#cinema {
+  position:relative;background:#000;overflow:hidden;outline:0;margin:auto;
+  width:min(100%,1260px,190svh);aspect-ratio:12/5;scroll-margin-block:12px
+}
+#cinema.expanded,#cinema:fullscreen {
+  position:fixed;inset:0;height:100%;width:100%;margin:0;z-index:2147483647
+}
+#film {width:100%;height:100%;display:block;object-fit:contain;cursor:pointer}
+.silence #cinema button {display:grid;place-items:center;flex:none;min-width:44px;min-height:44px;color:#fff}
+.silence #cinema button:focus-visible {outline-offset:-3px}
+#cinema button svg {width:21px;height:21px}
+.silence #cinema #audioOnly {
+  position:absolute;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));
+  display:flex;gap:10px;padding:0 14px;min-height:40px;background:#080808cf;border:1px solid #fff6;
+  font-size:14px;font-weight:600;border-radius:24px
+}
+#audioOnly span {font-size:21px;line-height:1}
+.filmBar {
+  position:absolute;bottom:0;width:100%;padding:30px max(10px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+  display:flex;align-items:center;gap:6px;background:linear-gradient(transparent,#000f);
+  font:600 14px/1 ui-monospace,monospace;color:#fff
+}
+#filmPlay[aria-pressed=true] .start,#filmPlay[aria-pressed=false] .stop {display:none}
+#filmSeek {flex:1;min-width:0;height:38px;margin:0 8px;accent-color:var(--blood);cursor:pointer}
+.silence #cinema button:hover,.silence #cinema #cc[aria-pressed=true] {color:var(--light)}
+#cc[aria-pressed=true] {text-decoration:underline;text-underline-offset:5px}
+#captions {
+  position:absolute;left:50%;transform:translateX(-50%);top:9%;text-align:center;
+  width:max-content;max-width:88%;font:600 clamp(14px,1.65vw,25px)/1.25 system-ui,sans-serif;
+  color:white;background:#090909df;padding:3px 8px;pointer-events:none
+}
+#cinema:not(.quiet) #captions {max-width:calc(100% - 300px)}
+@media(max-width:750px) {
+  #cinema:not(.quiet) #captions {top:6px;left:6px;transform:none;max-width:calc(100% - 125px)}
+}
+#cinema.expanded #captions {top:max(9%,calc(50% - 20.833vw - 50px));left:50%;transform:translateX(-50%);max-width:90%}
+#cinema.quiet #film {cursor:none}
+#cinema.quiet :is(#audioOnly,.filmBar) {opacity:0;pointer-events:none}
+@media(min-width:801px) {
+  .silence .watching .record {display:grid;grid-template-columns:1fr 1fr;gap:0 7%;align-items:center}
+  .watching .edition,.watching #title,.watching #line {grid-column:1}
+  .watching .transport {grid-area:1/2/3/3}
+  .watching .actions {grid-area:3/2}
+  .watching #releaseStatus {grid-column:2}
+}
+@media(max-width:800px) {
+  .silence #watch:not([hidden]) {min-height:64px;margin-top:18px}
+  .silence .watching #line {margin-bottom:8px}
+  .silence .watching .record {padding-top:18px}
+}
+@media(max-width:560px) {
+  .filmBar {padding:18px 2px max(1px,env(safe-area-inset-bottom));gap:2px;font-size:12px}
+  #filmSeek {margin:0 3px}
+  .silence #cinema #audioOnly {min-height:34px;font-size:12px;top:6px;right:7px;gap:6px;padding:0 10px}
+}
+@media(max-width:370px) {
+  .silence #watch:not([hidden]) {font-size:14px;padding:0 3%;gap:7px;min-height:55px}
+  .silence .stage .actions {gap:4px}
+}
