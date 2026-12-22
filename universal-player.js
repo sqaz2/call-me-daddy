@@ -266,6 +266,8 @@
       if(nodes.options.open)lyricDisplay?.close();
       window.CMDPersistentSite?.refreshClearance?.();
     });
+    // The dock survives story navigation and could cover the new page's controls.
+    nodes.story.addEventListener('click',closePanels);
     q('.cmd-close')?.addEventListener('click',dismiss);
     document.addEventListener('keydown',event=>{
       if(event.key==='Escape'&&(nodes.options.open||lyricDisplay?.isOpen())){

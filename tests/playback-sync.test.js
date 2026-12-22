@@ -69,6 +69,16 @@ test('legacy source change updates title, artwork, story, share and Media Sessio
   assert.equal(env.navigator.mediaSession.metadata.title,'Armando');
   assert.deepEqual(env.navigations,['/armando/']);
 });
+test('Open song story closes the menu without touching the current recording',()=>{
+  const env=environment(),audio=new Media();
+  env.api.connect({id:'story',media:audio,track:songs[0]});audio.play();
+  const menu=env.root().querySelector('.cmd-listening-options');
+  menu.open=true;
+  env.root().querySelector('.cmd-universal-story').emit('click');
+  assert.equal(menu.open,false);
+  assert.equal(env.api.getMedia(),audio);
+  assert.deepEqual([audio.currentTime,audio.plays,audio.pauses,audio.loads],[30,1,0,0]);
+});
 test('idle setup from a second player does not replace the active song',()=>{
   const env=environment(),a=new Media(),b=new Media('/armando.mp3');
   env.api.connect({id:'a',media:a,track:songs[0]});a.play();
