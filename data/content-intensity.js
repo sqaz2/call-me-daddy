@@ -64,6 +64,7 @@
     'both-feet-down':'light',
     'roast-me-gentle':'light',
     'crazy-2026':'light',
+    'im-santa-baby':'light',
     'gimme-a-minute':'light',
     'motherfuckin-grinch':'light',
     'krampus':'light',

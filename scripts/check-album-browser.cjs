@@ -127,6 +127,19 @@ async function synced(view, variant) {
     assert.equal(await home.locator('[data-home-song="gimme-a-minute"]').count(), 1);
     assert.equal(await home.locator('[data-home-song="gimme-a-minute"] a').getAttribute('href'), song.experience);
     await home.click('#latestRadioPlay');
+    // Newer releases precede the album. Check their source before advancing.
+    const queue = await home.evaluate(() => window.CMDLatestReleases.build({
+      songs: window.CMD_SONGS, entries: window.CMD_BRIEFING.entries
+    }).tracks.map(track => ({ id:track.songId, audio:track.audio })));
+    assert.equal(queue.filter(t => t.id === song.id).length, 1);
+    for (const t of queue) {
+      if (t.id === song.id) break;
+      await home.waitForFunction(src => {
+        const media = window.CMDUniversalPlayer.getMedia();
+        return media?.currentSrc === src && !media.paused && media.currentTime > .15;
+      }, url(t.audio));
+      await home.evaluate(() => window.CMDUniversalPlayer.control('next'));
+    }
     await home.waitForFunction(() => window.CMDUniversalPlayer.getTrack()?.songId === 'gimme-a-minute' && window.CMDUniversalPlayer.getMedia()?.currentTime > .25);
     const playing = await home.evaluate(() => {
       const player = window.CMDUniversalPlayer;

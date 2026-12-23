@@ -1023,6 +1023,13 @@ export const AUDIO_FACTS = {
     "channels": 2,
     "bytes": 5536055
   },
+  "/media/songs/2026/12/im-santa-baby/Im-Santa-Baby-Full-Mix.mp3": {
+    "seconds": 140.04,
+    "format": "MP3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "bytes": 5602912
+  },
   "/media/songs/2026/12/krampus/Krampus.mp3": {
     "seconds": 115.85,
     "format": "MP3",

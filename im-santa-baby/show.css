@@ -1,0 +1,108 @@
+@font-face{font-family:Show;src:url('/a-thousand-lives/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Show;src:url('/a-thousand-lives/fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2');font-weight:500;font-style:italic;font-display:swap}
+.santa{--gold:#ffda91;--paper:#fff4e0;--dim:#d9beb6;--rule:#f5c47e44;color:var(--paper);background:radial-gradient(ellipse at 17% 20%,#530e1e70,transparent 64%),radial-gradient(ellipse at 90% 10%,#43152366,transparent 60%),#14090d;min-height:100dvh}
+.santa:before,[hidden],#icons{display:none!important}
+.venue{width:min(1170px,92%);margin:auto;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.venue svg,dialog svg{width:22px;height:22px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none;flex:none}
+.venue button,dialog button{font:inherit;cursor:pointer;background:none;border:none;color:inherit;padding:0;touch-action:manipulation}
+.venue :focus-visible,dialog :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.venue a:hover,dialog a:hover{color:var(--gold)}
+.marquee,.marquee a,.billing,.film-controls,.galleryHead,.bar,.files,.extras,#releasePlay,.ticket,.movieTitle,.how,.overline{display:flex;align-items:center;gap:10px}
+.marquee,.billing,.galleryHead,.bar,.extras{justify-content:space-between}
+.marquee{height:78px;border-bottom:1px solid var(--rule);font-size:14px}
+.marquee a{min-height:44px;font-weight:600}
+.marquee .artist{font-size:15px;font-weight:850;letter-spacing:.075em;text-transform:uppercase}
+.artist svg{color:var(--gold);width:34px;height:30px}
+.marquee a:last-child svg,.how svg{width:16px;height:16px}
+.billing{padding:32px 0 34px}
+.billing h1,#singTitle{font:500 clamp(64px,8vw,108px)/.96 Show,Georgia,serif;letter-spacing:-.045em;margin:0;text-transform:none}
+.billing em{color:var(--gold)}
+#releasePlay{font-size:14px;font-weight:650;border:1px solid var(--rule);border-radius:30px;padding:0 21px;min-height:46px}
+#releasePlayIcon{font-size:13px;color:var(--gold)}
+#releasePlay[aria-pressed=true] .audioAction,#releasePlay:not([aria-pressed=true]) .pauseAction{display:none}
+.show{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);gap:clamp(38px,5.2vw,76px)}
+.performance{position:relative}
+.performance:has(#cinema:not([hidden])) .poster{display:none}
+.poster,.poster img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.poster{border-radius:12px!important;overflow:hidden;position:relative;isolation:isolate}
+.poster::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffebbe45;background:linear-gradient(transparent 57%,#14050be0)}
+.movieTitle,.poster time{position:absolute;bottom:6%;z-index:1}
+.movieTitle{left:3.5%;font-weight:720;background:#fff4e6;color:#251012;border-radius:35px;font-size:16px;min-height:50px;padding:0 23px 0 19px}
+.movieTitle svg{width:18px}
+.poster:hover .movieTitle{background:var(--gold)}
+.poster time{right:4%;font-size:15px;line-height:50px;font-variant-numeric:tabular-nums}
+.galleryHead{margin:24px 0 12px}
+.galleryHead h2,.instructions h3{margin:0;font-size:16px;font-weight:650;letter-spacing:0;text-transform:none}
+.galleryHead span{font-size:13px;color:var(--dim)}
+.stills{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+.stills button,.stills img{display:block;border-radius:6px;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}
+.stills button:hover{outline:2px solid var(--gold);outline-offset:2px}
+.stills button:nth-child(4) img{object-position:15% 50%}
+#karaoke{scroll-margin-top:20px}
+.overline{color:var(--gold);font-size:12px;line-height:1;font-weight:700;letter-spacing:.23em;text-transform:uppercase;gap:12px}
+.overline i{font-style:normal;font-size:15px}
+.overline:after{content:'';flex:1;height:1px;background:var(--rule)}
+#singTitle{font-size:clamp(42px,4.5vw,61px);letter-spacing:-.04em;margin:16px 0 11px}
+.intro{font-size:16px;color:var(--dim);line-height:1.55;margin:0 0 23px}
+#karaoke .ticket,#karaoke .how{justify-content:center;width:100%;border-radius:9px;font-size:16px;font-weight:720;min-height:53px}
+#karaoke .gold{color:#2c1010;background:linear-gradient(120deg,#ffe3ad,#f0bd71)}
+#karaoke .ruby{border:1px solid #ed7181a3;color:#fff5ed;background:#971f35;margin:11px 0 4px}
+.ruby svg{width:18px}
+#karaoke .how{color:var(--gold);font-size:15px;font-weight:620}
+.ticket:hover,#releasePlay:hover{filter:brightness(1.1)}
+.how:hover{text-decoration:underline}
+.instructions{border-top:1px solid var(--rule);padding-top:20px;margin-top:9px}
+.instructions ol{padding:0;margin:14px 0 0;color:var(--dim);list-style:none;counter-reset:step}
+.instructions li{padding-left:29px;margin:10px 0;position:relative;font-size:14px;line-height:1.5;counter-increment:step}
+.instructions li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:1px;font-size:12px;font-weight:750;color:var(--gold)}
+.instructions b{color:var(--paper)}
+.extras{border-top:1px solid var(--rule);margin-top:35px;padding:17px 0;flex-wrap:wrap}
+.files{flex-wrap:wrap;gap:0 22px;font-size:14px;color:var(--dim)}
+.files a,.bar a{display:flex;align-items:center;min-height:44px}
+.extras .share-block{padding:0;border:0;margin:0}
+#cinema{background:black;border-radius:12px;overflow:hidden;position:relative;scroll-margin:12px;outline:0}
+#cinema .screen{position:relative;aspect-ratio:16/9}
+#film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
+#filmSync{display:none}
+#cinema.syncing #film{opacity:0}
+#cinema.syncing #filmSync{position:absolute;inset:0;display:grid;place-items:center;color:white;background:linear-gradient(#18091180,#160816bc),var(--still) center/cover}
+.film-controls{gap:3px;background:#170a0c;padding:2px 4px}
+.film-controls button,.bar button{width:44px;height:44px;display:grid;place-items:center;font-size:17px;flex:none}
+#filmSeek{flex:1;min-width:0;width:0;height:32px;accent-color:var(--gold);cursor:pointer}
+#filmTime{padding:0 4px;font-size:13px;font-variant-numeric:tabular-nums}
+#cinema.expanded,#cinema:fullscreen{position:fixed;inset:0;border-radius:0;z-index:2147483647;width:100%;height:100%;margin:0;display:flex;flex-direction:column}
+#cinema:is(.expanded,:fullscreen) .screen{min-height:0;flex:1;width:100%;aspect-ratio:auto}
+#cinema:is(.expanded,:fullscreen) .film-controls{padding-bottom:env(safe-area-inset-bottom)}
+body:has(dialog[open]){overflow:hidden}
+.santa dialog{background:#160d10;color:var(--paper);padding:0;border:none;border-radius:12px;max-width:100%;max-height:100dvh;margin:auto}
+dialog::backdrop{background:#0c0508ee}
+.bar{background:#210f15;padding:2px 7px 2px 16px;font-size:14px;font-weight:600}
+.bar a{color:var(--gold);padding-right:7px}
+#sing{width:min(100vw,calc((100dvh - 96px) * .5625));min-width:min(100vw,320px)}
+#lesson{width:100%;max-height:calc(100dvh - 96px);aspect-ratio:9/16;display:block;background:black}
+#photos{width:min(96vw,1000px)}
+#large{display:block;background:#0d0709;width:100%;height:min(78dvh,calc(100dvh - 96px));object-fit:contain;touch-action:pan-y pinch-zoom}
+#photos .bar:last-child{padding:2px 7px}
+#photos :is(#next,#prev){font-size:26px}
+@media(max-width:800px){
+ .venue{width:min(92%,595px)}
+ .show{grid-template-columns:1fr;gap:29px}
+ .marquee{height:60px;font-size:13px}
+ .marquee .artist{font-size:13px}
+ .artist svg{width:27px}
+ .billing{padding:23px 0 21px;gap:4px}
+ .billing h1{font-size:clamp(30px,10.7vw,70px)}
+ #releasePlay{font-size:12px;min-height:44px;justify-content:center;gap:6px;padding:0 11px}
+ #releasePlayIcon{font-size:11px}
+ .movieTitle{font-size:14px;min-height:43px;gap:6px;padding:0 15px 0 12px}
+ .poster time{font-size:13px;line-height:43px}
+ .galleryHead{margin:15px 0 9px}
+ .galleryHead h2,.instructions h3{font-size:15px}
+ .stills{gap:5px}
+ .stills img,.stills button{aspect-ratio:2/3}
+ #singTitle{font-size:45px;margin:11px 0 9px}
+ .intro{font-size:15px;margin-bottom:16px}
+ .files{gap:0 15px;font-size:13px}
+ .extras{margin-top:24px;padding-top:9px}
+}
+@media(max-width:370px){.billing h1{font-size:10vw}#releasePlay{padding:0 8px}.stills{gap:3px}.files{gap:0 10px}}

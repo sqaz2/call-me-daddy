@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "song": {
+    "id": "im-santa-baby",
+    "title": "I’m Santa, Baby",
+    "artist": "Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-23",
+    "aliases": [
+      "I'm Santa Baby",
+      "I Came to Sleigh"
+    ],
+    "description": "“I shaved one leg. It took all day.” Watch Santa take the stage, sing the karaoke version or record your own take in Generative.Download.",
+    "audio": "/media/songs/2026/12/im-santa-baby/Im-Santa-Baby-Full-Mix.mp3",
+    "cover": "/media/songs/2026/12/im-santa-baby/photo-1.webp",
+    "video": "/media/songs/2026/12/im-santa-baby/video.mp4",
+    "experience": "/im-santa-baby/",
+    "shareUrl": "/im-santa-baby/?version=main",
+    "kind": "Christmas pop · Comedy",
+    "shareToExperience": true,
+    "shareCategory": "jokes",
+    "shareGenre": "other",
+    "discoveryMoods": [
+      "funny",
+      "playful"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "I’m Santa, Baby",
+        "audio": "/media/songs/2026/12/im-santa-baby/Im-Santa-Baby-Full-Mix.mp3",
+        "cover": "/media/songs/2026/12/im-santa-baby/photo-1.webp",
+        "video": "/media/songs/2026/12/im-santa-baby/video.mp4",
+        "poster": "/media/songs/2026/12/im-santa-baby/photo-1.webp",
+        "date": "2026-12-23",
+        "duration": 140,
+        "genre": "Christmas pop",
+        "experience": "/im-santa-baby/",
+        "shareUrl": "/im-santa-baby/?version=main",
+        "analysis": {
+          "bpmEstimate": 84,
+          "tempoStatus": "estimated",
+          "keyEstimate": "D major",
+          "keyStatus": "estimated",
+          "analyzedAt": "2026-12-23",
+          "sourceSha256": "ea1fc66c9730ef47c8396ca440dcc2f8f48ba10b2a4d5b82987e91f194519773",
+          "sourceBytes": 5602912,
+          "integratedLufs": -13.6,
+          "loudnessRangeLu": 5.4,
+          "method": "Tempo and key from the recording project and mix tags. EBU R128 loudness measured on the released MP3."
+        }
+      }
+    ]
+  },
+  "radio": {
+    "surprise": 85,
+    "laugh": 100,
+    "think": 0,
+    "level-up": 0,
+    "heavy": 0,
+    "old-files": 0
+  },
+  "update": {
+    "id": "release-im-santa-baby",
+    "published": "2026-12-23T11:55:00-06:00",
+    "type": "New release",
+    "songId": "im-santa-baby",
+    "variantId": "main",
+    "title": "I’m Santa, Baby",
+    "summary": "“I shaved one leg. It took all day.” Watch Santa take the stage, sing the karaoke version or record your own take in Generative.Download.",
+    "href": "/im-santa-baby/",
+    "sharePath": "/updates/release-im-santa-baby/",
+    "cta": "Watch or sing along",
+    "featured": true,
+    "cover": "/media/songs/2026/12/im-santa-baby/photo-1.webp",
+    "cardLines": [
+      "I’m Santa,",
+      "Baby"
+    ],
+    "cardTag": "Christmas comedy · Karaoke",
+    "cardSummary": "One red velvet dress. One shaved leg. The family group chat has questions.",
+    "badge": "New song",
+    "intent": "laugh"
+  },
+  "lyrics": {
+    "text": "[HOOK 1]\nI’m Santa, baby.\nI came to sleigh.\nI shaved one leg.\nIt took all day.\nI’m Santa, baby.\nDamn, I look good.\nWould you sit on my lap?\nHell, I would.\n\n[VERSE 1]\nRed velvet dress.\nBlack leather belt.\nOne little twirl\nMade the North Pole melt.\nSent that pic\nTo the family chat.\nDad said, “Son…”\n“Does it come in black?”\n\n[HOOK 2]\nI’m Santa, baby.\nI came to sleigh.\nI shaved one leg.\nIt took all day.\nI’m Santa, baby.\nDamn, I look good.\nWould you sit on my lap?\nHell, I would.\n\n[VERSE 2]\nHit the drive-thru\nFor a double-double.\nGirl at the window\nSaid, “You look like trouble.”\nShe asked for my number.\nI said, “Four-oh-three…”\n“Your order number.”\n“Oh… three.”\n\n[HOOK 3]\nI’m Santa, baby.\nI came to sleigh.\nI shaved one leg.\nIt took all day.\nI’m Santa, baby.\nDamn, I look good.\nWould you sit on my lap?\nHell, I would.\n\n[OUTRO]\nMom just texted.\n“I want mine back.”\nThen Dad sent a picture.\nIt comes in black.",
+    "snippet": "I’m Santa, baby. I came to sleigh. I shaved one leg. It took all day.",
+    "source": "artist-supplied"
+  }
+}

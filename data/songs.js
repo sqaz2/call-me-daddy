@@ -1,6 +1,59 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "im-santa-baby",
+    "title": "I’m Santa, Baby",
+    "artist": "Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-23",
+    "aliases": [
+      "I'm Santa Baby",
+      "I Came to Sleigh"
+    ],
+    "description": "“I shaved one leg. It took all day.” Watch Santa take the stage, sing the karaoke version or record your own take in Generative.Download.",
+    "audio": "/media/songs/2026/12/im-santa-baby/Im-Santa-Baby-Full-Mix.mp3",
+    "cover": "/media/songs/2026/12/im-santa-baby/photo-1.webp",
+    "video": "/media/songs/2026/12/im-santa-baby/video.mp4",
+    "experience": "/im-santa-baby/",
+    "shareUrl": "/im-santa-baby/?version=main",
+    "kind": "Christmas pop · Comedy",
+    "shareToExperience": true,
+    "shareCategory": "jokes",
+    "shareGenre": "other",
+    "discoveryMoods": [
+      "funny",
+      "playful"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "I’m Santa, Baby",
+        "audio": "/media/songs/2026/12/im-santa-baby/Im-Santa-Baby-Full-Mix.mp3",
+        "cover": "/media/songs/2026/12/im-santa-baby/photo-1.webp",
+        "video": "/media/songs/2026/12/im-santa-baby/video.mp4",
+        "poster": "/media/songs/2026/12/im-santa-baby/photo-1.webp",
+        "date": "2026-12-23",
+        "duration": 140,
+        "genre": "Christmas pop",
+        "experience": "/im-santa-baby/",
+        "shareUrl": "/im-santa-baby/?version=main",
+        "analysis": {
+          "bpmEstimate": 84,
+          "tempoStatus": "estimated",
+          "keyEstimate": "D major",
+          "keyStatus": "estimated",
+          "analyzedAt": "2026-12-23",
+          "sourceSha256": "ea1fc66c9730ef47c8396ca440dcc2f8f48ba10b2a4d5b82987e91f194519773",
+          "sourceBytes": 5602912,
+          "integratedLufs": -13.6,
+          "loudnessRangeLu": 5.4,
+          "method": "Tempo and key from the recording project and mix tags. EBU R128 loudness measured on the released MP3."
+        }
+      }
+    ]
+  },
+  {
     "id": "gimme-a-minute",
     "title": "Gimme a Minute",
     "artist": "Call Me Daddy",
