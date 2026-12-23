@@ -4,9 +4,25 @@ const {chromium}=require('playwright');
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
+  const base=process.env.BASE_URL||'http://127.0.0.1:8765';
+  for(const width of [390,1366]){
+    const mobile=width===390;
+    const install=await browser.newPage({viewport:{width,height:800},isMobile:mobile,hasTouch:mobile,acceptDownloads:true});
+    await install.goto(base+'/');
+    const appLink=install.locator('header a[href="/app/"]');
+    const rect=await appLink.boundingBox();
+    assert.ok(rect&&rect.x>=0&&rect.x+rect.width<=width&&rect.y<100,'Android app link is visible without scrolling');
+    await appLink.click();
+    const button=install.locator('.download-apk');
+    await button.waitFor();
+    const file=(await button.getAttribute('href')).split('/').pop();
+    const [download]=await Promise.all([install.waitForEvent('download'),mobile?button.tap():button.click()]);
+    assert.equal(download.suggestedFilename(),file);
+    assert.ok(fs.readFileSync(await download.path()).equals(fs.readFileSync('app/downloads/'+file)),'Downloaded APK matches the signed file');
+    await install.close();
+  }
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  const base=process.env.BASE_URL||'http://127.0.0.1:8765';
   await page.addInitScript(()=>{window.__shares=[];Object.defineProperty(navigator,'share',{value:data=>{window.__shares.push(data);return Promise.resolve()}})});
   await page.goto(base+'/music/',{waitUntil:'load'});
   assert.equal(new URL(page.url()).pathname,'/');

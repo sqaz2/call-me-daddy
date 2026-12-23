@@ -91,3 +91,19 @@ body.album {
   .cuts img { height:48px; }
   .intro .send button { min-height:38px; font-size:13px; }
 }
+
+.mast .more { margin-left:auto; margin-right:20px; white-space:nowrap; }
+.mast .android-link { color:var(--gold); background:#1d1129; border-color:#ffcb5366; }
+.mast .android-link:is(:hover,:focus-visible) { background:var(--gold); color:#1d1129; }
+@media (max-width:450px) {
+  .mast { flex-wrap:wrap; row-gap:6px; }
+  .mast .more { margin-right:10px; padding-left:6px; font-size:12px; }
+  .mast .wordmark { font-size:13px; gap:5px; }
+  .mast .wordmark svg { width:20px; }
+}
+@media (max-width:375px) {
+  .mast .wordmark { font-size:12px; }
+  .mast .more { margin-right:8px; }
+  .mast .more svg { display:none; }
+  .mast .android-link { padding:0 6px; }
+}
