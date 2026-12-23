@@ -121,6 +121,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "im-santa-baby": {
+    "surprise": 85,
+    "laugh": 100,
+    "think": 0,
+    "level-up": 0,
+    "heavy": 0,
+    "old-files": 0
+  },
   "gimme-a-minute": {
     "surprise": 89,
     "laugh": 100,

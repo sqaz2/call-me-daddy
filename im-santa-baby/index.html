@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18090e">
+  <title>I’m Santa, Baby — Call Me Daddy</title>
+  <meta name="description" content="I shaved one leg. It took all day. Watch the Christmas music video, sing along with timed lyrics and record your own take.">
+  <link rel="canonical" href="https://callmedaddy.musicsubject.com/im-santa-baby/">
+  <meta property="og:type" content="music.song">
+  <meta property="og:site_name" content="Call Me Daddy">
+  <meta property="og:title" content="I’m Santa, Baby — Call Me Daddy">
+  <meta property="og:description" content="Santa wore the red velvet dress. Dad wants to know if it comes in black. Watch the video or take the karaoke mic.">
+  <meta property="og:url" content="https://callmedaddy.musicsubject.com/im-santa-baby/">
+  <meta property="og:image" content="https://callmedaddy.musicsubject.com/media/songs/2026/12/im-santa-baby/photo-1.webp">
+  <meta property="og:image:alt" content="Santa twirls in a red velvet dress between two dancers under gold stage lights.">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="864">
+  <meta property="music:duration" content="140">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://callmedaddy.musicsubject.com/media/songs/2026/12/im-santa-baby/photo-1.webp">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/share.css">
+  <link rel="stylesheet" href="/im-santa-baby/show.css">
+</head>
+<body class="santa song-release" data-song-id="im-santa-baby" data-radio-intent="laugh" data-default-version="main">
+<svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3a1 1 0 0 1 1.5-.8l14 8.9a1 1 0 0 1 0 1.8l-14 9A1 1 0 0 1 6 21z"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 10v1a7 7 0 1 0 14 0v-1M12 18v4M8 22h8"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<div class="venue">
+  <header class="marquee">
+    <a class="artist" href="/"><svg aria-hidden="true" viewBox="0 0 36 32"><path fill="currentColor" stroke="none" d="M1 30 9 5l7-3-6 17zM11 31 21 1h6L17 29zM21 30 31 3l4-2-6 23z"/></svg>Call Me Daddy</a>
+    <a href="/music/">All music <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </header>
+  <main>
+    <div class="billing">
+      <h1>I’m Santa, <em>Baby</em></h1>
+      <button type="button" id="releasePlay"><span id="releasePlayIcon" aria-hidden="true">▶</span><span class="audioAction">Play song</span><span class="pauseAction">Pause</span></button>
+    </div>
+    <div class="show">
+      <section aria-label="Video and photos" class="stage">
+        <div class="performance">
+          <button type="button" class="poster" data-watch="main" aria-controls="cinema" aria-label="Watch music video">
+            <img src="/media/songs/2026/12/im-santa-baby/photo-1.webp" width="1536" height="864" fetchpriority="high" alt="A red-bearded Santa twirls between two dancers on stage.">
+            <span class="movieTitle"><svg aria-hidden="true"><use href="#triangle"/></svg> Watch video</span><time datetime="PT2M20S">2:20</time>
+          </button>
+          <p id="filmTitle" hidden></p>
+          <section id="cinema" data-no-swipe hidden tabindex="-1" aria-label="Music video">
+            <div class="screen">
+              <video id="film" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="I’m Santa, Baby"></video>
+              <span id="filmSync" role="status">Syncing video…</span>
+            </div>
+            <div class="film-controls">
+              <button id="toggleFilm" aria-label="Pause video" type="button">❚❚</button>
+              <input type="range" step="0.1" min="0" value="0" id="filmSeek" aria-label="Seek video">
+              <span id="filmTime">0:00</span>
+              <button id="expand" type="button" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+              <button id="closeFilm" type="button" aria-label="Close video and keep listening"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+            </div>
+          </section>
+        </div>
+        <p id="filmError" role="alert" hidden>Couldn’t load the picture. <a href="/media/songs/2026/12/im-santa-baby/video.mp4" target="_blank" rel="noopener" data-solo>Open the video</a></p>
+        <button type="button" hidden data-cut="main">Play I’m Santa, Baby</button>
+        <audio id="releaseAudio" preload="none"></audio>
+        <div class="galleryHead"><h2>From the show</h2><span>7 photos</span></div>
+        <div class="stills" data-no-swipe>
+          <button type="button"><img src="/media/songs/2026/12/im-santa-baby/photo-1.webp" alt="Santa takes centre stage between two dancers"></button>
+          <button type="button"><img src="/media/songs/2026/12/im-santa-baby/photo-2.webp" alt="Santa and the dancers above the city lights"></button>
+          <button type="button"><img src="/media/songs/2026/12/im-santa-baby/photo-3.webp" alt="Santa shaves one leg on a golden throne"></button>
+          <button type="button"><img src="/media/songs/2026/12/im-santa-baby/photo-4.webp" alt="His date checks her watch while Santa keeps shaving"></button>
+          <button type="button"><img src="/media/songs/2026/12/im-santa-baby/photo-5.webp" alt="Santa belts out the high note under falling confetti"></button>
+          <button type="button"><img src="/media/songs/2026/12/im-santa-baby/photo-6.webp" alt="Santa poses in red velvet against the night skyline"></button>
+          <button type="button"><img src="/media/songs/2026/12/im-santa-baby/photo-7.webp" alt="The red velvet twirl under the stage lights"></button>
+        </div>
+      </section>
+      <section id="karaoke" aria-labelledby="singTitle">
+        <div class="overline"><i aria-hidden="true">✦</i> Karaoke <i aria-hidden="true">✦</i></div>
+        <h2 id="singTitle">Your turn, Santa.</h2>
+        <p class="intro">Count four clicks, then sing the gold words. Save your straight face for the drive-thru.</p>
+        <button type="button" class="ticket gold" data-film="karaoke" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#mic"/></svg>Sing karaoke</button>
+        <a id="record" class="ticket ruby" data-solo target="_blank" rel="noopener" href="https://generative.download/mix?sing=im-santa-baby">Record in G.D. <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button type="button" class="how" data-film="guide" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#triangle"/></svg>Watch how to record</button>
+        <div class="instructions">
+          <h3>Recording in Generative.Download</h3>
+          <ol>
+            <li>Put on headphones. Tap <b>Record in G.D.</b> to open a fresh copy of the song (15 MB).</li>
+            <li>In Recording notepad, tap <b>Video</b>, then <b>Record</b>. Allow the mic. Come in at 0:11.</li>
+            <li>Tap <b>Stop</b> to save. Tap <b>To start</b> and <b>Play</b> to hear your take with the beat.</li>
+            <li>Tap the folder, then <b>Save project</b> to keep a ZIP with your recording.</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+    <footer class="extras">
+      <div class="files">
+        <a data-solo download="Im-Santa-Baby-Karaoke.mp4" href="/media/songs/2026/12/im-santa-baby/Im-Santa-Baby-Karaoke.mp4">Karaoke MP4 ↓</a>
+        <a download href="/media/songs/2026/12/im-santa-baby/Im-Santa-Baby-Lyrics.txt">Lyrics ↓</a>
+        <a href="https://generative.download/karaoke/Im-Santa-Baby.gdlproject" target="_blank" rel="noopener">G.D. project ↓</a>
+      </div>
+      <div data-share data-share-title="I’m Santa, Baby — Call Me Daddy" data-share-url="https://callmedaddy.musicsubject.com/im-santa-baby/?version=main" data-share-text="I shaved one leg. It took all day. Watch I’m Santa, Baby or sing your own version." data-share-label="Share the song" data-share-compact="1" data-share-button="Share song"></div>
+    </footer>
+  </main>
+</div>
+<dialog id="photos" aria-label="Photos from the show" data-no-swipe>
+  <div class="bar"><span id="count" aria-live="polite"></span><button type="button" data-close aria-label="Close photos"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <img id="large" alt="">
+  <div class="bar"><button type="button" id="prev" aria-label="Previous photo">←</button><a id="savePhoto" download>Save photo ↓</a><button type="button" id="next" aria-label="Next photo">→</button></div>
+</dialog>
+<dialog id="sing" data-no-swipe aria-labelledby="videoTitle">
+  <div class="bar"><span id="videoTitle"></span><button type="button" data-close aria-label="Close player"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <video id="lesson" controls playsinline preload="none"></video>
+  <div class="bar"><a id="direct" target="_blank" rel="noopener">Open video ↗</a><a href="https://generative.download/mix?sing=im-santa-baby" data-solo target="_blank" rel="noopener">Record in G.D. ↗</a></div>
+</dialog>
+<script src="/data/songs.js?v=20261223-santa"></script>
+<script src="/data/archive-catalog.js?v=20260824-3"></script>
+<script src="/data/radio-intents.js?v=20261223-santa"></script>
+<script src="/data/2026-08-25-uploads.js?v=20260904-1"></script>
+<script src="/data/2026-08-26-uploads.js?v=20260827-3"></script>
+<script src="/data/2026-08-27-uploads.js?v=20260828-2"></script>
+<script src="/data/2026-08-29-uploads.js?v=20260829-3"></script>
+<script src="/data/artwork-fallback.js?v=20260907-table-two"></script>
+<script src="/catalog-cycle.js?v=20261223-santa"></script>
+<script src="/playlist-radio.js?v=20260827-2"></script>
+<script src="/persistent-site-browser.js?v=20260911-source-sync"></script>
+<script src="/universal-player.js?v=20260911-source-sync&amp;album=20261222"></script>
+<script src="/continuous-playback.js?v=20260911-source-sync"></script>
+<script src="/release-page/player.js?v=20260930-1"></script>
+<script src="/share.js?v=20261223-santa"></script>
+<script src="/gimme-a-minute/album.js?v=20261222-sync"></script>
+<script src="/im-santa-baby/show.js"></script>
+</body>
+</html>

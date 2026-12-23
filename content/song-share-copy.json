@@ -928,6 +928,16 @@
           ]
         }
       }
+    },
+    "im-santa-baby": {
+      "headline": "I shaved one leg. It took all day.",
+      "text": "I sent the family chat a picture of me in a red velvet dress. Dad had one question. “Does it come in black?”\n\nWatch I’m Santa, Baby, then grab the karaoke mic and give that line your best deadpan delivery.",
+      "description": "“I shaved one leg. It took all day.” Watch Santa take the stage, sing the karaoke version or record your own take in Generative.Download.",
+      "sources": [
+        "content/releases/2026-12-23-im-santa-baby.json",
+        "im-santa-baby/index.html",
+        "media/songs/2026/12/im-santa-baby/Im-Santa-Baby-Lyrics.txt"
+      ]
     }
   }
 }
