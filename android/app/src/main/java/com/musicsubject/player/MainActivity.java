@@ -5,6 +5,8 @@ import androidx.activity.OnBackPressedCallback;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.graphics.Color;
+import android.media.AudioManager;
+import android.media.ToneGenerator;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -32,6 +34,7 @@ import java.util.Collections;
 public class MainActivity extends ComponentActivity {
     private WebView web;
     private MediaController controller;
+    private ToneGenerator switchTone;
     private ListenableFuture<MediaController> future;
     private final Handler handler=new Handler(Looper.getMainLooper());
     private boolean visible=false;
@@ -65,6 +68,9 @@ public class MainActivity extends ComponentActivity {
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request) {
                 Uri u=request.getUrl();
                 if("https".equals(u.getScheme()) && "appassets.androidplatform.net".equals(u.getHost())) return false;
+                // Keep the story inside the isolated frame. It cannot launch
+                // external intents or post commands to the native bridge.
+                if(!request.isForMainFrame()) return !TrackCodec.siteUrl(u.toString());
                 openLink(u.toString()); return true;
             }
             @Override public void onPageFinished(WebView view,String url) { publish(); }
@@ -103,6 +109,20 @@ public class MainActivity extends ComponentActivity {
                     if(index<0 || index>=items.size()) throw new IllegalArgumentException();
                     controller.setMediaItems(items,index,0); controller.prepare(); controller.play(); break;
                 }
+                case "selectVersion": {
+                    JSONObject next=msg.getJSONObject("track");
+                    JSONObject now=TrackCodec.encode(controller.getCurrentMediaItem());
+                    // A delayed tap must not replace the following song.
+                    if(!next.getString("songId").equals(now.optString("songId"))) { publish(); return; }
+                    int index=controller.getCurrentMediaItemIndex();
+                    var item=TrackCodec.decode(new JSONArray().put(next)).get(0);
+                    boolean changed=!item.mediaId.equals(now.optString("audio"));
+                    if(changed) controller.replaceMediaItem(index,item);
+                    if(changed || msg.optBoolean("restart")) controller.seekToDefaultPosition(index);
+                    controller.prepare(); controller.play();
+                    if(changed && msg.optBoolean("cue")) playSwitchTone();
+                    break;
+                }
                 case "toggle":
                     if(controller.getPlayWhenReady() && controller.getPlayerError()==null && controller.getPlaybackState()!=Player.STATE_ENDED) controller.pause();
                     else { if(controller.getPlaybackState()==Player.STATE_IDLE || controller.getPlayerError()!=null) controller.prepare();
@@ -119,6 +139,12 @@ public class MainActivity extends ComponentActivity {
             }
             publish();
         } catch(Exception e) { error("That recording could not be loaded. Refresh the songs and try again."); }
+    }
+    private void playSwitchTone() {
+        try {
+            if(switchTone==null) switchTone=new ToneGenerator(AudioManager.STREAM_MUSIC,20);
+            switchTone.startTone(ToneGenerator.TONE_PROP_BEEP,65);
+        } catch(RuntimeException ignored) { /* A cue must never stop the song. */ }
     }
     private void openLink(String value) {
         Uri url=Uri.parse(value);
@@ -140,7 +166,8 @@ public class MainActivity extends ComponentActivity {
                 .put("playing",controller.isPlaying()).put("wantsPlayback",controller.getPlayWhenReady())
                 .put("buffering",controller.getPlaybackState()==Player.STATE_BUFFERING)
                 .put("ended",controller.getPlaybackState()==Player.STATE_ENDED)
-                .put("position",controller.getCurrentPosition()/1000.0).put("duration",duration==C.TIME_UNSET?0:duration/1000.0)
+                .put("position",controller.getCurrentPosition()/1000.0).put("sampledAt",System.currentTimeMillis())
+                .put("duration",duration==C.TIME_UNSET?0:duration/1000.0)
                 .put("index",controller.getCurrentMediaItemIndex()).put("queue",queue)
                 .put("error",controller.getPlayerError()==null?"":"Playback interrupted. Check your connection, then tap Retry or choose another song.");
             web.evaluateJavascript("window.receivePlayback?.("+state+")",null);
@@ -157,6 +184,7 @@ public class MainActivity extends ComponentActivity {
     }
     @Override protected void onDestroy() {
         handler.removeCallbacksAndMessages(null);
+        if(switchTone!=null) switchTone.release();
         if(controller!=null) controller.removeListener(listener);
         if(future!=null) MediaController.releaseFuture(future);
         if(web!=null) { web.destroy(); web=null; }

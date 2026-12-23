@@ -2,16 +2,19 @@
 
 Installable Android music app with a local listening interface and an Android Media3 playback service. The app reads the production MusicSubject catalogue on launch, on Refresh, and when returning after two minutes. Publishing through the existing song workflow updates the app without rebuilding it.
 
-## Included in 0.1.2
+## Included in 0.1.4
 
 - Artwork-first playback, song search, genre filters, local saved songs and exact version selection.
 - Newest-first queue and Surprise Me using the website's existing catalogue radio engine, preserving its protected story sequences.
 - Android-owned queue, foreground playback, media notification, lock-screen/headset controls, audio focus handling and headphone-disconnect pause.
-- Seek, previous/next, Up next, sharing and links to existing song stories.
+- Song stories open over the player. Back returns to listening without changing the queue, source or playhead. A separate **Explore the full website** action opens the browser.
+- A random album occupies one queue slot. Newest first and direct album taps draw once from the distinct playable tracks. Radio retains the engine’s selection. Tapping a named track or video selects that recording. Tapping artwork while playing draws again for albums or cycles a regular song’s versions.
+- The album view follows the Media3 audio source, including after a pause, a queue restore or a track change. Watch uses the matching silent `.picture.mp4` stream with the native position as its clock. Back exits expanded video, then video, then the story.
+- Seek, previous/next, Up next and exact recording sharing.
 - Last queue and position restored after process death, paused until the listener presses Play.
 - Cached catalogue for browsing during connection problems. Songs still stream; no offline downloads.
 
-This is a dedicated listening interface, not a pixel-for-pixel wrapper of every website page. Song stories and interactive site experiences open in the default browser; those pages do not receive the native bridge. Saved songs belong to this app and do not sync with the website's My Music storage. The app uses the existing catalogue scripts; if future releases move the catalogue to a new URL/module, update `catalog-loader.js`.
+Ordinary story pages run in a sandboxed frame on the music site’s origin. The native bridge accepts messages only from the packaged top-level app. The app renders album controls from the live catalogue. Saved songs stay in the app’s own storage.
 
 ## Build
 
@@ -39,9 +42,11 @@ node --test android/tests/catalog.test.cjs
 node --test tests/playback-sync.test.js
 node --test tests/*.test.js tests/*.test.mjs
 node scripts/sync-releases.mjs --check
+node scripts/build-song-social.mjs
+node android/tests/browser-check.cjs
 ```
 
-`android/tests/browser-check.cjs` uses Playwright. It checks the 393 × 852 interface, loading the repository catalogue, passing playback commands, rendering native next-track state, favourites, search, a newly published song appearing on Refresh, and cached-catalogue retention after a network failure. Set `NODE_PATH` to the Playwright install and optionally `CHROME_PATH` to an existing Chromium executable. The bridge is mocked in this test; it does not establish real Android audio playback.
+`android/tests/browser-check.cjs` uses Playwright. It checks the 393 × 852 interface, loading the repository catalogue, passing playback commands, rendering native next-track state, favourites, search, a newly published song appearing on Refresh, and cached-catalogue retention after a network failure. Set `NODE_PATH` to the Playwright install and optionally `CHROME_PATH` to an existing Chromium executable. For all eight album tracks, a real MP3 clock stands in for native position updates. The test checks Watch synchronization, single-window browsing, Back, and rapid track changes. The bridge is mocked, so Android playback needs separate verification.
 
 Before calling the app device-verified, install the signed APK on a phone and check:
 
@@ -52,13 +57,9 @@ Before calling the app device-verified, install the signed APK on a phone and ch
 5. Unplug headphones, receive an audio interruption, and verify pause/focus handling.
 6. Interrupt the network and retry, then refresh the catalogue while music is playing.
 7. Close/reopen the activity while playing, and stop/restart the process to check paused restoration.
-
-A compiled APK, lint, and mocked browser tests do not substitute for this phone test. No physical-device or Android-emulator playback test was available during the initial build.
+8. Open **Album & videos** on Gimme a Minute, verify the active row, and tap Watch mid-song. Confirm that Back and closing the story leave the same song playing at the expected position.
+9. Try **Random song** several times, then choose a track by name. Confirm that Next advances to another release and Previous returns to the chosen recording.
 
 ## Beta distribution
 
-Version 0.1.2 (code 3) uses the full MusicSubject × Call Me Daddy wordmark for the launcher and fallback artwork. The signed APK is published under `/app/downloads/MusicSubject-0.1.2.apk`, with its SHA-256 checksum beside it. The original release certificate is preserved, allowing updates over 0.1.0 and 0.1.1 without clearing saved songs.
-
-The install page makes the dedicated Android app the primary download. Browser shortcuts remain available for iPhone, iPad and computers. Android browser shortcuts and the native app have separate saved-song storage.
-
-The release APK and AAB passed signature verification; the APK contains the approved full-name artwork. The release build and lint passed (0 errors), along with the catalogue and site tests. The owner previously reported successful installation and basic use of the earlier app; the complete physical-device checklist above remains pending for this release.
+Version 0.1.4 (code 5) uses the release package ID. An installer signed with the original certificate can update the published 0.1.2 (code 3) app in place. Preview builds use a separate package and retain their own saved songs. Update the public download and its checksum together when distributing a new release.

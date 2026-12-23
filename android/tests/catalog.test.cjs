@@ -9,3 +9,46 @@ test('radio preserves the existing catalogue engine sequence',()=>{const order=[
 test('live repository catalogue can be normalized without dropping playable song families',async()=>{const {loadCatalog}=await import('../../scripts/sync-song-links.mjs');const songs=loadCatalog();const queue=M.latest(songs);assert.equal(queue.length,M.playable(songs).length);assert.ok(queue.length>=60);for(const t of queue){assert.ok(t.audio.startsWith(M.SITE));assert.ok(t.title);assert.ok(t.shareUrl)}});
 
 test('newest-first playback honours the website default recording even when it is not the first variant',()=>{const song={...first,audio:'/remix.mp3'};assert.equal(M.latest([song])[0].variantId,'remix')});
+
+const {song:album}=require('../../content/releases/2026-12-22-gimme-a-minute.json');
+test('album card and Newest first draw one of eight tracks, with exact recording metadata',t=>{
+  let draws=0;
+  const random=t.mock.method(Math,'random',()=>{draws++;return 0});
+  for(const i of [7,3,1,4,4,0,2,6,5]){
+    random.mock.mockImplementation(()=>{draws++;return (i+.5)/8});
+    for(const build of [()=>M.latest([album,first]),()=>M.selectedQueue([first,album],album.id)]){
+      const before=draws;
+      const [chosen,other,...tail]=build();
+      const v=album.variants[i];
+      assert.equal(draws,before+1);
+      assert.equal(chosen.variantId,v.id);
+      assert.equal(chosen.title,v.label);
+      assert.equal(chosen.label,album.title);
+      assert.equal(chosen.audio,M.SITE+v.audio);
+      assert.equal(chosen.experience,M.SITE+v.experience);
+      assert.equal(chosen.shareUrl,M.SITE+v.shareUrl);
+      assert.equal(chosen.variantIndex,i);
+      assert.equal(other.songId,first.id);
+      assert.equal(tail.length,0);
+    }
+  }
+});
+test('exact track choice, radio, restored metadata and story lookups never reroll an album',t=>{
+  t.mock.method(Math,'random',()=>assert.fail('unexpected album draw'));
+  const v=album.variants[6];
+  const exact=M.selectedQueue([first,album],album.id,v.id)[0];
+  assert.equal(exact.audio,M.SITE+v.audio);
+  assert.deepEqual(M.selectedQueue([album],album.id,'removed'),[]);
+  const stale={...exact,variantId:album.variants[0].id,experience:album.experience};
+  assert.equal(M.versionInfo(album,stale).variant.id,v.id);
+  const engine={createSeed:()=>1,build:()=>[stale]};
+  assert.deepEqual(M.radio([album],engine),[exact]);
+});
+test('broken, duplicate and off-site album recordings cannot take the single slot',()=>{
+  const track=album.variants[5];
+  const song={...album,variants:[null,{id:'bad',audio:'https://other.invalid/1.mp3'},track,{...track,id:'dup'}]};
+  assert.equal(M.pick(song).variantId,track.id);
+  assert.equal(M.versionInfo(song,{audio:track.audio}).count,1);
+  assert.equal(M.url('https://callmedaddy.musicsubject.com:8443/test'),'');
+  assert.deepEqual(M.latest([{...song,audio:'',variants:[]}]),[]);
+});
