@@ -1,0 +1,31 @@
+/* Keep the Android download visible outside the scrolling list of pages. */
+.android-link {
+  display:inline-flex;
+  flex:none;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:40px;
+  padding:0 14px;
+  border:1px solid #827253;
+  border-radius:999px;
+  color:#f1dfb8;
+  background:#211d16;
+  font:700 14px/1.3 system-ui,sans-serif;
+  white-space:nowrap;
+}
+.android-link svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.android-link:hover, .android-link:focus-visible { color:#18150f; background:#f1dfb8; }
+.android-link:focus-visible { outline:2px solid #f1dfb8; outline-offset:3px; }
+.nav-with-app .navlinks { min-width:0; }
+@media (max-width:1150px) {
+  .nav-with-app { height:auto; padding:8px 0; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; }
+  .nav-with-app .navlinks { grid-area:2/1/3/3; overflow-x:auto; white-space:nowrap; }
+  .nav-with-app .android-link { grid-area:1/2; }
+}
+@media (max-width:520px) {
+  .android-link { font-size:12px; padding:0 10px; gap:5px; }
+}
+@media (max-width:375px) {
+  .nav-with-app .brand-parent, .nav-with-app .brand-slash { display:none; }
+}

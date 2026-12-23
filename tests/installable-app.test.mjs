@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {createHash} from 'node:crypto';
 import siteWorker, { addAppShell } from '../worker/site.mjs';
 
 const installSource=fs.readFileSync(new URL('../app/install.js',import.meta.url),'utf8');
@@ -119,7 +120,7 @@ test('Android always offers the real app, including an existing home-screen shor
     assert.match(recommendation.textContent,/Download Android app/);
   });
   const download=installHtml.match(/<a class="download-apk"[^>]*>/)[0];
-  assert.match(download,/href="\/app\/downloads\/MusicSubject-0\.1\.2\.apk"/);
+  assert.match(download,/href="\/app\/downloads\/MusicSubject-[\d.]+\.apk"/);
   assert.match(download,/ download>/);
   assert.ok(installHtml.indexOf('class="download-apk"')<installHtml.indexOf('id="browser-options"'));
   assert.doesNotMatch(installHtml,/<details id="android"/);
@@ -154,4 +155,27 @@ test('a rejected desktop browser prompt opens manual installation help',async()=
   const {events,guides,window,click}=installHarness({userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'});
   events.beforeinstallprompt({preventDefault(){},prompt:async()=>{throw Error('prompt unavailable')},userChoice:Promise.resolve()});
   await click();assert.equal(guides.windows.open,true);assert.equal(guides['browser-options'].open,true);assert.equal(window.CMDInstall.available(),false);
+});
+
+test('the public Android installer matches the release version and downloadable checksum',()=>{
+  const dir=new URL('../app/downloads/',import.meta.url);
+  const versions=fs.readdirSync(dir).filter(f=>/^MusicSubject-\d+\.\d+\.\d+\.apk$/.test(f));
+  const latest=versions.sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).at(-1);
+  const file=latest.slice(0,-4);
+  const version=file.slice('MusicSubject-'.length);
+  const apk=fs.readFileSync(new URL(file+'.apk',dir));
+  const checksum=fs.readFileSync(new URL(file+'.sha256',dir),'utf8').trim();
+  assert.ok(installHtml.includes('href="/app/downloads/'+file+'.apk" download'));
+  assert.ok(installHtml.includes('href="/app/downloads/'+file+'.sha256" download'));
+  assert.ok(installHtml.includes('Free beta '+version));
+  assert.equal(apk.subarray(0,4).toString('hex'),'504b0304');
+  assert.equal(checksum,createHash('sha256').update(apk).digest('hex')+'  '+file+'.apk');
+});
+
+test('the home, listening and album headers lead to the public Android download',()=>{
+  for(const page of ['index.html','music/index.html','gimme-a-minute/index.html']){
+    const html=fs.readFileSync(new URL('../'+page,import.meta.url),'utf8');
+    const header=html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)[0];
+    assert.match(header,/<a [^>]*href="\/app\/"[^>]*>.*Android app<\/a>/,page);
+  }
 });
