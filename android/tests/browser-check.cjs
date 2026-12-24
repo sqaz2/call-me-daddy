@@ -67,7 +67,7 @@ const root=path.resolve(__dirname,'../..');
 async function checkAlbum(page,appUrl){
  const album='[data-song="gimme-a-minute"]';
  assert.equal(await page.locator(album).count(),1);
- await page.evaluate(()=>{window.originalRandom=Math.random;Math.random=()=>.55});
+ await page.evaluate(()=>{window.originalRandom=Math.random;Math.random=()=>.45});
  await page.tap('#playLatest');
  const latest=await page.evaluate(()=>commands.at(-1).queue.filter(t=>t.songId==='gimme-a-minute'));
  assert.deepEqual(latest.map(t=>t.variantId),['onlygrans']);
@@ -89,8 +89,8 @@ async function checkAlbum(page,appUrl){
    for(const name of ['pause','play','seeking','emptied','ended'])testAudio.addEventListener(name,()=>commands.push(name));
  });
  await page.tap('#expand');await page.tap('#story');
- assert.equal(await page.locator('#albumRows .cut').count(),8);
- assert.equal(await page.locator('#albumRows .watch').count(),8);
+ assert.equal(await page.locator('#albumRows .cut').count(),10);
+ assert.equal(await page.locator('#albumRows .watch').count(),10);
  assert.equal(await page.locator('.cut[aria-pressed=true] strong').textContent(),'OnlyGrans');
  assert.equal(await page.evaluate(()=>storyPanel.scrollWidth<=innerWidth),true);
  await page.screenshot({path:'/tmp/musicsubject-album.png'});

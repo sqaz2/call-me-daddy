@@ -11,11 +11,11 @@ test('live repository catalogue can be normalized without dropping playable song
 test('newest-first playback honours the website default recording even when it is not the first variant',()=>{const song={...first,audio:'/remix.mp3'};assert.equal(M.latest([song])[0].variantId,'remix')});
 
 const {song:album}=require('../../content/releases/2026-12-22-gimme-a-minute.json');
-test('album card and Newest first draw one of eight tracks, with exact recording metadata',t=>{
+test('album card and Newest first draw one of ten tracks, with exact recording metadata',t=>{
   let draws=0;
   const random=t.mock.method(Math,'random',()=>{draws++;return 0});
-  for(const i of [7,3,1,4,4,0,2,6,5]){
-    random.mock.mockImplementation(()=>{draws++;return (i+.5)/8});
+  for(const i of [7,3,1,4,4,0,2,6,5,9,8]){
+    random.mock.mockImplementation(()=>{draws++;return (i+.5)/album.variants.length});
     for(const build of [()=>M.latest([album,first]),()=>M.selectedQueue([first,album],album.id)]){
       const before=draws;
       const [chosen,other,...tail]=build();

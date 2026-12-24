@@ -18,7 +18,7 @@ test('every published catalogue entry and exact audio version is discoverable, a
  }
  assert.equal(new Set(tracks.map(trackKey)).size,tracks.length);
  assert.equal(catalog.length,146);
- assert.equal(tracks.filter(t=>t.audio).length,203);
+ assert.equal(tracks.filter(t=>t.audio).length,205);
  assert.equal(tracks.filter(t=>t.external).length,3);
  assert.ok(!tracks.some(t=>t.audio?.includes('audiobook')||t.songId==='unwritten-skies-ambience'));
  assert.ok(catalog.every(s=>s.groups.some(id=>GROUPS.some(g=>g.id===id&&g.kind==='mood'))));

@@ -856,8 +856,8 @@
     },
     "gimme-a-minute": {
       "headline": "Grandma’s got a subscription service. The album is free.",
-      "text": "OnlyGrans charges ten bucks a month to hear Grandma say she’s proud of you.\n\nGimme a Minute has eight comedy tracks and eight full videos. Pick your first one.",
-      "description": "Eight comedy tracks and eight videos from Call Me Daddy. Start with OnlyGrans, or take your chances with an Alberta summer.",
+      "text": "OnlyGrans charges ten bucks a month to hear Grandma say she’s proud of you.\n\nGimme a Minute has ten comedy tracks and ten full videos. Pick your first one.",
+      "description": "Ten comedy tracks and ten videos from Call Me Daddy. Start with OnlyGrans, or take your chances with an Alberta summer.",
       "sources": [
         "gimme-a-minute/index.html",
         "content/releases/2026-12-22-gimme-a-minute.json"
@@ -925,6 +925,24 @@
           "description": "A game show tackles the question nobody wanted to ask the memory foam.",
           "sources": [
             "media/songs/2026/12/gimme-a-minute/mostly.mp3"
+          ]
+        },
+        "i-can-fix-her": {
+          "headline": "Her dating profile said “widowed.” She’s a praying mantis.",
+          "text": "Her dating profile said “widowed.” She’s a praying mantis.\n\nHis buddy says he won’t wake up. He says, “I can fix her.” Meanwhile, a wild McDonald’s is getting closer to the herd. Watch I Can Fix Her on Gimme a Minute.",
+          "description": "His buddy says he won’t wake up. He says, “I can fix her.” Meanwhile, a wild McDonald’s is getting closer to the herd.",
+          "sources": [
+            "media/songs/2026/12/gimme-a-minute/i-can-fix-her.mp3",
+            "gimme-a-minute/index.html"
+          ]
+        },
+        "she-meant-snow": {
+          "headline": "Mom asked for thirty inches overnight.",
+          "text": "Mom asked for thirty inches overnight.\n\n“She meant snow!” The North Pole hotline has the transcript. William has a roof full of Santas. Watch She Meant Snow (Press Three) on Gimme a Minute.",
+          "description": "“She meant snow!” The North Pole hotline has the transcript. William has a roof full of Santas.",
+          "sources": [
+            "media/songs/2026/12/gimme-a-minute/she-meant-snow.mp3",
+            "gimme-a-minute/index.html"
           ]
         }
       }

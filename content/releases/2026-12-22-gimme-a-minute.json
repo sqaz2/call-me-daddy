@@ -15,9 +15,11 @@
       "OnlyGrans",
       "July, You Lied",
       "Super Like (Wrong Thumb)",
-      "Is Squirt Just Pee? (Mostly)"
+      "Is Squirt Just Pee? (Mostly)",
+      "I Can Fix Her",
+      "She Meant Snow (Press Three)"
     ],
-    "description": "Grandma charges ten bucks a month to say she’s proud of you. The album is free. Tap the cover for a random track or open the album for all eight videos.",
+    "description": "Grandma charges ten bucks a month to say she’s proud of you. The album is free. Tap the cover for a random track or open the album for all ten videos.",
     "audio": "/media/songs/2026/12/gimme-a-minute/along-the-way.mp3",
     "cover": "/media/songs/2026/12/gimme-a-minute/cover.jpg",
     "experience": "/gimme-a-minute/",
@@ -239,6 +241,56 @@
           "method": "Full recording EBU R128 loudness and spectral flux autocorrelation at 5 ms intervals. Tempo checked in thirds. Key unverified.",
           "tempoNote": "Section estimates differ. No single tempo assigned."
         }
+      },
+      {
+        "id": "i-can-fix-her",
+        "label": "I Can Fix Her",
+        "audio": "/media/songs/2026/12/gimme-a-minute/i-can-fix-her.mp3",
+        "cover": "/media/songs/2026/12/gimme-a-minute/cover.jpg",
+        "video": "/media/songs/2026/12/gimme-a-minute/i-can-fix-her.mp4",
+        "poster": "/media/songs/2026/12/gimme-a-minute/i-can-fix-her.jpg",
+        "date": "2026-12-23",
+        "duration": 97.6,
+        "genre": "Comedy hip-hop",
+        "experience": "/gimme-a-minute/?version=i-can-fix-her",
+        "shareUrl": "/gimme-a-minute/?version=i-can-fix-her",
+        "analysis": {
+          "bpmEstimate": null,
+          "tempoStatus": "uncertain",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-23",
+          "sourceSha256": "a7543808ab3033860bd4aa16833e1fd11550fedea299452d9a7cdf70f335f72a",
+          "sourceBytes": 2400016,
+          "integratedLufs": -14.1,
+          "loudnessRangeLu": 3.6,
+          "method": "Full recording EBU R128 loudness. Tempo and key unverified."
+        }
+      },
+      {
+        "id": "she-meant-snow",
+        "label": "She Meant Snow (Press Three)",
+        "audio": "/media/songs/2026/12/gimme-a-minute/she-meant-snow.mp3",
+        "cover": "/media/songs/2026/12/gimme-a-minute/cover.jpg",
+        "video": "/media/songs/2026/12/gimme-a-minute/she-meant-snow.mp4",
+        "poster": "/media/songs/2026/12/gimme-a-minute/she-meant-snow.jpg",
+        "date": "2026-12-23",
+        "duration": 70,
+        "genre": "Comedy hip-hop",
+        "experience": "/gimme-a-minute/?version=she-meant-snow",
+        "shareUrl": "/gimme-a-minute/?version=she-meant-snow",
+        "analysis": {
+          "bpmEstimate": null,
+          "tempoStatus": "uncertain",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-23",
+          "sourceSha256": "9f63248f6f2ef8a324cb2457e3c6c64d17a91632a7a996a16cbfb662a1933ec4",
+          "sourceBytes": 1606903,
+          "integratedLufs": -14,
+          "loudnessRangeLu": 4,
+          "method": "Full recording EBU R128 loudness. Tempo and key unverified."
+        }
       }
     ]
   },
@@ -256,7 +308,7 @@
     "type": "New release",
     "songId": "gimme-a-minute",
     "title": "Gimme a Minute",
-    "summary": "OnlyGrans, twelve months of Alberta snow and a mattress on the witness stand. Pick any of the eight songs or watch the full videos for free. Explicit.",
+    "summary": "An Alberta cow goes missing. A talking burger asks for a ride home. Pick any of the ten songs or watch all ten videos free. Explicit.",
     "href": "/gimme-a-minute/",
     "sharePath": "/updates/release-gimme-a-minute/",
     "cta": "Open album",
@@ -267,7 +319,7 @@
       "Minute"
     ],
     "cardTag": "Comedy album · Explicit",
-    "cardSummary": "Grandma’s got a subscription service. The album is free. Eight songs, eight videos.",
+    "cardSummary": "Grandma’s got a subscription service. The album is free. Ten songs, ten videos.",
     "badge": "New album",
     "intent": "laugh"
   }

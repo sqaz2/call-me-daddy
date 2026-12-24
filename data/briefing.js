@@ -36,7 +36,7 @@ window.CMD_BRIEFING = {
       "type": "New release",
       "songId": "gimme-a-minute",
       "title": "Gimme a Minute",
-      "summary": "OnlyGrans, twelve months of Alberta snow and a mattress on the witness stand. Pick any of the eight songs or watch the full videos for free. Explicit.",
+      "summary": "An Alberta cow goes missing. A talking burger asks for a ride home. Pick any of the ten songs or watch all ten videos free. Explicit.",
       "href": "/gimme-a-minute/",
       "sharePath": "/updates/release-gimme-a-minute/",
       "cta": "Open album",
@@ -47,7 +47,7 @@ window.CMD_BRIEFING = {
         "Minute"
       ],
       "cardTag": "Comedy album · Explicit",
-      "cardSummary": "Grandma’s got a subscription service. The album is free. Eight songs, eight videos.",
+      "cardSummary": "Grandma’s got a subscription service. The album is free. Ten songs, ten videos.",
       "badge": "New album",
       "intent": "laugh",
       "featuredOrder": 0.0032467532467532465
