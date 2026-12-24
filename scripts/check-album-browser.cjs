@@ -53,8 +53,8 @@ async function synced(view, variant) {
       return p;
     };
     const p = await open(song.experience);
-    assert.equal(await p.locator('[data-watch]').count(), 8);
-    assert.equal(await p.locator('[data-cut]').count(), 8);
+    assert.equal(await p.locator('[data-watch]').count(), song.variants.length);
+    assert.equal(await p.locator('[data-cut]').count(), song.variants.length);
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && !film.src && !releaseAudio.src), true);
     for (const v of song.variants) {
       await p.locator('[data-cut="' + v.id + '"]').click();

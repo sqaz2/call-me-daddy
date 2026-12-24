@@ -16,10 +16,10 @@ test('the same intention and seed preserve the route and all non-album versions'
 test('each album draw occupies one slot, can repeat, and keeps every source matched',()=>{
   const {context,window}=loadRadio();
   const song=window.CMD_SONGS.find(s=>s.id==='gimme-a-minute');
-  assert.equal(song.variants.length,8);
+  assert.equal(song.variants.length,10);
   const radio=window.CMDCatalogCycle;
-  for(const i of [7,0,1,2,3,4,4,5,6]){
-    context.Math=Object.assign(Object.create(Math),{random:()=>(i+.5)/8});
+  for(const i of [9,8,7,0,1,2,3,4,4,5,6]){
+    context.Math=Object.assign(Object.create(Math),{random:()=>(i+.5)/song.variants.length});
     const [track,...tail]=radio.build([song],{intent:'laugh',seed:'same-route',ignoreHistory:true});
     assert.equal(tail.length,0);
     const v=song.variants[i];
@@ -105,8 +105,8 @@ test('newest-first gives a random album one slot, then continues to another rele
   const song=window.CMD_SONGS.find(s=>s.id==='gimme-a-minute');
   const previous=window.CMD_SONGS.find(s=>s.id==='silence-is-violence');
   const entries=[song,song,previous].map((s,i)=>({songId:s.id,published:'2026-12-2'+(2-i),featured:true,href:s.experience}));
-  for(const i of [0,7,7,3]){
-    context.Math=Object.assign(Object.create(Math),{random:()=>(i+.5)/8});
+  for(const i of [0,7,7,3,8,9]){
+    context.Math=Object.assign(Object.create(Math),{random:()=>(i+.5)/song.variants.length});
     const model=window.CMDLatestReleases.build({songs:[song,previous],entries,now:Date.parse('2027-01-01')});
     assert.deepEqual(ids(model.tracks),[song.id,previous.id]);
     assert.equal(model.tracks[0].audio,song.variants[i].audio);

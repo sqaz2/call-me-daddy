@@ -65,4 +65,6 @@ export function assembleReleaseMedia() {
   assembleVideo('gimme-a-minute', 3, '25cd3b286b826f8618746321e8cbb9ffcebba0a47e07b0a0608caec80efde640', 'july');
   assembleVideo('gimme-a-minute', 3, '3a34b00d194509b0f839af0ed5800a0bd4c8982531d3e757b5dd1bb8a5c3e63f', 'super-like');
   assembleVideo('gimme-a-minute', 3, '08396d60a4aee909ad5a1c31400eed9689934a829e394cfcd19a7abac79ff43e', 'mostly');
+  assembleVideo('gimme-a-minute', 3, '6c85ec88e600f3ffcc24626595c143b14de1e6c793c5734087d6f5a88c84d0d3', 'i-can-fix-her');
+  assembleVideo('gimme-a-minute', 3, '2366cbcdb2f0ce02769ddc0e725fa5e3408577dcfb5b7d5b29f2364554c189b9', 'she-meant-snow');
 }

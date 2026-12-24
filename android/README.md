@@ -46,7 +46,7 @@ node scripts/build-song-social.mjs
 node android/tests/browser-check.cjs
 ```
 
-`android/tests/browser-check.cjs` uses Playwright. It checks the 393 × 852 interface, loading the repository catalogue, passing playback commands, rendering native next-track state, favourites, search, a newly published song appearing on Refresh, and cached-catalogue retention after a network failure. Set `NODE_PATH` to the Playwright install and optionally `CHROME_PATH` to an existing Chromium executable. For all eight album tracks, a real MP3 clock stands in for native position updates. The test checks Watch synchronization, single-window browsing, Back, and rapid track changes. The bridge is mocked, so Android playback needs separate verification.
+`android/tests/browser-check.cjs` uses Playwright. It checks the 393 × 852 interface, loading the repository catalogue, passing playback commands, rendering native next-track state, favourites, search, a newly published song appearing on Refresh, and cached-catalogue retention after a network failure. Set `NODE_PATH` to the Playwright install and optionally `CHROME_PATH` to an existing Chromium executable. For all ten album tracks, a real MP3 clock stands in for native position updates. The test checks Watch synchronization, single-window browsing, Back, and rapid track changes. The bridge is mocked, so Android playback needs separate verification.
 
 Before calling the app device-verified, install the signed APK on a phone and check:
 

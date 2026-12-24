@@ -974,6 +974,13 @@ export const AUDIO_FACTS = {
     "channels": 2,
     "bytes": 6858903
   },
+  "/media/songs/2026/12/gimme-a-minute/i-can-fix-her.mp3": {
+    "seconds": 97.63,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 2400016
+  },
   "/media/songs/2026/12/gimme-a-minute/july.mp3": {
     "seconds": 113.69,
     "format": "MP3",
@@ -1001,6 +1008,13 @@ export const AUDIO_FACTS = {
     "sampleRate": 44100,
     "channels": 2,
     "bytes": 6578849
+  },
+  "/media/songs/2026/12/gimme-a-minute/she-meant-snow.mp3": {
+    "seconds": 70.03,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 1606903
   },
   "/media/songs/2026/12/gimme-a-minute/super-like.mp3": {
     "seconds": 104.36,
