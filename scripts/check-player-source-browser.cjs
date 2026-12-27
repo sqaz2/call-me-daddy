@@ -79,6 +79,7 @@ const {chromium}=require('playwright');
   assert.equal(await release.locator('#releaseCover').evaluate(img=>img.naturalWidth),1254);
   await release.evaluate(()=>window.CMDUniversalPlayer.control('seek',135));
   await release.waitForFunction(()=>window.CMDUniversalPlayer.getMedia().currentTime>135.2);
+  assert.equal(await release.locator(".cmd-site-view.is-open iframe").count(),0,"Playing the only cut must keep the original cover controls visible");
   await ride.tap();
   await release.waitForFunction(()=>window.CMDUniversalPlayer.getMedia().paused);
   console.log('nuRide Away Ultimate Cut verified by artwork tap, playback, seek and pause.');
