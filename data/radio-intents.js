@@ -121,6 +121,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "archive-nuride-away": {
+    "surprise": 85,
+    "laugh": 0,
+    "think": 42,
+    "level-up": 10,
+    "heavy": 48,
+    "old-files": 94
+  },
   "im-santa-baby": {
     "surprise": 85,
     "laugh": 100,

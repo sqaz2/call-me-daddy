@@ -1,6 +1,59 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "archive-nuride-away",
+    "title": "nuRide Away",
+    "artist": "Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-27",
+    "aliases": [
+      "Nu Ride Away",
+      "nuRide Away (Ultimate Cut)"
+    ],
+    "description": "The Ultimate Cut pairs the vocal and guitar from one 2026 mix with the deep bass of the other. Listen for the guitar ringing out as the last chant fades.",
+    "lineage": "Call Me Daddy built the Ultimate Cut from two 2026 reworks of nuRide Away. The original vocal recording stays in the archive.",
+    "audio": "/media/songs/2026/12/nuride-away/ultimate-cut.mp3",
+    "cover": "/media/songs/2026/12/nuride-away/cover.jpg",
+    "experience": "/nuride-away/",
+    "shareUrl": "/nuride-away/?version=ultimate-cut",
+    "kind": "Ultimate Cut",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "other",
+    "discoveryMoods": [
+      "curious"
+    ],
+    "variants": [
+      {
+        "id": "ultimate-cut",
+        "label": "Ultimate Cut",
+        "audio": "/media/songs/2026/12/nuride-away/ultimate-cut.mp3",
+        "cover": "/media/songs/2026/12/nuride-away/cover.jpg",
+        "date": "2026-12-27",
+        "duration": 214.28,
+        "genre": "Electronic",
+        "experience": "/nuride-away/?version=ultimate-cut",
+        "shareUrl": "/nuride-away/?version=ultimate-cut",
+        "productionNote": "Edited from two AI-assisted 2026 mixes. The archived vocal take is absent from this cut.",
+        "analysis": {
+          "bpmEstimate": 81,
+          "bpmRange": "80–81",
+          "tempoStatus": "estimated",
+          "tempoNote": "The opening sits at 80 BPM. The vocal section moves a little faster.",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-27",
+          "sourceSha256": "f923a9cadb4b06e576b232d25d9d802b506fef268287c50328e1e39c6c56fee5",
+          "sourceBytes": 8850905,
+          "integratedLufs": -13.6,
+          "loudnessRangeLu": 3.4,
+          "method": "Tempo estimated from the edit points in the two mixes. EBU R128 loudness measured on the released MP3."
+        }
+      }
+    ]
+  },
+  {
     "id": "im-santa-baby",
     "title": "I’m Santa, Baby",
     "artist": "Call Me Daddy",
