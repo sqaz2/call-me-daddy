@@ -60,6 +60,7 @@
     'satans-loan':'deep',
 
     // --- light (comedy / satire / fun / forward motion) ---
+    'archive-nuride-away':'light',
     'calculated-grind':'light',
     'both-feet-down':'light',
     'roast-me-gentle':'light',
