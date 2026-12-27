@@ -1,0 +1,38 @@
+.song-release.ride {
+  --paper: #f6f5f2;
+  --muted: #b4bfc7;
+  --accent: #f5b6c9;
+  --surface: #18222b;
+  --line: #37434d;
+  background: radial-gradient(ellipse at 76% 32%, #253545 0, transparent 54%),
+              radial-gradient(ellipse at 3% 60%, #29192366, transparent 40%), #0b1016;
+}
+.ride .release-shell { width: min(1110px, calc(100% - 72px)); padding: clamp(48px,8vh,98px) 0; }
+.ride .release-hero { grid-template-columns: 1fr 1fr; gap: 28px clamp(44px,6vw,84px); padding: 0; }
+.ride .release-intro { align-self: end; }
+.ride .eyebrow { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; letter-spacing: .28em; font-size: 12px; }
+.ride .eyebrow::before { content: ""; background: var(--accent); width: 38px; height: 2px; }
+.ride h1 { font: italic 900 clamp(3rem,6.1vw,5.4rem)/1.05 Arial, sans-serif; letter-spacing: -.075em; margin: 0 0 14px; }
+.ride h1 span { color: #bad3e6; }
+.ride .cut { display: flex; align-items: center; gap: 11px; margin: 0; font-size: 15px; font-weight: bold; }
+.ride .cut time { font-size: 13px; font-weight: normal; color: var(--muted); }
+.ride .release-stage { grid-area: 1 / 2 / 3 / 3; max-width: 504px; }
+.ride .release-cover { border-radius: 8px; background: var(--paper); color: #0b1016; }
+.ride .release-play-badge { display: grid; position: static; grid-template-columns: auto 1fr auto; padding: 13px 18px; gap: 13px; background: #edf0f1; text-align: left; border: 0; text-transform: none; }
+.ride .release-cover:hover .release-play-badge { background: #ffd7e3; }
+.ride #releaseDuration { font-variant-numeric: tabular-nums; font-weight: normal; }
+.ride .release-status { margin: 12px 0 0; min-height: 1.5em; text-align: center; }
+.ride-notes { align-self: start; max-width: 45ch; color: #d2d9df; }
+.ride-notes p { margin: 0 0 14px; }
+.ride-links { display: flex; align-items: center; gap: 0 22px; flex-wrap: wrap; margin-bottom: 14px; font-size: 14px; }
+.ride-links a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
+.ride :is(button,a):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media(max-width: 790px) {
+  .ride .release-shell { width: min(460px,calc(100% - 34px)); padding: 28px 0 40px; }
+  .ride .release-hero { grid-template-columns: 1fr; gap: 21px; }
+  .ride .eyebrow { margin-bottom: 8px; font-size: 10px; }
+  .ride h1 { font-size: clamp(2.8rem,13.4vw,4rem); margin-bottom: 10px; }
+  .ride .release-stage { grid-area: auto; }
+  .ride .release-cover { max-width: none; }
+  .ride-notes { font-size: 15px; }
+}

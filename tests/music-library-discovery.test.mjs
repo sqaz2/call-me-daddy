@@ -18,7 +18,7 @@ test('every published catalogue entry and exact audio version is discoverable, a
  }
  assert.equal(new Set(tracks.map(trackKey)).size,tracks.length);
  assert.equal(catalog.length,146);
- assert.equal(tracks.filter(t=>t.audio).length,205);
+ assert.equal(tracks.filter(t=>t.audio).length,206);
  assert.equal(tracks.filter(t=>t.external).length,3);
  assert.ok(!tracks.some(t=>t.audio?.includes('audiobook')||t.songId==='unwritten-skies-ambience'));
  assert.ok(catalog.every(s=>s.groups.some(id=>GROUPS.some(g=>g.id===id&&g.kind==='mood'))));
@@ -114,4 +114,27 @@ test('duplicate Musician Police links, saved picks and searches resolve to one e
  const response=await handleLibrary(new Request(old),{});assert.equal(response.status,308);
  const destination=new URL(response.headers.get('location'));assert.equal(destination.searchParams.get('song'),'the-musician-police');assert.deepEqual(destination.searchParams.getAll('pick'),['the-musician-police:main']);
  assert.equal(new URL(shareURL({track:{songId:'youtube-W47ebCMfrBI',variantId:'main'}})).searchParams.get('song'),'the-musician-police');
+});
+
+test('nuRide Away opens on the Ultimate Cut and retains the earlier recordings under one title',()=>{
+ const id='archive-nuride-away';
+ const entries=catalog.filter(s=>s.id===id);
+ assert.equal(entries.length,1);
+ const [cut,heavy,fix,source]=entries[0].tracks;
+ assert.equal(cut.variantId,'ultimate-cut');
+ assert.equal(cut.artist,'Call Me Daddy');
+ assert.equal(cut.audio,'/media/songs/2026/12/nuride-away/ultimate-cut.mp3');
+ assert.equal(cut.cover,'/media/songs/2026/12/nuride-away/cover.jpg');
+ assert.equal(cut.facts.bytes,fs.statSync('.'+cut.audio).size);
+ assert.equal(cut.facts.seconds,214.32);
+ assert.deepEqual([heavy,fix,source].map(t=>t.variantId),['heavyweight-dubstep','vocal-fix','source-vocals']);
+ assert.equal(heavy.artist,'MusicSubject');
+ assert.ok(heavy.cover.endsWith('/nuride-shark.webp'));
+ assert.ok(fix.cover.endsWith('/nuride-car.webp'));
+ assert.equal(source.manualOnly,true);
+ assert.deepEqual(sources.find(s=>s.id===id).variants.map(v=>v.id),['ultimate-cut']);
+ const index={schemaVersion:1,pages:{},songs:{[id]:{defaultVersion:cut.variantId,versions:{[cut.variantId]:{title:'nuRide Away (Ultimate Cut)',image:'https://callmedaddy.musicsubject.com'+cut.cover}}}}};
+ const preview=librarySocial(new URL('https://library.musicsubject.com/?song='+id),index);
+ assert.ok(preview.image.endsWith(cut.cover));
+ assert.ok(preview.canonical.includes('version=ultimate-cut'));
 });

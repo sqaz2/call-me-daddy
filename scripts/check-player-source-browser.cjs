@@ -16,7 +16,7 @@ const {chromium}=require('playwright');
    const fixture=`;(()=>{const api=window.CMDPlaylistRadio,create=api.create;api.create=(options={})=>{const radio=create(options);if(!options.excludeIds?.includes('satans-loan'))return radio;let index=0;const tracks=['superstore-effect','twas-the-tism-mlord'].map(id=>window.CMD_SONGS.find(song=>song.id===id)).filter(Boolean).map(song=>({...song,songId:song.id,variantId:song.variants?.[0]?.id||'main',variantLabel:song.variants?.[0]?.label||'',variantCount:song.variants?.length||1}));return {...radio,next:()=>tracks[index++]||radio.next()};};})();`;
    await route.fulfill({response,body:(await response.text())+fixture});
   });
-  const state=()=>page.evaluate(()=>{const player=window.CMDUniversalPlayer,media=player?.getMedia();return {track:player?.getTrack(),source:media?.currentSrc,time:media?.currentTime,duration:media?.duration,paused:media?.paused,title:document.querySelector('.cmd-universal-title')?.textContent,mediaTitle:media?.ownerDocument.defaultView.navigator.mediaSession?.metadata?.title,artwork:document.querySelector('.cmd-universal-art img')?.src};});
+  const state=(tab=page)=>tab.evaluate(()=>{const player=window.CMDUniversalPlayer,media=player?.getMedia();return {track:player?.getTrack(),source:media?.currentSrc,time:media?.currentTime,duration:media?.duration,paused:media?.paused,title:document.querySelector('.cmd-universal-title')?.textContent,mediaTitle:media?.ownerDocument.defaultView.navigator.mediaSession?.metadata?.title,artwork:document.querySelector('.cmd-universal-art img')?.src};});
   const playing=async id=>{
    await page.waitForFunction(id=>{const p=window.CMDUniversalPlayer,m=p?.getMedia();return p?.getTrack()?.songId===id&&m?.currentSrc.endsWith('/'+id+'/audio.mp3')&&!m.paused&&m.currentTime>.1;},id);
    const actual=await state();assert.equal(actual.title,actual.track.title);assert.equal(actual.mediaTitle,actual.track.title);assert.equal(actual.artwork,new URL(actual.track.cover,base).href);
@@ -59,6 +59,30 @@ const {chromium}=require('playwright');
   assert.ok(observations.length>=4);observations.forEach(event=>assert.equal(event.announced,event.source,'Published track and audio source agree at every transition'));
   const audible=await page.evaluate(()=>[document,...[...document.querySelectorAll('iframe')].map(f=>f.contentDocument)].filter(Boolean).flatMap(d=>[...d.querySelectorAll('audio,video')]).filter(m=>!m.paused&&!m.ended&&!m.muted).length);
   assert.equal(audible,1);assert.equal(await page.locator('.cmd-universal-player:visible').count(),1);
+  // A release promoted from the archive must select the new recording on the first tap.
+  const release=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  release.on("pageerror",error=>errors.push(error.message));
+  await release.goto(base+'/nuride-away/',{waitUntil:'load'});
+  const ride=release.locator('#releasePlay');
+  await ride.tap();
+  await release.waitForFunction(()=>{
+   const audio=window.CMDUniversalPlayer?.getMedia();
+   return audio&&!audio.paused&&audio.currentTime>0.25;
+  });
+  const cut=await state(release);
+  assert.equal(cut.track.songId,'archive-nuride-away');
+  assert.equal(cut.track.variantId,'ultimate-cut');
+  assert.equal(cut.track.artist,'Call Me Daddy');
+  assert.equal(cut.source,base+'/media/songs/2026/12/nuride-away/ultimate-cut.mp3');
+  assert.equal(cut.artwork,base+'/media/songs/2026/12/nuride-away/cover.jpg');
+  assert.ok(Math.abs(cut.duration-214.3)<0.1);
+  assert.equal(await release.locator('#releaseCover').evaluate(img=>img.naturalWidth),1254);
+  await release.evaluate(()=>window.CMDUniversalPlayer.control('seek',135));
+  await release.waitForFunction(()=>window.CMDUniversalPlayer.getMedia().currentTime>135.2);
+  assert.equal(await release.locator(".cmd-site-view.is-open iframe").count(),0,"Playing the only cut must keep the original cover controls visible");
+  await ride.tap();
+  await release.waitForFunction(()=>window.CMDUniversalPlayer.getMedia().paused);
+  console.log('nuRide Away Ultimate Cut verified by artwork tap, playback, seek and pause.');
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({satanToSuperstore:true,realSourceMatchesTitle:true,artworkAndMediaSession:true,correctShares:true,atomicTrackEvents:true,returnOpensPlayingSong:true,nextPrevious:true,oneAudioOwner:true,errors}));
  }finally{await browser.close()}

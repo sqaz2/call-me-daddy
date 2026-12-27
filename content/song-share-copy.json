@@ -956,6 +956,17 @@
         "im-santa-baby/index.html",
         "media/songs/2026/12/im-santa-baby/Im-Santa-Baby-Lyrics.txt"
       ]
+    },
+    "archive-nuride-away": {
+      "headline": "nuRide Away (Ultimate Cut) · The song that outlasted two keyboards",
+      "text": "After I moved west, I bought a keyboard twice. Moving and downsizing meant I had to let both of them go. Somehow I held on to this song.\n\nTap the black car to play nuRide Away (Ultimate Cut). Look up past the streetlights for the shark.",
+      "description": "A daisy in the wipers and a shark above the highway. Tap the car to hear Call Me Daddy bring two 2026 mixes together on nuRide Away (Ultimate Cut).",
+      "sources": [
+        "old-files-new-tools/index.html",
+        "content/releases/2026-12-27-nuride-away.json",
+        "nuride-away/index.html",
+        "media/songs/2026/12/nuride-away/cover.jpg"
+      ]
     }
   }
 }
