@@ -11,17 +11,45 @@
       "What We Got Is Time",
       "What We Got Is Time 2014 special 2026 remix"
     ],
-    "description": "Originally written in 2014. Reimagined in 2026. A song about enjoying the moment without rushing it.",
+    "description": "The toys get into the berry wine. Watch the Christmas video for Time After Time, based on a poem I wrote in 2014.",
     "lineage": "Originally written in 2014. Reimagined in 2026.",
-    "audio": "/media/songs/2026/12/time-after-time/audio.mp3",
+    "audio": "/media/songs/2026/12/time-after-time/video-mix.m4a",
     "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
     "experience": "/time-after-time/",
-    "shareUrl": "/time-after-time/?version=main",
-    "kind": "Song",
+    "shareUrl": "/time-after-time/?version=video-mix",
+    "kind": "2 versions",
     "shareToExperience": true,
     "shareCategory": "music",
     "shareGenre": "hiphop",
     "variants": [
+      {
+        "id": "video-mix",
+        "label": "Video mix",
+        "audio": "/media/songs/2026/12/time-after-time/video-mix.m4a",
+        "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
+        "video": "/media/songs/2026/12/time-after-time/video.mp4",
+        "poster": "/media/songs/2026/12/time-after-time/poster.jpg",
+        "date": "2026-12-29",
+        "experience": "/time-after-time/?version=video-mix",
+        "shareUrl": "/time-after-time/?version=video-mix",
+        "genre": "Hip-hop",
+        "duration": 171.625,
+        "productionNote": "The full soundtrack from the Christmas music video.",
+        "analysis": {
+          "bpmEstimate": null,
+          "tempoStatus": "uncertain",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-29",
+          "sourceSha256": "00b77f2d9bf7e840fad88d98cf5d10797dc89254fbcea341828d455a3f5c0329",
+          "sourceBytes": 1176070,
+          "integratedLufs": -14.1,
+          "loudnessRangeLu": 4.0,
+          "method": "EBU R128 loudness measured on the original stereo AAC soundtrack."
+        },
+        "socialImage": "/media/songs/2026/12/time-after-time/poster.jpg",
+        "watchUrl": "/time-after-time/?version=video-mix#watch"
+      },
       {
         "id": "main",
         "label": "2026 remix",
@@ -54,7 +82,14 @@
     "discoveryMoods": [
       "relaxed",
       "romantic"
-    ]
+    ],
+    "openerPolicy": {
+      "mode": "editorial",
+      "defaultVersion": "video-mix",
+      "eligibleVersions": [
+        "video-mix"
+      ]
+    }
   },
   "radio": {
     "surprise": 80,
@@ -65,25 +100,25 @@
     "old-files": 95
   },
   "update": {
-    "id": "release-time-after-time",
-    "published": "2026-12-03T20:21:35-07:00",
-    "type": "New release",
+    "id": "release-time-after-time-video",
+    "published": "2026-12-29T09:30:00-06:00",
+    "type": "New video",
     "songId": "time-after-time",
-    "variantId": "main",
+    "variantId": "video-mix",
     "title": "Time After Time",
-    "summary": "Originally written in 2014. Reimagined in 2026. A song about enjoying the moment without rushing it.",
-    "href": "/time-after-time/",
-    "sharePath": "/updates/release-time-after-time/",
-    "cta": "Play the song + read the lyrics",
+    "summary": "The elf says he’ll tell Santa. Everyone else is too busy passing the berry wine. Watch the full video or play its soundtrack.",
+    "href": "/time-after-time/?version=video-mix",
+    "sharePath": "/updates/release-time-after-time-video/",
+    "cta": "Watch the video",
     "featured": true,
     "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
     "cardLines": [
       "Time After",
       "Time"
     ],
-    "cardTag": "2014 → 2026",
-    "cardSummary": "Originally written in 2014. Reimagined in 2026. A song about enjoying the moment without rushing it.",
-    "badge": "New release",
+    "cardTag": "Music video · 2:52",
+    "cardSummary": "The elf says he’ll tell Santa. The toys keep dancing.",
+    "badge": "Music video",
     "intent": "old-files"
   },
   "lyrics": {
@@ -93,5 +128,29 @@
     "clipIds": [
       "02feb17c-3dad-4faf-85a1-e626b70f9a64"
     ]
-  }
+  },
+  "previousUpdates": [
+    {
+      "id": "release-time-after-time",
+      "published": "2026-12-03T20:21:35-07:00",
+      "type": "New release",
+      "songId": "time-after-time",
+      "variantId": "main",
+      "title": "Time After Time",
+      "summary": "Originally written in 2014. Reimagined in 2026. A song about enjoying the moment without rushing it.",
+      "href": "/time-after-time/?version=main",
+      "sharePath": "/updates/release-time-after-time/",
+      "cta": "Play the song + read the lyrics",
+      "featured": false,
+      "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
+      "cardLines": [
+        "Time After",
+        "Time"
+      ],
+      "cardTag": "2014 → 2026",
+      "cardSummary": "Originally written in 2014. Reimagined in 2026. A song about enjoying the moment without rushing it.",
+      "badge": "New release",
+      "intent": "old-files"
+    }
+  ]
 }

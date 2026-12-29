@@ -1,6 +1,97 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "time-after-time",
+    "title": "Time After Time",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-03",
+    "aliases": [
+      "What We Got Is Time",
+      "What We Got Is Time 2014 special 2026 remix"
+    ],
+    "description": "The toys get into the berry wine. Watch the Christmas video for Time After Time, based on a poem I wrote in 2014.",
+    "lineage": "Originally written in 2014. Reimagined in 2026.",
+    "audio": "/media/songs/2026/12/time-after-time/video-mix.m4a",
+    "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
+    "experience": "/time-after-time/",
+    "shareUrl": "/time-after-time/?version=video-mix",
+    "kind": "2 versions",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "hiphop",
+    "variants": [
+      {
+        "id": "video-mix",
+        "label": "Video mix",
+        "audio": "/media/songs/2026/12/time-after-time/video-mix.m4a",
+        "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
+        "video": "/media/songs/2026/12/time-after-time/video.mp4",
+        "poster": "/media/songs/2026/12/time-after-time/poster.jpg",
+        "date": "2026-12-29",
+        "experience": "/time-after-time/?version=video-mix",
+        "shareUrl": "/time-after-time/?version=video-mix",
+        "genre": "Hip-hop",
+        "duration": 171.625,
+        "productionNote": "The full soundtrack from the Christmas music video.",
+        "analysis": {
+          "bpmEstimate": null,
+          "tempoStatus": "uncertain",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-29",
+          "sourceSha256": "00b77f2d9bf7e840fad88d98cf5d10797dc89254fbcea341828d455a3f5c0329",
+          "sourceBytes": 1176070,
+          "integratedLufs": -14.1,
+          "loudnessRangeLu": 4,
+          "method": "EBU R128 loudness measured on the original stereo AAC soundtrack."
+        },
+        "socialImage": "/media/songs/2026/12/time-after-time/poster.jpg",
+        "watchUrl": "/time-after-time/?version=video-mix#watch"
+      },
+      {
+        "id": "main",
+        "label": "2026 remix",
+        "audio": "/media/songs/2026/12/time-after-time/audio.mp3",
+        "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
+        "date": "2026-12-03",
+        "experience": "/time-after-time/?version=main",
+        "shareUrl": "/time-after-time/?version=main",
+        "genre": "Hip-hop",
+        "duration": 158.832,
+        "analysis": {
+          "bpmEstimate": 91,
+          "tempoStatus": "estimated",
+          "keyEstimate": "A minor",
+          "keyStatus": "provisional",
+          "analyzedAt": "2026-12-03",
+          "sourceSha256": "afdcc447281b7d3ee9fb23d3f0c756485ef2245669a2a4e07ee2d3de7427464d",
+          "sourceBytes": 4140706,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "91.0",
+          "tempoAlternatives": [
+            45.5,
+            182
+          ],
+          "tempoNote": "Primary tracker: 91.0 BPM; onset estimate: 92.3 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 45.5, 182.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: A minor, C major, E minor. 2/4 profile/method votes support A minor; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
+        }
+      }
+    ],
+    "discoveryMoods": [
+      "relaxed",
+      "romantic"
+    ],
+    "openerPolicy": {
+      "mode": "editorial",
+      "defaultVersion": "video-mix",
+      "eligibleVersions": [
+        "video-mix"
+      ]
+    }
+  },
+  {
     "id": "the-tune-of-magical-song",
     "title": "The Tune of Magical Song",
     "artist": "MusicSubject × Call Me Daddy",
@@ -906,62 +997,6 @@ window.CMD_SONGS = [
           "keyNote": "Global candidates: E-flat major. 4/4 profile/method votes support E-flat major; 3/3 local windows agree. Local windows give the same tonal estimate."
         }
       }
-    ]
-  },
-  {
-    "id": "time-after-time",
-    "title": "Time After Time",
-    "artist": "MusicSubject × Call Me Daddy",
-    "year": 2026,
-    "month": 12,
-    "date": "2026-12-03",
-    "aliases": [
-      "What We Got Is Time",
-      "What We Got Is Time 2014 special 2026 remix"
-    ],
-    "description": "Originally written in 2014. Reimagined in 2026. A song about enjoying the moment without rushing it.",
-    "lineage": "Originally written in 2014. Reimagined in 2026.",
-    "audio": "/media/songs/2026/12/time-after-time/audio.mp3",
-    "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
-    "experience": "/time-after-time/",
-    "shareUrl": "/time-after-time/?version=main",
-    "kind": "Song",
-    "shareToExperience": true,
-    "shareCategory": "music",
-    "shareGenre": "hiphop",
-    "variants": [
-      {
-        "id": "main",
-        "label": "2026 remix",
-        "audio": "/media/songs/2026/12/time-after-time/audio.mp3",
-        "cover": "/media/songs/2026/12/time-after-time/cover.jpg",
-        "date": "2026-12-03",
-        "experience": "/time-after-time/?version=main",
-        "shareUrl": "/time-after-time/?version=main",
-        "genre": "Hip-hop",
-        "duration": 158.832,
-        "analysis": {
-          "bpmEstimate": 91,
-          "tempoStatus": "estimated",
-          "keyEstimate": "A minor",
-          "keyStatus": "provisional",
-          "analyzedAt": "2026-12-03",
-          "sourceSha256": "afdcc447281b7d3ee9fb23d3f0c756485ef2245669a2a4e07ee2d3de7427464d",
-          "sourceBytes": 4140706,
-          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
-          "bpmRange": "91.0",
-          "tempoAlternatives": [
-            45.5,
-            182
-          ],
-          "tempoNote": "Primary tracker: 91.0 BPM; onset estimate: 92.3 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 45.5, 182.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
-          "keyNote": "Global candidates: A minor, C major, E minor. 2/4 profile/method votes support A minor; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
-        }
-      }
-    ],
-    "discoveryMoods": [
-      "relaxed",
-      "romantic"
     ]
   },
   {

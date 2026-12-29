@@ -1107,6 +1107,13 @@ export const AUDIO_FACTS = {
     "channels": 2,
     "bytes": 4140706
   },
+  "/media/songs/2026/12/time-after-time/video-mix.m4a": {
+    "seconds": 171.63,
+    "format": "AAC",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 1176070
+  },
   "/media/songs/2026/12/we-fall-in-love-too-quickly/one-more-try.mp3": {
     "seconds": 211.34,
     "format": "MP3",

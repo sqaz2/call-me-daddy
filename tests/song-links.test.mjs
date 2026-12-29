@@ -258,3 +258,26 @@ test('the December rename keeps link 79, former bookmarks and the separate Octob
     assert.equal(response.headers.get('location'), data.origin + destination);
   }
 });
+
+test('Time After Time defaults to the soundtrack and preserves the original remix link', async () => {
+  const song = loadCatalog().find(s => s.id === 'time-after-time');
+  const [movie, remix] = song.variants;
+  assert.equal(song.audio, movie.audio);
+  assert.equal(movie.id, 'video-mix');
+  assert.equal(movie.duration, 171.625);
+  assert.equal(movie.video, '/media/songs/2026/12/time-after-time/video.mp4');
+  assert.equal(remix.id, 'main');
+  const links = await browser();
+  for (const [variant, slot] of [[movie, '/81/2'], [remix, '/81']]) {
+    const short = 'https://hiphop.bid' + slot;
+    assert.equal(links.forTrack({audio:variant.audio}), short);
+    assert.equal(links.forUrl(data.origin + variant.shareUrl), short);
+    assert.equal(handleShortLink(new Request(short)).headers.get('location'), data.origin + variant.shareUrl);
+  }
+  const context = vm.createContext({ window:{CMD_SONGS:[song]}, location:{search:''}, URLSearchParams });
+  vm.runInContext(fs.readFileSync(new URL('../catalog-cycle.js', import.meta.url),'utf8'),context);
+  for (const seed of ['a','b','c']) {
+    const track = context.window.CMDCatalogCycle.build([song],{seed,ignoreHistory:true})[0];
+    assert.equal(track.audio,movie.audio);
+  }
+});

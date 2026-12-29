@@ -120,6 +120,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "time-after-time": {
+    "surprise": 80,
+    "laugh": 0,
+    "think": 65,
+    "level-up": 20,
+    "heavy": 0,
+    "old-files": 95
+  },
   "the-tune-of-magical-song": {
     "surprise": 82,
     "laugh": 24,
@@ -215,14 +223,6 @@ Object.assign(window.CMD_RADIO_CONFIG.profiles, {
     "level-up": 5,
     "heavy": 15,
     "old-files": 0
-  },
-  "time-after-time": {
-    "surprise": 80,
-    "laugh": 0,
-    "think": 65,
-    "level-up": 20,
-    "heavy": 0,
-    "old-files": 95
   },
   "both-feet-down": {
     "surprise": 80,

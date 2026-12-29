@@ -47,12 +47,17 @@ function assembleVideo(slug, parts, expectedHash, name = 'video') {
     throw new Error(`Video verification failed for ${slug}/${name}.`);
   }
   fs.writeFileSync(output, video);
-  if (slug === 'gimme-a-minute' || slug === 'im-santa-baby') {
+  if (slug === 'gimme-a-minute' || slug === 'im-santa-baby' || slug === 'time-after-time') {
     fs.writeFileSync(new URL(`${name}.picture.mp4`, output), pictureOnly(video));
   }
 }
 
+export function assembleTimeAfterTime() {
+  assembleVideo('time-after-time', 3, '620f827ac129781a929e7c522df2781bb66aa2ff110ef92bb0571990ed4e9e9e');
+}
+
 export function assembleReleaseMedia() {
+  assembleTimeAfterTime();
   assembleVideo('im-santa-baby', 3, 'ccd06779e9111d597f8740d0083dd55dfc5153f257ea4eb139b2ae2294b822cc');
   assembleVideo('motherfuckin-grinch', 2, '7d43b7c0893ed3906d3f5d8088305574c52729beef61605fc38b7a0a33c8b9dc');
   assembleVideo('silence-is-violence', 3, 'e8633bcfbeb54536d9c1aed0eedb64a533ace89d688fbe43cb8f14462e0894c9');

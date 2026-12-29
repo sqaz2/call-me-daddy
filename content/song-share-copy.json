@@ -803,8 +803,18 @@
       "sources": [
         "content/releases/2026-12-03-time-after-time.json",
         "media/songs/2026/12/time-after-time/audio.mp3",
-        "time-after-time/index.html"
-      ]
+        "time-after-time/index.html",
+        "media/songs/2026/12/time-after-time/video-mix.m4a",
+        "media/songs/2026/12/time-after-time/poster.jpg",
+        "content/video/time-after-time/video.part00"
+      ],
+      "variants": {
+        "video-mix": {
+          "headline": "The elf says he’ll tell Santa",
+          "text": "The elf says he’ll tell Santa. The toys keep dancing.\n\nI wrote the poem in 2014. Twelve years later, it’s got a Christmas video. Watch Time After Time.",
+          "description": "A Christmas party for the toys, a glass of berry wine and a poem from 2014. Watch the 2:52 video or play its soundtrack."
+        }
+      }
     },
     "crazy-2026": {
       "headline": "When your third “damn, that’s crazy” buys you the whole story again.",

@@ -126,7 +126,9 @@ test('an R2 binding can take over the same URL without changing the player', asy
   assert.equal(assetCalls, 0);
 });
 
-test('the verified song and studio clip can respond before storage finishes sending them', async () => {
+test('verified media responds before storage finishes sending it', async () => {
+  const {assembleTimeAfterTime} = await import('../scripts/assemble-release-media.mjs');
+  assembleTimeAfterTime();
   const {streamingLengths} = await import('../worker/index.mjs');
   const fs = await import('node:fs');
   for (const [path, size] of streamingLengths) {
@@ -141,7 +143,7 @@ test('the verified song and studio clip can respond before storage finishes send
           start(c) { upstream = c; },
           cancel() { cancelled = true; }
         });
-        const headers = {'content-type':path.endsWith('mp4')?'video/mp4':'audio/mpeg'};
+        const headers = {'content-type':path.endsWith('mp4')?'video/mp4':path.endsWith('m4a')?'audio/mp4':'audio/mpeg'};
         if (withSize) headers['content-length'] = String(size);
         const env = {ASSETS:{fetch:async () => new Response(stream,{headers})}};
         const req = new Request('https://callmedaddy.musicsubject.com' + path, {headers:{range}});

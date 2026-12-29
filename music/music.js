@@ -588,7 +588,7 @@
       : destination
         ? `<a class="song-art-hit" href="${safe(destination)}" aria-label="Open ${safe(song.title)}"><span class="song-art-cue">↗ Tap artwork to open</span></a>`
         : `<span class="song-art-hit is-disabled" aria-hidden="true"><span class="song-art-cue">Audio coming soon</span></span>`;
-    const experienceLabel=album?'Open album →':song.youtubeUrl?'Song page →':'Open experience →';
+    const experienceLabel=album?'Open album →':songVariants[0]?.watchUrl?'Watch video →':song.youtubeUrl?'Song page →':'Open experience →';
     const backgroundVideo=hasBackgroundVideo
       ? `<video class="song-bg-video" autoplay muted loop playsinline preload="metadata"${song.cover?` poster="${safe(song.cover)}"`:''}><source src="${safe(song.video)}" type="video/mp4"></video>`
       : '';
@@ -606,7 +606,7 @@
         <p>${safe(song.description||'')}</p>
         <div class="song-actions">
           <button class="song-link song-share-action" type="button">↗ Share ${album?'album':'song'}</button>
-          ${song.experience&&playable?`<a class="song-link" href="${safe(song.experience)}">${experienceLabel}</a>`:''}
+          ${song.experience&&playable?`<a class="song-link" href="${safe(songVariants[0]?.watchUrl||song.experience)}">${experienceLabel}</a>`:''}
           ${song.youtubeUrl?`<a class="song-link" href="${safe(song.youtubeUrl)}" target="_blank" rel="noopener">YouTube ↗</a>`:''}
           ${song.youtubeMusicUrl?`<a class="song-link" href="${safe(song.youtubeMusicUrl)}" target="_blank" rel="noopener">YouTube Music ↗</a>`:''}
           ${song.spotifyUrl?`<a class="song-link" href="${safe(song.spotifyUrl)}" target="_blank" rel="noopener">Spotify ↗</a>`:''}

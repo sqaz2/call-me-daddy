@@ -1,0 +1,56 @@
+/* Keep the film and both audio cuts together on small screens. */
+.december-release .release-shell { padding-top:clamp(20px,4vw,58px) }
+.december-release .release-hero { grid-template-columns:minmax(0,1fr);gap:14px }
+.december-release .release-stage { width:100%;max-width:none }
+.december-release .release-intro h1 { font-size:clamp(34px,12vw,72px);margin:0 }
+.december-release .release-intro h1 em { display:inline }
+.release-intro .eyebrow { margin:0 0 10px }
+.release-artist { margin:12px 0 0 }
+.december-share .share-block { margin:0;padding:8px 0;border:none }
+#watch,#cinema { scroll-margin:100px 0 16px }
+#watch:has(#cinema:not([hidden])) .movie-poster { display:none }
+#watch button,.cuts button { color:inherit;background:transparent;border:0;cursor:pointer;padding:0 }
+#watch .movie-poster,#cinema { position:relative;border-radius:10px;overflow:hidden;background:#000 }
+#watch .movie-poster { display:block;width:100%;box-shadow:0 12px 42px #0004 }
+.movie-poster img { display:block;width:100%;height:auto;aspect-ratio:16/9 }
+.movie-poster::before { content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#020609ed) }
+.movie-poster span,.movie-poster time { position:absolute;bottom:6%;display:flex;align-items:center;height:44px;font-size:14px;font-weight:700 }
+.movie-poster span { left:4%;background:var(--paper);color:var(--release-ground);border-radius:24px;padding:0 18px 0 13px;gap:8px }
+.movie-poster span svg { width:19px }
+.movie-poster:hover span,.movie-poster:focus-visible span { background:var(--accent) }
+.movie-poster time { right:5% }
+.release-stage time,#filmTime { font-variant-numeric:tabular-nums }
+#cinema .screen { position:relative;aspect-ratio:16/9 }
+#film { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:pointer }
+#filmSync { display:none }
+#cinema.syncing #film { opacity:0 }
+#cinema.syncing #filmSync { position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#08101980,#081019dd),var(--still) center/cover }
+.film-controls { display:flex;align-items:center;gap:3px;background:var(--surface);padding:2px 4px }
+.film-controls button { display:grid;place-items:center;width:44px;height:44px;flex:none }
+.film-controls button svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round }
+#cinema .film-controls :focus-visible { outline-offset:-3px }
+#filmSeek { flex:1;min-width:0;width:0;height:36px;accent-color:var(--accent);cursor:pointer }
+#filmTime { padding:0 4px;font-size:13px }
+#cinema:is(.expanded,:fullscreen) { position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;width:100%;height:100%;margin:0;border-radius:0 }
+#cinema:is(.expanded,:fullscreen) .screen { min-height:0;flex:1;aspect-ratio:auto }
+#cinema:is(.expanded,:fullscreen) .film-controls { padding-bottom:env(safe-area-inset-bottom) }
+
+.recordings { display:grid;grid-template-columns:78px minmax(0,1fr);align-items:start;gap:14px;margin-top:20px }
+.december-release .release-cover img { aspect-ratio:941/1672 }
+.cuts { display:grid;gap:5px }
+.cuts button { display:flex;align-items:center;padding:0 12px 0 8px;gap:6px;min-height:46px;font-size:14px;border:1px solid var(--line);border-radius:6px }
+.cuts button:is(:hover,[aria-pressed=true]) { background:var(--surface);border-color:var(--accent) }
+.cuts button[aria-pressed=true] { font-weight:700 }
+.cuts time { margin-left:auto;color:var(--muted);font-size:13px;font-weight:400 }
+.cuts .release-status { margin-top:3px }
+@media(min-width:721px) {
+  .december-release .release-hero { grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);grid-template-rows:1fr 1fr;gap:24px clamp(28px,5vw,70px) }
+  .release-intro { align-self:end }
+  .december-release .release-intro h1 { font-size:clamp(52px,7.35vw,88px) }
+  .december-release .release-intro h1 em { display:block }
+  .release-actions { align-self:start }
+  .release-stage { grid-column:2;grid-row:1/3 }
+  .movie-poster span { height:48px;font-size:16px;padding-inline:20px 24px }
+  .recordings { gap:20px }
+  .cuts button { font-size:16px;gap:12px;min-height:50px;padding-inline:14px }
+}
