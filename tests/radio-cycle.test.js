@@ -113,3 +113,15 @@ test('newest-first gives a random album one slot, then continues to another rele
     assert.equal(model.releaseCount,2);
   }
 });
+
+test('the new I Need Love single and the older mixes each keep their own playback title and artwork',()=>{
+  const single=build('?song=i-need-love&version=one-more-try&share=1').cycle[0];
+  assert.equal(single.title,'We Fall in Love Too Quickly');
+  assert.equal(single.variantLabel,'One More Try edit');
+  assert.match(single.audio,/we-fall-in-love-too-quickly\/one-more-try.mp3$/);
+  assert.match(single.cover,/we-fall-in-love-too-quickly\/cover.jpg$/);
+  const previous=build('?song=i-need-love&version=busker-mix-1&share=1').cycle[0];
+  assert.equal(previous.title,'I Need Love');
+  assert.equal(previous.variantLabel,'Busker Mix 1');
+  assert.notEqual(previous.cover,single.cover);
+});

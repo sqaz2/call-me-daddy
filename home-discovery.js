@@ -47,12 +47,14 @@
       const preferred = specific || variants[0];
       const href = destination(song, preferred, Boolean(specific));
       const image = preferred.cover || song.cover;
+      const title = song.albumMode !== 'random' && preferred.title || song.title;
       const category = row(song, preferred)?.shareCategory === 'jokes' ? 'Jokes & satire' : '';
       const caption = [category, song.albumMode === 'random' ? `${variants.length} songs + videos` : variants.length > 1 ? `${variants.length} versions` : 'Song'].filter(Boolean).join(' · ');
+      const detail = specific ? specific.edition || specific.label : caption;
       return `<article class="home-song" role="listitem" data-home-song="${safe(song.id)}">
-        <a class="home-song-open" href="${safe(href)}" aria-label="Open ${safe(song.title)}${specific ? ` — ${safe(specific.label)}` : ''}">
+        <a class="home-song-open" href="${safe(href)}" aria-label="Open ${safe(title)}${specific ? ` — ${safe(detail)}` : ''}">
           <span class="home-song-art">${image ? `<img src="${safe(image)}" alt="" loading="lazy" decoding="async">` : '<span aria-hidden="true">♪</span>'}</span>
-          <span class="home-song-copy"><strong>${safe(song.title)}</strong><small>${safe(specific ? specific.label : caption)}</small></span><span class="home-song-arrow" aria-hidden="true">→</span>
+          <span class="home-song-copy"><strong>${safe(title)}</strong><small>${safe(detail)}</small></span><span class="home-song-arrow" aria-hidden="true">→</span>
         </a>
         ${song.albumMode !== 'random' && variants.length > 1 ? `<details class="home-song-versions"><summary>Choose a version</summary><ul>${variants.map(v => `<li><a href="${safe(destination(song, v, true))}">${safe(v.label || v.id)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></details>` : ''}
       </article>`;

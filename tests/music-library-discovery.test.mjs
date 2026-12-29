@@ -18,7 +18,7 @@ test('every published catalogue entry and exact audio version is discoverable, a
  }
  assert.equal(new Set(tracks.map(trackKey)).size,tracks.length);
  assert.equal(catalog.length,147);
- assert.equal(tracks.filter(t=>t.audio).length,207);
+ assert.equal(tracks.filter(t=>t.audio).length,208);
  assert.equal(tracks.filter(t=>t.external).length,3);
  assert.ok(!tracks.some(t=>t.audio?.includes('audiobook')||t.songId==='unwritten-skies-ambience'));
  assert.ok(catalog.every(s=>s.groups.some(id=>GROUPS.some(g=>g.id===id&&g.kind==='mood'))));
@@ -137,4 +137,18 @@ test('nuRide Away opens on the Ultimate Cut and retains the earlier recordings u
  const preview=librarySocial(new URL('https://library.musicsubject.com/?song='+id),index);
  assert.ok(preview.image.endsWith(cut.cover));
  assert.ok(preview.canonical.includes('version=ultimate-cut'));
+});
+test('One More Try keeps the original four recordings and gets its own cover, number and exact player link',()=>{
+ const id='i-need-love',song=sources.find(s=>s.id===id);
+ const versions=song.variants.filter(v=>v.audio);
+ const {rows}=JSON.parse(fs.readFileSync(new URL('../data/song-links.json',import.meta.url)));
+ const links=rows.filter(row=>row.number===24);
+ assert.deepEqual(links.map(row=>row.version),['busker-mix-1','busker-mix-2','ska-punk-street-corner-7m12','dubstep-cinematic-terror','one-more-try']);
+ const latest=versions.find(v=>v.id==='one-more-try');
+ assert.equal(latest.title,'We Fall in Love Too Quickly');
+ assert.equal(latest.cover,'/media/songs/2026/12/we-fall-in-love-too-quickly/cover.jpg');
+ assert.equal(links.at(-1).audio,latest.audio);
+ assert.equal(links.at(-1).target,'/music/?song=i-need-love&version=one-more-try&share=1');
+ assert.equal(versions.filter(v=>v.cover!==latest.cover).length,4);
+ assert.equal(tracks.find(t=>t.songId===id&&t.variantId==='one-more-try').facts.seconds,211.34);
 });

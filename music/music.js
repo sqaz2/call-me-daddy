@@ -1,11 +1,5 @@
 (()=>{
   const songs=Array.isArray(window.CMD_SONGS)?window.CMD_SONGS:[];
-  const archiveLove=songs.find(song=>song.id==='i-need-love');
-  if(archiveLove){
-    archiveLove.project='Archive · song lineage';
-    archiveLove.description='Older recording → 2024 AI reimagining → two 2026 busker versions.';
-    archiveLove.experience='/archive/i-need-love/';
-  }
   const cycleEngine=window.CMDCatalogCycle;
   const variantsFor=song=>cycleEngine?cycleEngine.variants(song):(song?.audio?[{id:'main',label:song.kind||'Main version',audio:song.audio}]:[]);
   const playableSongs=songs.filter(song=>variantsFor(song).length);
@@ -1361,7 +1355,7 @@
       const variants=variantsFor(song),variant=variants.find(item=>item.id===versionId);
       if(!song||!variant)return false;
       ensureCycle();
-      const track={...song,...variant,songId:song.id,title:song.title,variantId:variant.id,variantLabel:variant.label||song.kind,variantCount:variants.length,cover:variant.cover||song.cover};
+      const track={...song,...variant,songId:song.id,title:variant.title||song.title,variantId:variant.id,variantLabel:variant.edition||variant.label||song.kind,variantCount:variants.length,cover:variant.cover||song.cover};
       let target=cycle.findIndex(item=>(item.songId||item.id)===id);
       if(target<0){cycle.unshift(track);target=0;}else cycle[target]=track;
       cycleIndex=target;

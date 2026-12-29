@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "song": {
+    "id": "i-need-love",
+    "title": "I Need Love",
+    "aliases": [
+      "We Fall in Love Too Quickly",
+      "One More Try"
+    ],
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-29",
+    "project": "Archive",
+    "description": "“I need a friend / Or more than friends.” The One More Try edit brings the two Busker recordings together with a few brass replies from the ska version.",
+    "lineage": "The song began as a demo, came back in 2024 as We Fall in Love Too Quickly, and took on the title I Need Love for the 2026 recordings.",
+    "audio": "/media/songs/2026/12/we-fall-in-love-too-quickly/one-more-try.mp3",
+    "cover": "/media/songs/2026/12/we-fall-in-love-too-quickly/cover.jpg",
+    "experience": "/archive/i-need-love/",
+    "shareUrl": "/music/?song=i-need-love&version=one-more-try&share=1",
+    "kind": "5 recordings",
+    "variants": [
+      {
+        "id": "one-more-try",
+        "label": "We Fall in Love Too Quickly",
+        "edition": "One More Try edit",
+        "title": "We Fall in Love Too Quickly",
+        "audio": "/media/songs/2026/12/we-fall-in-love-too-quickly/one-more-try.mp3",
+        "cover": "/media/songs/2026/12/we-fall-in-love-too-quickly/cover.jpg",
+        "date": "2026-12-29",
+        "duration": 211.34,
+        "genre": "Dance pop",
+        "productionNote": "One More Try edit. The handclaps give way to the full beat on the second chorus.",
+        "analysis": {
+          "bpmEstimate": 130,
+          "tempoStatus": "estimated",
+          "tempoNote": "The tempo varies slightly between the two Busker recordings.",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-29",
+          "sourceSha256": "da3f7b2f01872fc7980e83f05226da157ef46911c501c00a2873c3760bb8fa5e",
+          "sourceBytes": 8750972,
+          "integratedLufs": -13.1,
+          "loudnessRangeLu": 4.5,
+          "method": "Tempo estimated from the source drum patterns. EBU R128 measured on the released edit."
+        }
+      },
+      {
+        "id": "busker-mix-1",
+        "label": "Busker Mix 1",
+        "audio": "/media/collections/sad-music/2026/i-need-love/busker-mix-1.mp3",
+        "cover": "/media/collections/sad-music/2026/i-need-love/cover.jpg"
+      },
+      {
+        "id": "busker-mix-2",
+        "label": "Busker Mix 2",
+        "audio": "/media/collections/sad-music/2026/i-need-love/busker-mix-2.mp3",
+        "cover": "/media/collections/sad-music/2026/i-need-love/cover.jpg"
+      },
+      {
+        "id": "ska-punk-street-corner-7m12",
+        "label": "Ska-Punk Street Corner Mix · 7:12",
+        "audio": "/media/archive/i-need-love/2026/ska-punk-street-corner-7m12.mp3",
+        "cover": "/media/collections/sad-music/2026/i-need-love/cover.jpg"
+      },
+      {
+        "id": "dubstep-cinematic-terror",
+        "label": "Cinematic Terror Dubstep Score",
+        "audio": "/media/archive/i-need-love/2026/dubstep-cinematic-terror.mp3",
+        "cover": "/media/collections/sad-music/2026/i-need-love/cover.jpg"
+      }
+    ]
+  },
+  "radio": {
+    "surprise": 76,
+    "laugh": 42,
+    "think": 82,
+    "level-up": 64,
+    "heavy": 80,
+    "old-files": 100
+  },
+  "update": {
+    "id": "release-we-fall-in-love-too-quickly",
+    "published": "2026-12-29T06:00:00-07:00",
+    "type": "New version",
+    "songId": "i-need-love",
+    "variantId": "one-more-try",
+    "title": "We Fall in Love Too Quickly",
+    "summary": "The first “I need love” lands over handclaps. The next time around, the full beat comes in. Hear the 3:31 One More Try edit.",
+    "href": "/music/?song=i-need-love&version=one-more-try&share=1",
+    "sharePath": "/updates/release-we-fall-in-love-too-quickly/",
+    "cta": "Play the new edit",
+    "featured": true,
+    "cover": "/media/songs/2026/12/we-fall-in-love-too-quickly/cover.jpg",
+    "cardLines": [
+      "We Fall in Love",
+      "Too Quickly"
+    ],
+    "cardTag": "One More Try · 3:31",
+    "cardSummary": "“I need a friend / Or more than friends.”",
+    "badge": "New version",
+    "intent": "think"
+  }
+}

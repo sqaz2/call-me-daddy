@@ -266,11 +266,11 @@
     const variant=list[index];
     return {
       ...song,
-      ...(song.albumMode==='random'?{...variant,id:song.id}:{}),
+      ...(song.albumMode==='random'?{...variant,id:song.id}:variant.title?{title:variant.title}:{}),
       audio:variant.audio,
       cover:variant.cover||song.cover||'',
       variantId:variant.id||String(index),
-      variantLabel:variant.label||song.kind||'Version',
+      variantLabel:variant.edition||variant.label||song.kind||'Version',
       variantCount:all.length,
       songId:song.id
     };

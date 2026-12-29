@@ -670,8 +670,16 @@
       "description": "Older writing returns through a 2024 reimagining and several 2026 interpretations. The same need for connection keeps finding another sound.",
       "sources": [
         "archive/i-need-love/index.html",
-        "data/song-lyrics.js"
-      ]
+        "data/song-lyrics.js",
+        "content/releases/2026-12-29-i-need-love.json"
+      ],
+      "variants": {
+        "one-more-try": {
+          "headline": "We Fall in Love Too Quickly",
+          "text": "“I need a friend / Or more than friends.” That little correction says a lot. Play the One More Try edit and hear the beat come in the second time around.",
+          "description": "We Fall in Love Too Quickly brings both Busker recordings of I Need Love together in a 3:31 edit by MusicSubject × Call Me Daddy."
+        }
+      }
     },
     "numbness-as-a-trap": {
       "headline": "Relief can feel like somewhere to stay. That is the uneasy part.",

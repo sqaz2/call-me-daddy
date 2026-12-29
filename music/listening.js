@@ -9,7 +9,7 @@
   const draw=song?.albumMode==='random'&&!requested;
   const version=draw?catalog.getQueue().find(track=>track.songId===id)?.variantId||engine.selectVariant(song)?.variantId:requested;
   const variant=version?variants.find(v=>v.id===version):draw?null:variants[0];
-  const picked=song&&variant?{...song,...variant,songId:song.id,title:song.title,variantId:variant.id,variantLabel:variant.label,variantCount:variants.length,cover:variant.cover||song.cover}:null;
+  const picked=song&&variant?{...song,...variant,songId:song.id,title:variant.title||song.title,variantId:variant.id,variantLabel:variant.edition||variant.label,variantCount:variants.length,cover:variant.cover||song.cover}:null;
   const moments=window.CMDSongMoments,moment=moments?.readRequest(location.search,picked);
   let momentStarted=false,momentCancelled=false,momentTime=moment?.seconds;
   const momentCue=moment?moments.cue(moment,{onApplied:time=>{momentTime=time;paint()}}):null;

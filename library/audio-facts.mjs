@@ -1099,5 +1099,12 @@ export const AUDIO_FACTS = {
     "sampleRate": 48000,
     "channels": 2,
     "bytes": 4140706
+  },
+  "/media/songs/2026/12/we-fall-in-love-too-quickly/one-more-try.mp3": {
+    "seconds": 211.34,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 8750972
   }
 };
