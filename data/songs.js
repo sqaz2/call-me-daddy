@@ -43,7 +43,8 @@ window.CMD_SONGS = [
           "integratedLufs": -13.1,
           "loudnessRangeLu": 3.2,
           "method": "Tempo estimated from the source beat grid and edit points. Loudness measured on the Single Edit with EBU R128."
-        }
+        },
+        "lyricText": "I feel like\nI've been driven mad\nAin't the same boy\nMy mama had\nYears have crippled me\nIn the full-blown insanity\nLive my life as a lone survivor\nI quit doing the things\nThat I love\nLike drinking and getting high\nAnd yet somehow\nStopped education\nFrom getting inside\n\nI'm not the same boy\nSo never mind\nMy teenage Jekyll and Hyde way of being identified\nI would not claim nor believe in government conspiracies\nMost duds in my brain are due to inactivity\nExhausted need for sleep\nNo lack of books to read\nBut sorely overwhelmed\nThen all my reading ceased\nSo I can baaaah with all the sheep\nWhile I search to be happy\nFind me somebody who has\nA pretty laffy taffy\nAnd will I procreate?\nLots of babies made?\nAin't nothing wrong with getting along\nSo getting it on\nPlays the tune of a magical song\n\nWhat a way to make all of your blues\nWalk along\nAnd we play the tune\nOf a magical song\n\nYou will go or stay\nBut take all of your blues\nCut 'em loose\nThen throw them away"
       },
       {
         "id": "deep-dark-dubstep-drop-remastered",

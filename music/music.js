@@ -97,6 +97,8 @@
   const lyricEntry=id=>window.CMDSongLyrics?.get?.(id)||window.CMD_SONG_LYRICS?.[id]||null;
   const resolveLyrics=song=>{
     const id=songIdOf(song);
+    const exact=song?.variants?.find(v=>v.audio===song.audio)?.lyricText;
+    if(exact)return exact;
     const fromHelper=window.CMDSongLyrics?.lyrics?.(id);
     if(fromHelper)return fromHelper;
     const entry=lyricEntry(id);

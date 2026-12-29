@@ -168,6 +168,8 @@ test('The Tune of Magical Song keeps the remaster on slot 1 and the single on sl
  assert.equal(tracks.find(t=>t.songId===id&&t.variantId===single.id).facts.seconds,150.22);
  const {buildPlayerLyrics}=await import('../scripts/build-player-lyrics.mjs');
  const lyrics=buildPlayerLyrics(false);
+ assert.equal(single.lyricText,lyrics[single.audio].cues.map(([,line])=>line).join('\n').trim());
+ assert.equal(remaster.lyricText,undefined);
  assert.deepEqual(lyrics[single.audio].cues[0],[0.82,'I feel like']);
  assert.deepEqual(lyrics[single.audio].cues.at(-1),[140.12,'']);
  assert.ok(lyrics[remaster.audio].lines.length);

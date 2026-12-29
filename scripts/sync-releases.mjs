@@ -206,7 +206,15 @@ const updates = announcements.map(({ update: announcement }, index) => {
   return update;
 });
 
-const songsBody = releases.map(release => `${indentedJson(release.song)},`).join('\n');
+// Generate the expandable lyric sheet from the same exact cues as the player.
+const songsBody = releases.map(({song}) => {
+  for (const v of song.variants || []) {
+    if (!v.lyricCues) continue;
+    if (!/^content\/sources\/[a-z0-9-]+\.json$/.test(v.lyricCues)) throw new Error('Invalid lyric cue path for ' + v.audio);
+    v.lyricText = JSON.parse(read(v.lyricCues)).map(([,words]) => words).join('\n').trim();
+  }
+  return `${indentedJson(song)},`;
+}).join('\n');
 const lyricsBody = releases.filter(release => release.lyrics).map(release => {
   const entry = release.lyrics;
   const value = { search: entry.text.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim(), snippet: entry.snippet || '', lyrics: entry.text, sunoUrl: entry.sunoUrl, clipIds: entry.clipIds || [], ...(entry.source === 'artist-supplied' ? { source: entry.source } : {}) };

@@ -48,14 +48,15 @@
       if(showMoment&&!momentStarted){el('listenPlay').textContent=`▶ Play from ${moments.format(momentTime)}`;el('listenStatus').textContent='Tap play to hear the shared moment. Nothing starts automatically.'}
       const currentSong=(window.CMD_SONGS||[]).find(s=>s.id===(track.songId||track.id))||song;
       const key=track.songId||track.id;
-      if(key!==painted){
-        painted=key;
+      const recordingKey=track.audio||key;
+      if(recordingKey!==painted){
+        painted=recordingKey;
         const list=engine.variants(currentSong);
         const album=currentSong?.albumMode==='random';
         el('listenStory').textContent=album?'Open album · All songs and videos':storyLabel;
         el('listenVersions').hidden=album||list.length<2;
         el('listenVersionLinks').innerHTML=album?'':list.map(v=>`<a href="/music/?song=${encodeURIComponent(key)}&amp;version=${encodeURIComponent(v.id)}">${safe(v.label||v.id)}</a>`).join('');
-        const lyrics=window.CMDSongLyrics?.lyrics(key)||'';
+        const lyrics=list.find(v=>v.audio===track.audio)?.lyricText||window.CMDSongLyrics?.lyrics(key)||'';
         el('listenLyricText').textContent=lyrics;el('listenLyrics').hidden=!lyrics;
         el('listenStory').hidden=!currentSong?.experience;el('listenStory').href=currentSong?.experience||'/';
         document.title=`${track.title} — MusicSubject × Call Me Daddy`;
