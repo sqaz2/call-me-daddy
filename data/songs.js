@@ -1,6 +1,51 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "care-and-walk-away",
+    "title": "Care and Walk Away",
+    "artist": "Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-28",
+    "description": "“You want comfort, I want space.” Call Me Daddy is already three moves ahead in the argument when he stops to ask what they’re still fighting for.",
+    "lineage": "Two takes and the original mic recording meet on a single 80 BPM beat. Listen for the change in the voice just before the last hook.",
+    "audio": "/media/songs/2026/12/care-and-walk-away/remaster.mp3",
+    "cover": "/media/songs/2026/12/care-and-walk-away/cover.jpg",
+    "shareUrl": "/music/?song=care-and-walk-away&version=main&intent=surprise&share=1",
+    "kind": "Hip-hop",
+    "shareCategory": "music",
+    "shareGenre": "hiphop",
+    "discoveryMoods": [
+      "reflective",
+      "emotional"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Remaster",
+        "audio": "/media/songs/2026/12/care-and-walk-away/remaster.mp3",
+        "cover": "/media/songs/2026/12/care-and-walk-away/cover.jpg",
+        "date": "2026-12-28",
+        "duration": 144.98,
+        "genre": "Hip-hop",
+        "productionNote": "Call Me Daddy’s original mic vocal comes forward in the bridge. The bell notes answer the hook on alternating sides of the mix.",
+        "analysis": {
+          "bpmEstimate": 80,
+          "tempoStatus": "confirmed",
+          "tempoNote": "The drums were aligned to an 80 BPM grid.",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-28",
+          "sourceSha256": "0ae71d66baafba6293a696701a127f80f55747e13771653f94d0d0dea3b8eb56",
+          "sourceBytes": 5915188,
+          "integratedLufs": -11.8,
+          "loudnessRangeLu": 2.6,
+          "method": "Session tempo and EBU R128 loudness measured on the published MP3."
+        }
+      }
+    ]
+  },
+  {
     "id": "archive-nuride-away",
     "title": "nuRide Away",
     "artist": "Call Me Daddy",

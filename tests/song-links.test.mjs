@@ -39,6 +39,19 @@ async function browser(active = Object.values(data.domains), stale = false) {
   return window.CMDShortLinks;
 }
 
+test('Care and Walk Away shares its remaster without claiming the music or station page', async () => {
+  const links = await browser();
+  const song = loadCatalog().find(s => s.id === 'care-and-walk-away');
+  const url = 'https://hiphop.bid/91';
+  assert.equal(links.forUrl(song.shareUrl), url);
+  assert.equal(links.forTrack({audio: song.audio}), url);
+  assert.equal(handleShortLink(new Request(url)).headers.get('location'),
+    data.origin + '/music/?song=care-and-walk-away&version=main&share=1');
+  for (const path of ['/music/', '/music/index.html', '/music/?intent=think']) {
+    assert.equal(links.forUrl(data.origin + path), data.origin + path);
+  }
+});
+
 test('Survival Mode V6 is /1 on every domain and the earlier mix is /1/2', () => {
   for (const domain of Object.values(data.domains)) {
     for (const [suffix, version] of [['/1', 'suno-v6-remix'], ['/1/2', 'celtic-north-remix']]) {

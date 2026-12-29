@@ -35,6 +35,8 @@
     const songId = url.searchParams.get('song');
     const version = url.searchParams.get('version');
     if (songId) return rowForTrack({ songId, variantId: version });
+    // A release can link to the shared player. Its path alone identifies no recording.
+    if (pathname(url.href) === '/music') return null;
     const candidates = data.rows.filter(row => row.aliases.some(alias => pathname(alias) === pathname(url.href)));
     if (new Set(candidates.map(row => row.songId)).size !== 1) return null;
     if (!version && candidates[0]?.album) return null;

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "song": {
+    "id": "care-and-walk-away",
+    "title": "Care and Walk Away",
+    "artist": "Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-28",
+    "description": "“You want comfort, I want space.” Call Me Daddy is already three moves ahead in the argument when he stops to ask what they’re still fighting for.",
+    "lineage": "Two takes and the original mic recording meet on a single 80 BPM beat. Listen for the change in the voice just before the last hook.",
+    "audio": "/media/songs/2026/12/care-and-walk-away/remaster.mp3",
+    "cover": "/media/songs/2026/12/care-and-walk-away/cover.jpg",
+    "shareUrl": "/music/?song=care-and-walk-away&version=main&intent=surprise&share=1",
+    "kind": "Hip-hop",
+    "shareCategory": "music",
+    "shareGenre": "hiphop",
+    "discoveryMoods": [
+      "reflective",
+      "emotional"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Remaster",
+        "audio": "/media/songs/2026/12/care-and-walk-away/remaster.mp3",
+        "cover": "/media/songs/2026/12/care-and-walk-away/cover.jpg",
+        "date": "2026-12-28",
+        "duration": 144.98,
+        "genre": "Hip-hop",
+        "productionNote": "Call Me Daddy’s original mic vocal comes forward in the bridge. The bell notes answer the hook on alternating sides of the mix.",
+        "analysis": {
+          "bpmEstimate": 80,
+          "tempoStatus": "confirmed",
+          "tempoNote": "The drums were aligned to an 80 BPM grid.",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-28",
+          "sourceSha256": "0ae71d66baafba6293a696701a127f80f55747e13771653f94d0d0dea3b8eb56",
+          "sourceBytes": 5915188,
+          "integratedLufs": -11.8,
+          "loudnessRangeLu": 2.6,
+          "method": "Session tempo and EBU R128 loudness measured on the published MP3."
+        }
+      }
+    ]
+  },
+  "radio": {
+    "surprise": 84,
+    "laugh": 0,
+    "think": 98,
+    "level-up": 28,
+    "heavy": 47,
+    "old-files": 0
+  },
+  "lyrics": {
+    "source": "artist-supplied",
+    "snippet": "I can care and walk away. Both those things can be okay.",
+    "text": "[Intro]\nI could win the conversation,\nStill lose out on human connection.\n\n[Instrumental Break]\n\n[Verse 1]\nGood intentions, growing tension.\nToo much trust, no intervention.\nGive a hand, made a plan,\nAnd everything a person can.\n\nPhone connections, some protection.\nHelping out without objection.\nDays went by...\n\n[Chorus]\nPlans fell through,\nNow I'm solving problems for two.\n\nYour situation,\nMy obligation.\nWhere's the line in that equation?\n\nNo more pressure,\nNo more persuasion.\nCompassion without reservation.\n\nMiscommunication, frustration,\nEvery night's a negotiation.\n\nI said no,\nYou said stay.\n\nI can care and walk away.\nBoth those things can be okay.\n\n[Verse 2]\nWhy is my freedom up for debate?\n\nMy reflection, your perception,\nBoth defend a different position.\nYou want comfort, I want space.\nNeither wins in second place.\n\nThree moves ahead, thoughts in my head,\nThinking about what hasn't been said.\nCalculation, observation,\nAnticipation, complications.\n\nCheck the board, check the score.\nWhat are we still fighting for?\n\n[Refrain]\nI could win the conversation,\nStill lose out on human connection.\n\n[Chorus]\nPlans fell through,\nNow I'm solving problems for two.\n\nYour situation,\nMy obligation.\nWhere's the line in that equation?\n\nNo more pressure,\nNo more persuasion.\nCompassion without reservation.\n\nMiscommunication, frustration,\nEvery night's a negotiation.\n\nI said no,\nYou said stay.\n\nI can care and walk away.\nBoth those things can be okay.\n\n[Instrumental Break]\n\n[Bridge]\nI could win the conversation,\nStill lose out on human connection.\n\n[Build]\nNo more blame, no more games.\nDifferent minds, same pain.\nDays went by...\n\n[Final Chorus]\nPlans fell through,\nNow I'm solving problems for two.\n\nYour situation,\nMy obligation.\nWhere's the line in that equation?\n\nNo more pressure,\nNo more persuasion.\nCompassion without reservation.\n\nMiscommunication, frustration,\nEvery night's a negotiation.\n\nI said no,\nYou said stay.\n\nI can care and walk away.\nBoth those things can be okay."
+  },
+  "update": {
+    "id": "release-care-and-walk-away",
+    "published": "2026-12-28T22:17:00-06:00",
+    "type": "New release",
+    "songId": "care-and-walk-away",
+    "variantId": "main",
+    "title": "Care and Walk Away",
+    "summary": "“I said no, you said stay.” A quiet hip-hop track about the moment helping someone turns into solving problems for two.",
+    "href": "/music/?song=care-and-walk-away&version=main&intent=surprise&share=1",
+    "sharePath": "/updates/release-care-and-walk-away/",
+    "cta": "Play Care and Walk Away",
+    "featured": true,
+    "cover": "/media/songs/2026/12/care-and-walk-away/cover.jpg",
+    "cardLines": [
+      "Care and",
+      "Walk Away"
+    ],
+    "cardTag": "Hip-hop · 2:25",
+    "cardSummary": "“I can care and walk away. Both those things can be okay.”",
+    "badge": "New release",
+    "intent": "think"
+  }
+}

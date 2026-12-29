@@ -121,6 +121,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "care-and-walk-away": {
+    "surprise": 84,
+    "laugh": 0,
+    "think": 98,
+    "level-up": 28,
+    "heavy": 47,
+    "old-files": 0
+  },
   "archive-nuride-away": {
     "surprise": 85,
     "laugh": 0,
