@@ -246,8 +246,17 @@
       "description": "An old recording asks where the old self went and reaches for connection. Open The Tune of Magical Song in its Deep Dark Dubstep Drop remaster.",
       "sources": [
         "data/song-lyrics.js",
-        "updates/release-the-tune-of-magical-song/index.html"
-      ]
+        "updates/release-the-tune-of-magical-song/index.html",
+        "content/releases/2026-12-29-the-tune-of-magical-song.json",
+        "media/songs/2026/12/the-tune-of-magical-song/single-edit.mp3"
+      ],
+      "variants": {
+        "single-edit": {
+          "headline": "“Ain’t the same boy my mama had.”",
+          "text": "“Ain’t the same boy my mama had.”\n\nI recorded this song more than a decade ago. This time the keys start it off, the bass answers, and the whole thing is over in two and a half minutes. Play the Single Edit of The Tune of Magical Song.",
+          "description": "The keys come in first, then the bass answers. Hear the 2:30 Single Edit of The Tune of Magical Song by MusicSubject × Call Me Daddy."
+        }
+      }
     },
     "side-chick-finder": {
       "headline": "She went looking for the side chick. She found a community resource.",

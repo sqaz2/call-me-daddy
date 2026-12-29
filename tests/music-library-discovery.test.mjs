@@ -18,7 +18,7 @@ test('every published catalogue entry and exact audio version is discoverable, a
  }
  assert.equal(new Set(tracks.map(trackKey)).size,tracks.length);
  assert.equal(catalog.length,147);
- assert.equal(tracks.filter(t=>t.audio).length,208);
+ assert.equal(tracks.filter(t=>t.audio).length,209);
  assert.equal(tracks.filter(t=>t.external).length,3);
  assert.ok(!tracks.some(t=>t.audio?.includes('audiobook')||t.songId==='unwritten-skies-ambience'));
  assert.ok(catalog.every(s=>s.groups.some(id=>GROUPS.some(g=>g.id===id&&g.kind==='mood'))));
@@ -151,4 +151,24 @@ test('One More Try keeps the original four recordings and gets its own cover, nu
  assert.equal(links.at(-1).target,'/music/?song=i-need-love&version=one-more-try&share=1');
  assert.equal(versions.filter(v=>v.cover!==latest.cover).length,4);
  assert.equal(tracks.find(t=>t.songId===id&&t.variantId==='one-more-try').facts.seconds,211.34);
+});
+test('The Tune of Magical Song keeps the remaster on slot 1 and the single on slot 2',async()=>{
+ const id='the-tune-of-magical-song';
+ const [song]=sources.filter(s=>s.id===id);
+ assert.equal(sources.filter(s=>s.id===id).length,1);
+ const {rows}=JSON.parse(fs.readFileSync(new URL('../data/song-links.json',import.meta.url)));
+ const links=rows.filter(row=>row.number===49);
+ assert.deepEqual(links.map(row=>[row.slot,row.version]),[[1,'deep-dark-dubstep-drop-remastered'],[2,'single-edit']]);
+ const [single,remaster]=song.variants;
+ assert.equal(single.audio,links[1].audio);
+ assert.equal(song.cover,single.cover);
+ assert.equal(remaster.audio,links[0].audio);
+ assert.notEqual(single.cover,remaster.cover);
+ assert.equal(links[1].target,'/music/?song='+id+'&version=single-edit&share=1');
+ assert.equal(tracks.find(t=>t.songId===id&&t.variantId===single.id).facts.seconds,150.22);
+ const {buildPlayerLyrics}=await import('../scripts/build-player-lyrics.mjs');
+ const lyrics=buildPlayerLyrics(false);
+ assert.deepEqual(lyrics[single.audio].cues[0],[0.82,'I feel like']);
+ assert.deepEqual(lyrics[single.audio].cues.at(-1),[140.12,'']);
+ assert.ok(lyrics[remaster.audio].lines.length);
 });

@@ -1,6 +1,62 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "the-tune-of-magical-song",
+    "title": "The Tune of Magical Song",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-29",
+    "project": "Old Files / New Tools",
+    "aliases": [
+      "The Tune of a Magical Song"
+    ],
+    "description": "“Ain’t the same boy my mama had.” A few keys and a lone voice open this 2:30 cut. Then the bass starts answering back.",
+    "lineage": "I recorded this song more than a decade ago. The Single Edit comes from the Deep Dark Dubstep Drop remaster.",
+    "audio": "/media/songs/2026/12/the-tune-of-magical-song/single-edit.mp3",
+    "cover": "/media/songs/2026/12/the-tune-of-magical-song/cover.jpg",
+    "shareUrl": "/music/?song=the-tune-of-magical-song&version=single-edit&share=1",
+    "kind": "2 versions",
+    "shareGenre": "dubstep",
+    "shareCategory": "music",
+    "variants": [
+      {
+        "id": "single-edit",
+        "label": "Single Edit",
+        "date": "2026-12-29",
+        "audio": "/media/songs/2026/12/the-tune-of-magical-song/single-edit.mp3",
+        "cover": "/media/songs/2026/12/the-tune-of-magical-song/cover.jpg",
+        "shareUrl": "/music/?song=the-tune-of-magical-song&version=single-edit&share=1",
+        "duration": 150.191,
+        "lyricCues": "content/sources/magical-song-single-edit-cues.json",
+        "genre": "Dubstep",
+        "productionNote": "The keys open the 2:30 edit. The last line gives way to one final bass phrase.",
+        "analysis": {
+          "bpmEstimate": 138,
+          "tempoStatus": "estimated",
+          "tempoNote": "The beat has a 69 BPM half-time feel.",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-29",
+          "sourceSha256": "711f4ce8a1ccc76bf71e2b25929ed025c411a46a9addbe955b66fa987f6cad0f",
+          "sourceBytes": 6289080,
+          "integratedLufs": -13.1,
+          "loudnessRangeLu": 3.2,
+          "method": "Tempo estimated from the source beat grid and edit points. Loudness measured on the Single Edit with EBU R128."
+        }
+      },
+      {
+        "id": "deep-dark-dubstep-drop-remastered",
+        "label": "Deep Dark Dubstep Drop Mix · Remastered",
+        "date": "2026-08-25",
+        "audio": "/media/songs/2026/08/the-tune-of-magical-song/deep-dark-dubstep-drop-remastered.mp3",
+        "cover": "/media/songs/2026/08/the-tune-of-magical-song/cover.jpg",
+        "shareUrl": "/music/?song=the-tune-of-magical-song&version=deep-dark-dubstep-drop-remastered&share=1",
+        "genre": "Dubstep"
+      }
+    ]
+  },
+  {
     "id": "i-need-love",
     "title": "I Need Love",
     "aliases": [

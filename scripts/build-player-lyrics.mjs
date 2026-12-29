@@ -110,6 +110,17 @@ export function buildPlayerLyrics(write=true){
     for(const v of variants){
       if(!v.audio||v.collection==='hip-hop-beats'||song.kind==='instrumental')continue;
       const key=new URL(v.audio,'https://local.invalid').pathname;
+      // A recording-specific cue sheet takes priority over the full song's lyrics.
+      if(v.lyricCues){
+        if(!/^content\/sources\/[a-z0-9-]+\.json$/.test(v.lyricCues))throw new Error('Invalid cue path for '+key);
+        const rows=JSON.parse(read(v.lyricCues));
+        if(!Array.isArray(rows)||!rows.length||!rows.every((row,i)=>
+          Array.isArray(row)&&row.length===2&&typeof row[1]==='string'&&Number.isFinite(row[0])&&row[0]>=0&&
+          (!i||row[0]>rows[i-1][0])&&(!v.duration||row[0]<=v.duration)
+        ))throw new Error('Invalid lyric cues for '+key);
+        index[key]={song:song.id,version:v.id,cues:rows};
+        continue;
+      }
       const exact=version===v.id&&cues.length>0;
       // The spoken preface to Her Story isn't a sung version of the lyric sheet.
       if(song.id==='her-story'&&v.id==='opening')continue;

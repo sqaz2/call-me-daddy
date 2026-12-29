@@ -1093,6 +1093,13 @@ export const AUDIO_FACTS = {
     "channels": 2,
     "bytes": 4868215
   },
+  "/media/songs/2026/12/the-tune-of-magical-song/single-edit.mp3": {
+    "seconds": 150.22,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 6289080
+  },
   "/media/songs/2026/12/time-after-time/audio.mp3": {
     "seconds": 158.83,
     "format": "MP3",

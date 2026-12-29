@@ -120,6 +120,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "the-tune-of-magical-song": {
+    "surprise": 82,
+    "laugh": 24,
+    "think": 88,
+    "level-up": 70,
+    "heavy": 74,
+    "old-files": 100
+  },
   "i-need-love": {
     "surprise": 76,
     "laugh": 42,
