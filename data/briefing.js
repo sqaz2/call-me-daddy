@@ -88,7 +88,7 @@ window.CMD_BRIEFING = {
       "sharePath": "/updates/release-care-and-walk-away/",
       "cta": "Play the song and see the setup",
       "featured": true,
-      "cover": "/media/songs/2026/12/care-and-walk-away/cover.jpg",
+      "cover": "/media/songs/2026/12/care-and-walk-away/cover.jpg?art=f8728963e93c58cb",
       "cardLines": [
         "Care and",
         "Walk Away"
