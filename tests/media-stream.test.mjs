@@ -125,3 +125,51 @@ test('an R2 binding can take over the same URL without changing the player', asy
   assert.deepEqual(await bytes(response), [20, 30, 40]);
   assert.equal(assetCalls, 0);
 });
+
+test('the verified song and studio clip can respond before storage finishes sending them', async () => {
+  const {streamingLengths} = await import('../worker/index.mjs');
+  const fs = await import('node:fs');
+  for (const [path, size] of streamingLengths) {
+    const file = new URL('..' + path, import.meta.url);
+    assert.equal(fs.statSync(file).size, size, path);
+    const full = fs.readFileSync(file);
+    for (const withSize of [false, true]) {
+      for (const range of ['bytes=0-', 'bytes=3-10', 'bytes=3-18000', 'bytes=-3']) {
+        const choice = parseByteRange(range, size);
+        let upstream, cancelled = false;
+        const stream = new ReadableStream({
+          start(c) { upstream = c; },
+          cancel() { cancelled = true; }
+        });
+        const headers = {'content-type':path.endsWith('mp4')?'video/mp4':'audio/mpeg'};
+        if (withSize) headers['content-length'] = String(size);
+        const env = {ASSETS:{fetch:async () => new Response(stream,{headers})}};
+        const req = new Request('https://callmedaddy.musicsubject.com' + path, {headers:{range}});
+        const pending = worker.fetch(req,env);
+        const firstEnd = range === 'bytes=-3' ? size : 1024;
+        upstream.enqueue(full.subarray(0,firstEnd));
+        let timeout;
+        const late = new Promise((_,fail) => {timeout=setTimeout(()=>fail(new Error('Waiting for the full asset')),1500)});
+        try {
+          const result = await Promise.race([pending,late]);
+          assert.equal(result.status,206);
+          assert.equal(result.headers.get('content-length'),String(choice.length));
+          assert.equal(result.headers.get('content-range'),`bytes ${choice.start}-${choice.end}/${size}`);
+          const reader = result.body.getReader();
+          const first = await Promise.race([reader.read(),late]);
+          assert.deepEqual(Buffer.from(first.value),full.subarray(choice.start,Math.min(firstEnd,choice.end+1)));
+          if (range === 'bytes=0-') await reader.cancel();
+          else {
+            if (range === 'bytes=3-18000') {
+              upstream.enqueue(full.subarray(1024,25000));
+              const second = await reader.read();
+              assert.deepEqual(Buffer.from(second.value), full.subarray(1024,18001));
+            }
+            assert.equal((await reader.read()).done,true);
+          }
+          assert.equal(cancelled,true);
+        } finally { clearTimeout(timeout); }
+      }
+    }
+  }
+});

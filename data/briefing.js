@@ -14,10 +14,10 @@ window.CMD_BRIEFING = {
       "songId": "care-and-walk-away",
       "variantId": "main",
       "title": "Care and Walk Away",
-      "summary": "“I said no, you said stay.” A quiet hip-hop track about the moment helping someone turns into solving problems for two.",
-      "href": "/music/?song=care-and-walk-away&version=main&intent=surprise&share=1",
+      "summary": "I made Care and Walk Away to test my new mic on my phone. Watch the 20-second setup clip and hear the take I kept for the bridge.",
+      "href": "/care-and-walk-away/",
       "sharePath": "/updates/release-care-and-walk-away/",
-      "cta": "Play Care and Walk Away",
+      "cta": "Play the song and see the setup",
       "featured": true,
       "cover": "/media/songs/2026/12/care-and-walk-away/cover.jpg",
       "cardLines": [

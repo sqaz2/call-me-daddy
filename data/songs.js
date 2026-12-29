@@ -8,10 +8,10 @@ window.CMD_SONGS = [
     "month": 12,
     "date": "2026-12-28",
     "description": "“You want comfort, I want space.” Call Me Daddy is already three moves ahead in the argument when he stops to ask what they’re still fighting for.",
-    "lineage": "Two takes and the original mic recording meet on a single 80 BPM beat. Listen for the change in the voice just before the last hook.",
+    "lineage": "I only found out this month that I could record with a USB condenser mic right on my phone. The line about winning the conversation comes back in my original voice just before the last hook.",
     "audio": "/media/songs/2026/12/care-and-walk-away/remaster.mp3",
     "cover": "/media/songs/2026/12/care-and-walk-away/cover.jpg",
-    "shareUrl": "/music/?song=care-and-walk-away&version=main&intent=surprise&share=1",
+    "shareUrl": "/care-and-walk-away/",
     "kind": "Hip-hop",
     "shareCategory": "music",
     "shareGenre": "hiphop",
@@ -43,7 +43,9 @@ window.CMD_SONGS = [
           "method": "Session tempo and EBU R128 loudness measured on the published MP3."
         }
       }
-    ]
+    ],
+    "experience": "/care-and-walk-away/",
+    "shareToExperience": true
   },
   {
     "id": "archive-nuride-away",

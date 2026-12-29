@@ -46,7 +46,8 @@ test('Care and Walk Away shares its remaster without claiming the music or stati
   assert.equal(links.forUrl(song.shareUrl), url);
   assert.equal(links.forTrack({audio: song.audio}), url);
   assert.equal(handleShortLink(new Request(url)).headers.get('location'),
-    data.origin + '/music/?song=care-and-walk-away&version=main&share=1');
+    data.origin + '/care-and-walk-away/');
+  assert.equal(links.forUrl(data.origin + '/music/?song=care-and-walk-away&version=main&share=1'), url);
   for (const path of ['/music/', '/music/index.html', '/music/?intent=think']) {
     assert.equal(links.forUrl(data.origin + path), data.origin + path);
   }

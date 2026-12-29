@@ -138,6 +138,54 @@ async function fromR2(request, bucket, key) {
   }
 }
 
+// Opt in only bundled recordings whose published lengths we also verify in CI.
+// The asset binding does not always include a size with its full-file response.
+export const streamingLengths = new Map([
+  ['/media/songs/2026/12/care-and-walk-away/remaster.mp3', 5915188],
+  ['/media/songs/2026/12/care-and-walk-away/mic-test.mp4', 7865924]
+]);
+
+function streamSlice(body, range, size) {
+  if (range.start === 0 && range.length === size) return body;
+  const reader = body.getReader();
+  let skip = range.start, left = range.length;
+  return new ReadableStream({
+    async pull(controller) {
+      while (left > 0) {
+        const {done, value} = await reader.read();
+        if (done) throw new Error('Bundled media ended before the requested range');
+        if (skip >= value.byteLength) { skip -= value.byteLength; continue; }
+        const chunk = value.subarray(skip, skip + left);
+        skip = 0;
+        left -= chunk.byteLength;
+        controller.enqueue(chunk);
+        if (!left) {
+          controller.close();
+          reader.cancel().catch(() => {});
+        }
+        return;
+      }
+    },
+    cancel(reason) { return reader.cancel(reason); }
+  });
+}
+
+function partialStream(upstream, range, size) {
+  const headers = new Headers(upstream.headers);
+  headers.set('accept-ranges', 'bytes');
+  headers.set('content-length', String(range.length));
+  headers.set('content-range', `bytes ${range.start}-${range.end}/${size}`);
+  headers.set('x-content-type-options', 'nosniff');
+  let body = streamSlice(upstream.body, range, size);
+  // Workers derive Content-Length from the body, even when the header is set.
+  if (typeof FixedLengthStream !== 'undefined') {
+    const fixed = new FixedLengthStream(range.length);
+    body.pipeTo(fixed.writable).catch(() => {}); // Client seek or cancellation.
+    body = fixed.readable;
+  }
+  return new Response(body, { status: 206, headers });
+}
+
 async function fromAssets(request, assets) {
   const rangeHeader = request.headers.get('range');
   const upstream = await assets.fetch(request);
@@ -160,6 +208,16 @@ async function fromAssets(request, assets) {
     return rangeNotSatisfiable(declaredSize);
   }
   if (!ifRangeMatches(request, upstream.headers)) return withStreamingHeaders(upstream);
+
+  const expected = streamingLengths.get(new URL(request.url).pathname);
+  if (expected && upstream.status === 200 && upstream.body &&
+      !upstream.headers.has('content-encoding') &&
+      /^(audio|video)\//i.test(upstream.headers.get('content-type') || '') &&
+      (declaredHeader === null || declaredSize === expected)) {
+    const selection = range || parseByteRange(rangeHeader, expected);
+    if (!selection.ok) return rangeNotSatisfiable(expected);
+    return partialStream(upstream, selection, expected);
+  }
 
   const bytes = await upstream.arrayBuffer();
   const size = bytes.byteLength;

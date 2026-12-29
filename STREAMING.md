@@ -9,7 +9,7 @@ The public player URLs stay under `/media/...`. The Worker handles numbered song
 - Invalid or multiple ranges return `416 Range Not Satisfiable`.
 - Existing page, player, share, and SoundCloud URLs do not change.
 
-The bundled fallback buffers one media file inside the Worker before slicing it. That is suitable as the immediate compatibility layer for the current catalog, but R2 is the scalable source as the catalog and invited-artist collection grow.
+For the Care and Walk Away recording and setup video, the bundled fallback can stream a byte range as data arrives. It stops reading at the requested end. Tests check the two published sizes in `worker/index.mjs` against the files. Refresh those sizes if either file changes. A seek still has to skip earlier bytes when storage ignores the range. Other bundled files retain their existing fallback.
 
 ## Gradual R2 migration
 

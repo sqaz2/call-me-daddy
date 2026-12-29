@@ -1,0 +1,67 @@
+.song-release.care {
+  --paper:#f8f6ef; --muted:#b5c3c7; --accent:#ff8771; --surface:#192226; --line:#364448;
+  background:radial-gradient(ellipse at 12% 24%,#25343a,transparent 54%),#101518;
+}
+.care .release-shell {width:min(1110px,calc(100% - 72px));padding:clamp(34px,5vh,60px) 0 36px}
+.care .release-hero {grid-template-columns:.93fr 1.07fr;gap:26px clamp(32px,5vw,68px);padding-bottom:30px}
+.care .release-intro {align-self:end}
+.care .eyebrow {display:flex;align-items:center;gap:13px;margin-bottom:14px;letter-spacing:.23em;font-size:12px}
+.care .eyebrow::before {content:"";width:34px;height:2px;background:currentColor}
+.care h1 {margin:0;font-size:clamp(55px,6.2vw,84px);line-height:.94;letter-spacing:-.065em}
+.care h1 span {display:block;color:#c8dce1}
+.credits {color:var(--muted);font-size:14px;margin:16px 0 0}
+.credits span {color:var(--accent);margin:0 5px}
+.care .release-stage {grid-area:1 / 1 / 3 / 2;max-width:488px;align-self:center;justify-self:center}
+.care .release-cover {border-radius:7px;background:var(--paper);color:#101518}
+.care .release-play-badge {display:grid;position:static;grid-template-columns:auto 1fr auto;text-align:left;background:var(--paper);border:0;padding:15px 19px;gap:14px;font-size:15px}
+.care .release-cover:hover .release-play-badge {background:#d9e6e6}
+#releasePlayIcon {color:#992f22}
+#releaseDuration {font-weight:400;font-variant-numeric:tabular-nums}
+.care .release-status {font-size:13px;min-height:21px;margin:10px 0 0;text-align:center;color:var(--muted)}
+.mic-story {border-top:1px solid var(--line);align-self:start;padding-top:22px;scroll-margin-top:90px}
+.mic-story h2 {font-size:clamp(24px,2.4vw,32px);letter-spacing:-.045em;line-height:1.12;margin:0 0 20px}
+.mic-pair {display:grid;grid-template-columns:minmax(0,1fr) 33%;gap:clamp(18px,2vw,28px);align-items:center}
+.mic-copy p {font-size:clamp(15px,1.32vw,17px);line-height:1.49;color:#d3dce0;margin:0 0 15px}
+.mic-copy p:last-child {margin:0}
+.mic-copy em {color:var(--paper)}
+.mic-story .watch {display:block;text-align:left;cursor:pointer;color:var(--paper);padding:0;position:relative;background:#101518;border:1px solid #ffffff38;border-radius:8px;overflow:hidden}
+.watch img {width:100%;height:auto;display:block}
+.clip-label {position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 7px;padding:34px 6px 12px;background:linear-gradient(transparent,#080b0ee8 52%);font-size:13px;font-weight:700}
+.clip-label span {color:var(--accent)}
+.clip-label time {font-size:12px;font-weight:400}
+.watch:hover .clip-label {color:var(--accent)}
+.care .song-tools {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:14px 0}
+#lyricsToggle,#closeSetup {cursor:pointer;border:0;background:none;color:var(--paper);min-height:44px;display:inline-flex;align-items:center;gap:12px;padding:0 4px;font-size:15px}
+#lyricsToggle[hidden] {display:none}
+#lyricsToggle span,#closeSetup span {color:var(--accent);font-size:24px}
+#lyricsToggle[aria-expanded=true] span {transform:rotate(45deg)}
+#setupDialog {margin:auto;box-sizing:border-box;padding:0;border:1px solid var(--line);border-radius:12px;background:#12191b;color:var(--paper);width:min(94vw,440px);max-width:96vw;max-height:96vh;max-height:96dvh}
+#setupDialog::backdrop {background:rgb(3 6 7 / 90%)}
+#setupDialog header {display:flex;align-items:center;justify-content:space-between;padding:4px 14px;gap:12px}
+#setupDialog h2 {font-size:17px;margin:0;letter-spacing:-.03em}
+#setupVideo {display:block;background:#000;width:100%;height:auto;max-height:calc(94vh - 104px);max-height:calc(94dvh - 104px);object-fit:contain;aspect-ratio:9/16}
+#clipLink {display:block;padding:11px 16px;text-align:center;font-size:14px}
+body:has(#setupDialog[open]) {overflow:hidden}
+@media(max-width:900px){
+  .care .release-shell {width:min(520px,calc(100% - 36px));padding:24px 0 32px}
+  .care .release-hero {grid-template-columns:minmax(0,1fr);gap:22px}
+  .care .release-stage {grid-area:auto;max-width:100%}
+  .care .release-cover {max-width:100%}
+  .care h1 {font-size:clamp(40px,10vw,60px)}
+  .care h1 span {display:inline;white-space:nowrap}
+  .care .eyebrow {font-size:10px;margin-bottom:10px}
+  .care .credits {margin-top:10px;font-size:13px}
+  .mic-pair {grid-template-columns:minmax(0,1fr) 36%;align-items:start;gap:12px 18px}
+  .mic-copy {display:contents}
+  .mic-copy p {margin:0;font-size:16px}
+  .mic-copy p:last-child {grid-column:1 / -1}
+  .mic-story .watch {grid-area:1 / 2 / 3 / 3;align-self:center}
+  .mic-story .watch img {height:100%;object-fit:cover}
+}
+@media(max-width:385px){
+  .mic-pair {grid-template-columns:minmax(0,1fr) 40%}
+  .mic-copy p:first-child {grid-column:1 / -1}
+  .mic-copy p:last-child {grid-column:auto}
+  .mic-story .watch {grid-area:2 / 2 / 4 / 3}
+  .clip-label time {flex-basis:100%;text-align:center}
+}

@@ -8,10 +8,10 @@
     "month": 12,
     "date": "2026-12-28",
     "description": "“You want comfort, I want space.” Call Me Daddy is already three moves ahead in the argument when he stops to ask what they’re still fighting for.",
-    "lineage": "Two takes and the original mic recording meet on a single 80 BPM beat. Listen for the change in the voice just before the last hook.",
+    "lineage": "I only found out this month that I could record with a USB condenser mic right on my phone. The line about winning the conversation comes back in my original voice just before the last hook.",
     "audio": "/media/songs/2026/12/care-and-walk-away/remaster.mp3",
     "cover": "/media/songs/2026/12/care-and-walk-away/cover.jpg",
-    "shareUrl": "/music/?song=care-and-walk-away&version=main&intent=surprise&share=1",
+    "shareUrl": "/care-and-walk-away/",
     "kind": "Hip-hop",
     "shareCategory": "music",
     "shareGenre": "hiphop",
@@ -43,7 +43,9 @@
           "method": "Session tempo and EBU R128 loudness measured on the published MP3."
         }
       }
-    ]
+    ],
+    "experience": "/care-and-walk-away/",
+    "shareToExperience": true
   },
   "radio": {
     "surprise": 84,
@@ -65,10 +67,10 @@
     "songId": "care-and-walk-away",
     "variantId": "main",
     "title": "Care and Walk Away",
-    "summary": "“I said no, you said stay.” A quiet hip-hop track about the moment helping someone turns into solving problems for two.",
-    "href": "/music/?song=care-and-walk-away&version=main&intent=surprise&share=1",
+    "summary": "I made Care and Walk Away to test my new mic on my phone. Watch the 20-second setup clip and hear the take I kept for the bridge.",
+    "href": "/care-and-walk-away/",
     "sharePath": "/updates/release-care-and-walk-away/",
-    "cta": "Play Care and Walk Away",
+    "cta": "Play the song and see the setup",
     "featured": true,
     "cover": "/media/songs/2026/12/care-and-walk-away/cover.jpg",
     "cardLines": [
