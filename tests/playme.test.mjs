@@ -7,6 +7,8 @@ const load = (host,path,method='GET') => worker.fetch(new Request('https://'+hos
 const root = 'playme.here';
 test('PlayMe redirects every song slot without sharing the wrong version',async()=>{
   const cfg=JSON.parse(readFileSync(new URL('../wrangler.jsonc',import.meta.url)));
+  // Wrangler uses the first hostname as the local asset and preview origin.
+  assert.equal(cfg.routes[0].pattern,new URL(links.origin).hostname);
   for(const pattern of [root,'music.'+root,'movies.'+root]) assert.ok(cfg.routes.some(r=>r.pattern===pattern&&r.custom_domain));
   for(const row of links.rows){
     const slot='/'+row.number+(row.slot===1?'':'/'+row.slot);
