@@ -39,7 +39,7 @@ const links = require('../data/song-links.json');
     const row = links.rows.find(r => r.songId === beat.songId && r.version === beat.variantId);
     const short = `https://${links.domains.hiphop}/${row.number}/${row.slot}`;
     assert.equal(await page.locator('.cmd-share-link').inputValue(), short);
-    assert.equal(await page.evaluate(() => window.__copies.at(-1)), row.share.text + '\n' + short);
+    assert.equal(await page.evaluate(() => window.__copies.at(-1)), [row.share.text,short,'https://playme.here/music'+new URL(short).pathname].join('\n'));
     await page.getByRole('button', { name: 'Done', exact: true }).click();
     await page.getByRole('button', { name: `Pause ${beat.title} — ${beat.variantLabel}`, exact: true }).tap();
     await page.waitForFunction(() => window.CMDUniversalPlayer.getMedia().paused && document.getElementById('beatStatus').textContent.startsWith('Paused'));

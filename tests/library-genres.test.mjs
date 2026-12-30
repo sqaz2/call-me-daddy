@@ -23,8 +23,10 @@ test('45 newly classified recordings have an exact MP3-to-source match',()=>{
   assert.equal(entry.sourceUrl,'https://suno.com/song/'+entry.clipId);
   assert.ok(entry.genres.every(id=>t.genres.includes(id)));assert.ok(t.genreKnown);assert.ok(t.genreSourceUrl);
  }
- const unclassified=catalog.flatMap(s=>s.tracks).filter(t=>!t.genreKnown).map(t=>t.songId).sort();
- assert.deepEqual(unclassified,[]);
+ const unclassified=catalog.flatMap(s=>s.tracks).filter(t=>!t.genreKnown).map(t=>[t.songId,t.variantId]);
+ // The artist ruled out hip-hop for the soundtrack without assigning another style.
+ assert.deepEqual(unclassified,[['time-after-time','video-mix']]);
+ assert.ok(!track('time-after-time','video-mix').genres.includes('hiphop'));
  for(const [songId,styles] of [
   ['both-feet-down',['hiphop']],['roast-me-gentle',['hiphop','rock','pop']],
   ['the-roads-were-bad',['rock']],['time-after-time',['hiphop']]

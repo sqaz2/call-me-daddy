@@ -1,8 +1,11 @@
+import {playMeLink} from './playme.mjs';
 import data from './song-links-data.mjs';
 
 const musicHosts = new Set(['music.frigging.link', 'music.fricking.link']);
 
 export function handleShortLink(request, links = data) {
+  const playMe = playMeLink(request, links);
+  if (playMe) return playMe;
   const url = new URL(request.url);
   const musicHost = musicHosts.has(url.hostname);
   const songAlias = url.hostname === 'satans.loan' && /^\/music\/?$/.test(url.pathname);

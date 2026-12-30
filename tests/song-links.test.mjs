@@ -78,15 +78,15 @@ test('requested number audit keeps unique assignments and the correct destinatio
   }
 });
 
-test('share messages contain one correct short URL and preserve existing prose', async () => {
+test('messages pair the primary link with its exact PlayMe counterpart, once each', async () => {
   const links = await browser();
   const original = `${data.origin}/the-musician-police/`;
   const message = links.prepareShare({ title: 'The Musician Police', text: 'WEE-OOO! Here comes the chorus.', url: original });
-  assert.equal(message.text, 'WEE-OOO! Here comes the chorus.\nhttps://jokes.win/50');
+  assert.equal(message.text, 'WEE-OOO! Here comes the chorus.\nhttps://jokes.win/50\nhttps://playme.here/music/50');
   assert.equal(links.prepareShare(message).text, message.text);
-  assert.equal(links.prepareShare({ text: `Listen here: ${original}`, url: original }).text, 'Listen here: https://jokes.win/50');
+  assert.equal(links.prepareShare({ text: `Listen here: ${original}`, url: original }).text, 'Listen here: https://jokes.win/50\nhttps://playme.here/music/50');
   const offline = await browser([]);
-  assert.equal(offline.prepareShare({ text: 'Listen.', url: original }).text, `Listen.\n${original}`);
+  assert.equal(offline.prepareShare({ text: 'Listen.', url: original }).text, `Listen.\n${original}\nhttps://playme.here/music/50`);
 });
 
 test('every generated link has a real page and preserves its recording through the catalog player', () => {
@@ -167,7 +167,7 @@ test('DnB sharing selects /54 for the actual recording, retains sibling links an
   const original = new URL(row.target, data.origin).href;
   const message = links.prepareShare({ text: 'Listen to Where Monsters Are — DNB Folk Tale.', url: original });
   assert.equal(message.url, 'https://dnb.fyi/54');
-  assert.equal(message.text, 'Listen to Where Monsters Are — DNB Folk Tale.\nhttps://dnb.fyi/54');
+  assert.equal(message.text, 'Listen to Where Monsters Are — DNB Folk Tale.\nhttps://dnb.fyi/54\nhttps://playme.here/music/54');
   assert.equal(links.forTrack({ songId: 'satans-loan', variantId: 'main', audio: row.audio }), 'https://dnb.fyi/54');
   for (const [version, slot] of [['monster-and-maiden', 2], ['monster-and-maiden-alt', 3]]) {
     assert.equal(links.forTrack({ songId: row.songId, variantId: version }), `https://suno.fyi/54/${slot}`);
@@ -268,11 +268,18 @@ test('Time After Time defaults to the soundtrack and preserves the original remi
   assert.equal(movie.video, '/media/songs/2026/12/time-after-time/video.mp4');
   assert.equal(remix.id, 'main');
   const links = await browser();
+  assert.equal(links.forUrl(data.origin + song.experience), 'https://suno.fyi/81/2');
+  assert.equal(links.forUrl(data.origin + '/updates/release-time-after-time-video/'), 'https://suno.fyi/81/2');
+  assert.equal(links.forUrl(data.origin + '/updates/release-time-after-time/'), 'https://hiphop.bid/81');
+  assert.equal(handleShortLink(new Request('https://hiphop.bid/81/2')).headers.get('location'), data.origin + movie.shareUrl);
   for (const [variant, slot] of [[movie, '/81/2'], [remix, '/81']]) {
-    const short = 'https://hiphop.bid' + slot;
+    const short = (variant === movie ? 'https://suno.fyi' : 'https://hiphop.bid') + slot;
     assert.equal(links.forTrack({audio:variant.audio}), short);
     assert.equal(links.forUrl(data.origin + variant.shareUrl), short);
     assert.equal(handleShortLink(new Request(short)).headers.get('location'), data.origin + variant.shareUrl);
+    const playMe = 'https://playme.here/music' + slot;
+    assert.equal(links.prepareShare({url:short}).text, short + '\n' + playMe);
+    assert.equal(links.prepareShare({url:playMe}).text, short + '\n' + playMe);
   }
   const context = vm.createContext({ window:{CMD_SONGS:[song]}, location:{search:''}, URLSearchParams });
   vm.runInContext(fs.readFileSync(new URL('../catalog-cycle.js', import.meta.url),'utf8'),context);

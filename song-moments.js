@@ -14,12 +14,13 @@
   }
   async function share(track,time){
     const data=shareData(track,time);if(!data)return {status:'unavailable'};
-    // Whole-song helpers may replace URLs with short links; moments retain t.
+    const alternate=window.CMDShortLinks?.playMeForTrack?.(track);
+    const text=[data.text,data.url,alternate && alternate+'?t='+seconds(time)].filter(Boolean).join('\n');
     if(typeof navigator.share==='function'){
-      try{await navigator.share(data);return {status:'shared',url:data.url}}
+      try{await navigator.share(alternate ? {title:data.title,text} : data);return {status:'shared',url:data.url}}
       catch(error){if(error?.name==='AbortError')return {status:'cancelled',url:data.url}}
     }
-    try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(`${data.text}\n${data.url}`);return {status:'copied',url:data.url}}}catch{}
+    try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return {status:'copied',url:data.url}}}catch{}
     return {status:'copy',url:data.url};
   }
   function readRequest(search,track){

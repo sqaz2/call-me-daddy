@@ -113,3 +113,11 @@ test('choosing another song before the initial play discards the shared start ti
   assert.equal(env.element('listenMoment').hidden,true);assert.equal(env.audio.currentTime,0);
   env.setCurrent(track);env.audio.src=track.audio;env.audio.emit('loadstart');env.audio.metadata();assert.equal(env.audio.currentTime,0);
 });
+test('both URLs in a moment share cue the same second',async()=>{
+  let sent;
+  const {window,api}=environment({navigator:{share:async payload=>{sent=payload}}});
+  window.CMDShortLinks={playMeForTrack:()=> 'https://playme.here/music/81/2'};
+  await api.share(track,82.7);
+  assert.equal(sent.text.split('\n').at(-1),'https://playme.here/music/81/2?t=82');
+  assert.equal(new URL(sent.text.split('\n').at(-2)).searchParams.get('t'),'82');
+});

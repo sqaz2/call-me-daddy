@@ -205,13 +205,15 @@
     const url = model.shareUrl(track, location.origin, sharedCollection), data = { title: track ? `${track.title} — WinHamp` : `WinHamp — ${collection === 'starmuff' ? 'StarMuff playlist' : 'MusicSubject × Call Me Daddy'}`, text: track ? `Give ${track.title} a listen in WinHamp.` : collection === 'starmuff' ? 'The original StarMuff game soundtrack. Press play.' : 'Old-school player. New music.', url };
     const copy=track&&window.CMDShortLinks?.rowForTrack(track)?.share;
     if(copy){data.title=copy.title;data.text=copy.text;}
+    const alternate=track && window.CMDShortLinks?.playMeForTrack?.(track);
+    const post=[data.text,url,alternate].filter(Boolean).join('\n');
     try {
-      if (navigator.share) { await navigator.share(data); return; }
-      await navigator.clipboard.writeText([data.text,url].filter(Boolean).join('\n')); announce('Post copied. Pass it around.');
+      if (navigator.share) { await navigator.share(alternate ? {title:data.title,text:post} : data); return; }
+      await navigator.clipboard.writeText(post); announce('Post copied. Pass it around.');
     } catch (error) {
       if (error.name === 'AbortError') return;
       // Keep a copyable link available on browsers without clipboard permission.
-      const field = $('search'); field.value = url; field.focus(); field.select(); announce('Select and copy the link in the search box.');
+      const field = $('search'); field.value = alternate ? url+' '+alternate : url; field.focus(); field.select(); announce('Copy the selected text from the search box.');
     }
   }
   $('play').addEventListener('click', toggle); $('artwork').addEventListener('click', toggle);

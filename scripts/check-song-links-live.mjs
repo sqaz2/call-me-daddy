@@ -39,3 +39,23 @@ for (const path of ['/music/?song=survival-mode&version=suno-v6-remix&share=1', 
   catch (error) { failures.push(error.message); }
 }
 if (failures.length) { failures.forEach(error => console.error(error)); process.exitCode = 1; }
+if (configured.has('playme.here')) {
+  const sample = data.rows.find(r => r.songId === 'time-after-time' && r.version === 'video-mix');
+  const name = '/'+sample.number+'/'+sample.slot;
+  const checks = [
+    ['playme.here/', 'https://movies.loan/'],
+    ['playme.here/music'+name, data.origin+sample.target],
+    ['music.playme.here'+name, data.origin+sample.target],
+    ['movies.playme.here/', 'https://movies.loan/'],
+    ['playme.here/movies/the-big-lebowski-1998','https://movies.loan/movie/the-big-lebowski-1998/'],
+    ['playme.here/shows/gimme-a-minute/the-other-a','https://movies.loan/gimme-a-minute/the-other-a/']
+  ];
+  for (const [path,target] of checks) {
+    try {
+      const response = await get('https://'+path);
+      assert.equal(response.status,302);
+      assert.equal(response.headers.get('location'),target);
+      console.log('PASS https://'+path+' to '+target);
+    } catch (error) { console.error(path,error.message); process.exitCode=1; }
+  }
+}

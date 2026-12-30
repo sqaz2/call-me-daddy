@@ -71,6 +71,12 @@ export function allocate(catalog, previous = { schemaVersion: 1, songs: [] }) {
 
 export function buildLinks(catalog, registry) {
   const copies = loadShareCopy(catalog);
+  // The Latest feed and its static announcements can have separate paths for
+  // two cuts of the same song. Attribute each one to its own recording.
+  const feed = { window: {} };
+  vm.runInNewContext(read('data/briefing.js'), feed);
+  const updates = feed.window.CMD_BRIEFING.entries.filter(entry =>
+    entry.songId && entry.variantId && entry.sharePath?.startsWith('/updates/'));
   const rows = [];
   for (const saved of registry.songs) {
     const song = catalog.find(item => item.id === canonicalRecording(saved.songId).songId);
@@ -97,11 +103,15 @@ export function buildLinks(catalog, registry) {
         target.searchParams.set('share', '1');
       }
       const aliases = [song.experience, song.shareUrl, `/updates/release-${song.id}/`].filter(Boolean);
+      const announcements = updates.filter(entry => entry.songId === song.id && entry.variantId === id).map(entry => entry.sharePath);
+      for (const route of announcements) if (!aliases.includes(route)) aliases.push(route);
       const copy = shareCopyFor(copies, song, variant);
       rows.push({ number: saved.number, slot: index + 1, songId: song.id, version: id,
         title: song.title, label: variant.label || '', genre: genreFor(song, variant), shareCategory: shareCategoryFor(song, variant),
         share: { ...copy, title: shareTitle(copy, song, variant) },
         ...(song.albumMode === 'random' ? { album: true } : {}),
+        ...(song.openerPolicy?.defaultVersion === id ? { opener: true } : {}),
+        ...(announcements.length && available.length > 1 ? { announcements } : {}),
         audio: variant.audio || '', aliases, target: target.pathname + target.search + target.hash });
     }
   }

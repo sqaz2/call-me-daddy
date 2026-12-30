@@ -21,11 +21,14 @@ test('every recording shares its reviewed hook from either its long or numbered 
   assert.deepEqual([...new Set(data.rows.map(row=>row.songId))].sort(), [...new Set(loadCatalog().map(song=>song.id))].sort());
   for (const row of data.rows) {
     const short = links.forTrack({songId:row.songId,variantId:row.version});
-    for (const url of [new URL(row.target,data.origin).href,short]) {
+    const playMe = `https://playme.here/music/${row.number}${row.slot===1?'':'/'+row.slot}`;
+    for (const url of [new URL(row.target,data.origin).href,short,playMe,...(row.announcements||[])]) {
       const post = links.prepareShare(links.editorialShare({title:'Music',text:'Listen to this song.',url}));
-      assert.equal(post.text,row.share.text+'\n'+short,`${row.songId}/${row.version}`);
+      assert.equal(post.text,[row.share.text,short,playMe].join('\n'),`${row.songId}/${row.version}`);
+      assert.equal(post.url,short);
+      assert.equal(post.playMeUrl,playMe);
       assert.equal(post.title,row.share.title);
-      assert.equal((post.text.match(/https?:\/\//g)||[]).length,1);
+      assert.equal((post.text.match(/https?:\/\//g)||[]).length,2);
       assert.doesNotMatch(post.text,/^Listen to /);
       assert.equal(links.prepareShare(links.editorialShare(post)).text,post.text);
     }
@@ -36,6 +39,7 @@ test('actual source wins over stale title and URL; unregistered audiobook never 
   const links=await runtime(),row=data.rows.find(row=>row.songId==='the-games-she-hates'&&row.version==='end-this-cycle');
   const post=links.editorialShare({text:'Wrong',url:data.origin+'/her-story/'},{songId:'her-story',variantId:'main',audio:row.audio});
   assert.equal(post.text,row.share.text);assert.match(post.text,/Two sets of lyrics/);
+  assert.equal(links.prepareShare(post).playMeUrl,`https://playme.here/music/${row.number}${row.slot===1?'':'/'+row.slot}`);
   const book={text:'Her Story — Audiobook',url:data.origin+'/her-story/?version=audiobook#audiobook'};
   assert.equal(links.editorialShare(book,{songId:'her-story',variantId:'audiobook',audio:'/media/songs/2026/10/her-story/audiobook.m4a'}).text,book.text);
   assert.equal(links.forUrl(book.url),book.url);
@@ -50,6 +54,9 @@ test('moments, player routes, stations and custom authored posts retain their in
   }
   const input={text:'My own caption.',url:data.origin+'/her-story/',preserveShareText:true};
   assert.equal(links.editorialShare(input).text,input.text);
+  for (const url of ['https://playme.here/','https://playme.here/movies/81/2','https://playme.here/music/81/999','https://playme.here/music/81/02','https://playme.here.evil.test/music/81/2',data.origin+'/reading/']) {
+    assert.equal(links.prepareShare({url,text:'Note'}).text,'Note\n'+url);
+  }
 });
 
 test('approved drafts are preserved and This Is My Story opens its exact story version',()=>{

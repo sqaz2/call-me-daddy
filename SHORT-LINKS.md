@@ -104,3 +104,18 @@ Reload the page after activating the service to start using short URLs.
 node scripts/sync-releases.mjs --check
 node --test tests/song-links.test.mjs tests/playback-sync.test.js
 ```
+
+## PlayMe links
+
+The Call Me Daddy Worker also serves playme.here, music.playme.here and
+movies.playme.here. Each song share message pairs its existing recording
+link with https://playme.here/music/NUMBER or /music/NUMBER/SLOT.
+Both resolve against the same permanent catalog. The music subdomain
+also accepts /NUMBER/SLOT. Single-link copy actions remain separate.
+
+The bare domain opens Movies Loan. /movies/ID opens /movie/ID/ there.
+Use /shows/gimme-a-minute/SLUG for an episode page and /shows/SERIES/ID
+for a catalog series with a #watch/ID player. These are title pages.
+No playback credentials, personal lists, tracking queries or source media
+URLs are accepted by the redirect service. Update the routes together
+with playMeUrl in Movies Loan's platform.js if a new media type is added.

@@ -20,7 +20,7 @@ window.CMD_SONGS = [
     "kind": "2 versions",
     "shareToExperience": true,
     "shareCategory": "music",
-    "shareGenre": "hiphop",
+    "shareGenre": "other",
     "variants": [
       {
         "id": "video-mix",
@@ -32,7 +32,8 @@ window.CMD_SONGS = [
         "date": "2026-12-29",
         "experience": "/time-after-time/?version=video-mix",
         "shareUrl": "/time-after-time/?version=video-mix",
-        "genre": "Hip-hop",
+        "genre": "Music",
+        "shareGenre": "other",
         "duration": 171.625,
         "productionNote": "The full soundtrack from the Christmas music video.",
         "analysis": {
@@ -58,6 +59,7 @@ window.CMD_SONGS = [
         "date": "2026-12-03",
         "experience": "/time-after-time/?version=main",
         "shareUrl": "/time-after-time/?version=main",
+        "shareGenre": "hiphop",
         "genre": "Hip-hop",
         "duration": 158.832,
         "analysis": {

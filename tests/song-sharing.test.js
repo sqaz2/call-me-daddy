@@ -9,7 +9,8 @@ const origin=registry.origin;
 const data={title:'Keep Moving — Trap Mix',text:'Listen to Keep Moving — Trap Mix.',url:`${origin}/updates/release-keep-moving/?version=trap-mix`};
 const expected=`https://${registry.domains.other}/27/2`;
 const editorial=registry.rows.find(row=>row.songId==='keep-moving'&&row.version==='trap-mix').share;
-const expectedPost=editorial.text+'\n'+expected;
+const playMe='https://playme.here/music/27/2';
+const expectedPost=[editorial.text,expected,playMe].join('\n');
 
 // Minimal DOM for exercising asynchronous failures and visible recovery UI.
 class Element{
@@ -71,7 +72,7 @@ test('Facebook and Messenger copy the exact version on a tap without opening nat
   });
 });
 
-test('ordinary native sharing keeps one exact URL and cancellation never copies',async()=>{
+test('ordinary native sharing keeps both exact URLs and cancellation never copies',async()=>{
   const sent=[],copies=[];const env=await environment({navigator:{userAgent:'Chrome Mobile Safari',share:async value=>sent.push(value),clipboard:{writeText:async value=>copies.push(value)}}});
   const result=env.api.nativeShare(data);assert.equal(sent.length,1);assert.equal(await result,true);
   assert.equal(sent[0].text,expectedPost);assert.equal(sent[0].title,editorial.title);assert.equal(copies.length,0);assert.equal(env.dialog(),null);
@@ -125,6 +126,8 @@ test('unavailable short domains preserve exact song and version in a working ful
   const env=await environment({ready:false});
   await env.api.shareTrack({songId:'keep-moving',variantId:'trap-mix',title:'Keep Moving',experience:'/updates/release-keep-moving/'},{copyOnly:true});
   assert.equal(env.field().value,new URL(registry.rows.find(row=>row.songId==='keep-moving'&&row.version==='trap-mix').target,origin).href);
+  assert.equal(env.dialog().querySelector('.cmd-share-playme').value,playMe);
+  assert.equal(env.post().value,[editorial.text,env.field().value,playMe].join('\n'));
 });
 
 test('Facebook compact and full-page share controls offer copying without popup loops',async()=>{
@@ -144,8 +147,31 @@ test('post fallback lets someone copy just the link or select the full post',asy
   await env.api.nativeShare(data);
   await env.dialog().querySelector('.cmd-share-copy').emit('click');
   assert.deepEqual(copies,[expectedPost,expected]);
+  assert.equal(env.dialog().querySelector('.cmd-share-playme').value,playMe);
+  await env.dialog().querySelector('.cmd-share-copy-playme').emit('click');
+  assert.equal(copies.at(-1),playMe);
   await env.dialog().querySelector('.cmd-share-copy-post').emit('click');
   assert.equal(copies.at(-1),expectedPost);
+});
+
+test('social message composers include each route once and non-song links have no PlayMe control',async()=>{
+  const env=await environment();
+  const full=env.document.createElement('div');full.dataset={shareUrl:data.url};
+  env.api.mount(full);
+  let popup;
+  env.window.open=value=>{popup=new URL(value)};
+  for(const name of ['x','whatsapp','bluesky','telegram']){
+    const target=full.querySelectorAll('button').find(b=>b.dataset.network===name);
+    await full.emit('click',{target});
+    const message=[popup.searchParams.get('url'),popup.searchParams.get('text')].filter(Boolean).join('\n');
+    for(const url of [expected,playMe])assert.equal(message.split(url).length,2);
+  }
+  await full.emit('click',{target:full.querySelectorAll('button').find(b=>b.dataset.action==='post')});
+  assert.equal(env.post().value,expectedPost);
+  const article={text:'Article',url:origin+'/reading/'};
+  await env.api.copyPost(article);
+  assert.equal(env.dialog().querySelector('.cmd-share-playme'),null);
+  assert.equal(env.post().value,article.text+'\n'+article.url);
 });
 
 test('ordinary share from a retained iframe copies the editorial post in the visible owner',async()=>{
