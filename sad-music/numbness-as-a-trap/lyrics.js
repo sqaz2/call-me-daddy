@@ -11,7 +11,7 @@
   }
   const recordings = song.variants.map(v => ({...v, src: new URL(v.audio, location.href).href}));
   const local = el('releaseAudio');
-  let index = {}, version, cues = [], buttons = [], current = -1, following = true, timer;
+  let index = {}, version, cues = [], sections = [], buttons = [], current = -1, following = true, timer;
   const resetCopy = api.bindCopy(copy, () => cues, el('copyStatus'), el('copyField'));
   function player() {
     try { return window.top.CMDUniversalPlayer || window.CMDUniversalPlayer; }
@@ -27,6 +27,39 @@
     const active = recordings.find(v => v.src === media.src);
     const choice = document.querySelector('[data-cut][aria-pressed="true"]')?.dataset.cut;
     return {media: active ? media : null, cut: active || recordings.find(v => v.id === choice) || recordings[0]};
+  }
+  const videos = {
+    lyra: ['lyra-lyrics.mp4', 'Lyra'],
+    'barbershop-wobble-edit': ['wobble-lyrics.mp4', 'Barbershop-Wobble-Edit'],
+    'may-2026-remix': ['lyrics.mp4', 'May-2026-Remix']
+  };
+  function showVideo(cut) {
+    const link = el('lyricVideo'), video = videos[cut.id];
+    link.hidden = !video;
+    if (!video) {
+      link.removeAttribute('href');
+      link.removeAttribute('download');
+      return;
+    }
+    link.href = new URL(video[0], cut.src).href;
+    link.download = 'Numbness-as-a-Trap-' + video[1] + '-Lyrics.mp4';
+    link.querySelector('small').textContent = cut.label + ' · MP4';
+  }
+  // Vocal pickups, repeats and instrumental pauses vary by recording.
+  // Mark the sections at their first words so an extra cue cannot shift them.
+  function sectionLabels(rows) {
+    const starts = [
+      [/^my mind won/i, 'Verse 1'], [/^i don.t want to feel nothing/i, 'Pre-chorus'],
+      [/^ketamine,? take me/i, 'Chorus'], [/^everyone thinks/i, 'Verse 2'],
+      [/^if i.m honest/i, 'Bridge'], [/^ketamine,? i don.t want your mercy/i, 'Final chorus']
+    ];
+    let section = '';
+    const last = rows.findLastIndex(([, line]) => line);
+    return rows.map(([, line], i) => {
+      if (!line) return i > last ? 'Outro' : section ? 'Break' : 'Intro';
+      section = starts.find(([pattern]) => pattern.test(line))?.[1] || section || 'Vocal';
+      return section;
+    });
   }
   function center(instant = false) {
     const row = buttons[current];
@@ -57,10 +90,12 @@
   function show(cut) {
     resetCopy();
     version = cut.id;
+    showVideo(cut);
     const sheet = index[new URL(cut.src).pathname];
-    // Never apply another mix's timings. All three cuts share the written song.
+    // Never apply another mix's timings.
     const words = window.CMDSongLyrics?.lyrics(id) || '';
     cues = sheet?.version === cut.id && sheet.cues || api.plainLyrics(words.split('\n')).split('\n').filter(Boolean).map(line => [null, line]);
+    sections = sectionLabels(cues);
     copy.disabled = !cues.length;
     follow.disabled = sheet?.version !== cut.id || !sheet.cues;
     el('stage').hidden = follow.disabled;
@@ -82,8 +117,6 @@
     });
     setFollow(!follow.disabled);
   }
-  const sections = [[-1,'Intro'],[0,'Verse 1'],[4,'Pre-chorus'],[8,'Chorus'],[16,'Break'],
-    [17,'Verse 2'],[21,'Pre-chorus'],[25,'Chorus'],[33,'Break'],[34,'Bridge'],[42,'Final chorus'],[50,'Outro']];
   function stamp(t) {
     const tenths = Math.round(t * 10);
     return Math.floor(tenths / 600) + ':' + String(Math.floor(tenths / 10) % 60).padStart(2,'0') + '.' + tenths % 10;
@@ -99,12 +132,12 @@
     if (!line) {
       const delay = Math.max(0, (upcoming?.[0] ?? cut.duration) - time).toFixed(1);
       el('lead').textContent = !isPlaying ? 'Numbness as a Trap' :
-        !upcoming ? 'Outro · ' + delay + ' s' : (i < 0 ? 'Vocal starts in ' : 'Vocal returns in ') + delay + ' s';
+        !upcoming ? 'Outro · ' + delay + ' s' : (i < 0 || sections[i] === 'Intro' ? 'Vocal starts in ' : 'Vocal returns in ') + delay + ' s';
     }
     if (!changed && i === current) return;
     el('stage').classList.toggle('rest', !line);
     el('part').textContent = line ? 'Lead' : upcoming ? 'Rest' : 'End';
-    el('section').textContent = sections.findLast(([start]) => i >= start)[1];
+    el('section').textContent = sections[i] || 'Intro';
     if (line) el('lead').textContent = line;
     el('nextTime').textContent = upcoming ? 'Next   ' + stamp(upcoming[0]) : 'Call Me Daddy';
     el('nextLine').textContent = upcoming ? upcoming[1] : 'Numbness as a Trap';
@@ -136,7 +169,8 @@
     // The persistent site browser may keep the playing element in another frame.
     timer = setInterval(update, 125);
   }
-  fetch('/data/player-lyrics.json?v=20261231-copy', {cache:'no-cache'})
+  showVideo(selected().cut);
+  fetch('/data/player-lyrics.json?v=20261231-lyra4', {cache:'no-cache'})
     .then(response => response.ok ? response.json() : {}).catch(() => ({})).then(data => {
       index = data;
       for (const evt of ['play', 'seeking', 'loadedmetadata', 'ended']) local.addEventListener(evt, update);

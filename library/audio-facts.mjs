@@ -197,6 +197,13 @@ export const AUDIO_FACTS = {
     "channels": 2,
     "bytes": 5251268
   },
+  "/media/collections/sad-music/2026/numbness-as-a-trap/lyra.mp3": {
+    "seconds": 223.22,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 8930106
+  },
   "/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3": {
     "seconds": 230.28,
     "format": "MP3",

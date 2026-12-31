@@ -7,15 +7,45 @@ window.CMD_SONGS = [
     "year": 2026,
     "project": "When Things Got Heavy",
     "description": "A ketamine song about numbness feeling like relief while becoming its own trap.",
-    "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3",
+    "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/lyra.mp3",
     "cover": "/media/collections/sad-music/2026/numbness-as-a-trap/cover.jpg",
     "experience": "/sad-music/numbness-as-a-trap/",
     "shareToExperience": true,
     "aliases": [
       "Ketamine"
     ],
-    "kind": "3 versions",
+    "kind": "4 versions",
     "variants": [
+      {
+        "id": "lyra",
+        "label": "Lyra voice-clone remix",
+        "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/lyra.mp3",
+        "duration": 223.2,
+        "lyricCues": "content/sources/numbness-as-a-trap-lyra-cues.json",
+        "date": "2026-12-31",
+        "shareUrl": "/sad-music/numbness-as-a-trap/?version=lyra",
+        "analysis": {
+          "bpmEstimate": 90,
+          "tempoStatus": "estimated",
+          "keyEstimate": "G-flat major",
+          "keyStatus": "provisional",
+          "analyzedAt": "2026-12-31",
+          "sourceSha256": "838be74b5006f3b6b766ab1254ce931273b2fab56dd9dd33ee67c512da731d30",
+          "sourceBytes": 8930106,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "90.0",
+          "tempoAlternatives": [
+            45,
+            180
+          ],
+          "tempoNote": "Primary tracker: 90.0 BPM; onset estimate: 89.1 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 45.0, 180.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: G-flat major. 4/4 profile/method votes support G-flat major; 1/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review.",
+          "integratedLufs": -15.9,
+          "loudnessRangeLu": 6.2
+        },
+        "genre": "Electronic hip-hop",
+        "lyricText": "My mind won’t stop rehearsing every worst-case line\nI swallow down my own words just to buy a little time\nI’m tired of being brave in ways nobody gets to see\nTired of carrying the weight like it’s all on me\nI don’t want to feel nothing\nI just want it to hurt less\nI keep reaching for a button\nThat I know I’ll regret\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nEveryone thinks I’m steady, but I’m splitting at the seams\nI’m smiling on the surface while I’m bargaining with sleep\nI don’t want to be a problem, don’t want to be a scene\nSo I pick the quiet exit when the noise gets mean\nI don’t want to feel nothing\nBut I’m scared of all I feel\nSo I trade off my breathing\nFor something that seems real\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nIf I’m honest, I’m scared of the damage\nScared of the “one more time” turning into a habit\nScared I’ll forget how to face it\nSo I’m asking for help in the plainest language\nHold me to earth when I start to drift\nSay my name like a rope, like a grip\nI want a life I can actually live\nNot just escape in\nKetamine, I don’t want your mercy\nI don’t want my peace to be purchased\nI want morning without bargaining\nI want my body back, I want my heart in it\nKetamine, you were quiet, you were quick\nBut the silence has teeth and it makes me sick\nSo I’m choosing the hard thing: staying awake\nI’m choosing the hard thing: letting it break"
+      },
       {
         "id": "barbershop-wobble-edit",
         "label": "Barbershop Wobble Edit",
@@ -48,11 +78,12 @@ window.CMD_SONGS = [
       }
     ],
     "date": "2026-05",
-    "shareUrl": "/sad-music/numbness-as-a-trap/?version=barbershop-wobble-edit",
+    "shareUrl": "/sad-music/numbness-as-a-trap/?version=lyra",
     "openerPolicy": {
       "mode": "editorial",
-      "defaultVersion": "barbershop-wobble-edit",
+      "defaultVersion": "lyra",
       "eligibleVersions": [
+        "lyra",
         "barbershop-wobble-edit",
         "may-2026-remix",
         "lofi-warehouse-echo"
@@ -2739,7 +2770,8 @@ window.CMDReleaseIndex = (songs, entries = []) => {
 if (typeof location !== 'undefined' && location.origin === 'https://appassets.androidplatform.net') {
   window.CMD_BRIEFING = {entries: [
   // RELEASE-MANIFEST:ANDROID:START
-  {"songId":"numbness-as-a-trap","published":"2026-12-31T09:18:34-07:00","variantId":"barbershop-wobble-edit","featured":true,"type":"New lyric video"},
+  {"songId":"numbness-as-a-trap","published":"2026-12-31T09:27:16-07:00","variantId":"lyra","featured":true,"type":"New version"},
+  {"songId":"numbness-as-a-trap","published":"2026-12-31T09:18:34-07:00","variantId":"barbershop-wobble-edit","featured":false,"type":"New lyric video"},
   {"songId":"numbness-as-a-trap","published":"2026-12-31T07:32:55-07:00","variantId":"may-2026-remix","featured":false,"type":"New lyric video"},
   {"songId":"back-to-your-name","published":"2026-12-31T07:27:23-07:00","variantId":"lyra","featured":true,"type":"New version"},
   {"songId":"is-it-real-x-check-your-bag","published":"2026-12-30T21:06:00-06:00","variantId":"full-mix","featured":true,"type":"New mix"},

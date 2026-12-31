@@ -55,7 +55,7 @@ test('December 31 story and remix promote the exact recordings, not the other ve
   const opts = { songs, entries, now: Date.parse('2026-12-31T23:59:59Z'), since: Date.parse('2026-12-31T14:00:00Z') };
   const links = JSON.parse(fs.readFileSync(path.join(root, 'data/song-links.json'))).rows;
   const tracks = e.build(opts).tracks;
-  const cuts = [['numbness-as-a-trap', 'barbershop-wobble-edit', 34, 3], ['back-to-your-name', 'lyra', 84, 2]];
+  const cuts = [['numbness-as-a-trap', 'lyra', 34, 4], ['back-to-your-name', 'lyra', 84, 2]];
   for (const [songId, variantId, number, slot] of cuts) {
     const link = links.find(r => r.number === number && r.slot === slot);
     const news = entries.find(r => r.songId === songId && r.variantId === variantId && r.published.startsWith('2026-12-31'));

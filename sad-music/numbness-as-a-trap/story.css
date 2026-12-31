@@ -20,10 +20,10 @@
 .record-actions{gap:18px;flex-wrap:wrap;font-size:14px}
 .record-actions>a,.more a,.sources a{display:flex;align-items:center;min-height:44px}
 .numbness .share-btn,.lyric-tools button{font-size:14px;color:var(--paper);background:transparent;border:1px solid var(--line);border-radius:30px;cursor:pointer;min-height:44px;padding:8px 16px}
-.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:32px 0 8px}
-.cuts button{min-height:54px;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;font-size:15px;background:#211417;color:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 16px}
+.cuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:32px 0 8px}
+.cuts button{min-height:54px;cursor:pointer;display:flex;align-items:center;gap:8px;text-align:left;font-size:15px;background:#211417;color:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .cuts button[aria-pressed=true],.cuts button:hover,.lyric-tools button:hover,.numbness .share-btn:hover{border-color:var(--accent);background:#401c20}
-.cuts .cut-icon{margin:0;width:14px}
+.cuts .cut-icon{margin:0;width:14px;flex:none}
 .cuts time{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .numbness .release-status{min-height:1.5em}
 .reading{display:grid;grid-template-columns:1.15fr 1fr;gap:8%;border-top:1px solid var(--line);padding:40px 0 48px;margin-top:24px}
@@ -52,6 +52,7 @@
 .more a:last-child{text-align:right}
 .sources{border:0;gap:14px;justify-content:flex-start;flex-wrap:wrap;font-size:12px}
 .sources a{color:var(--muted)}
+@media(max-width:1100px){.cuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:910px){
  .record{gap:28px}.record-head{gap:18px}.intro p{font-size:23px}.record-actions{gap:6px 14px}
  .numbness .release-shell{width:calc(100% - 40px);padding-top:26px}.cuts button{font-size:13px;padding:9px;gap:5px}.reading{gap:5%}
@@ -65,12 +66,13 @@
  .now{font-size:12px;margin-top:9px}
  .intro{max-width:100%;margin:22px 0 12px}.intro p{margin-bottom:12px;text-wrap:pretty}
  .record-actions{gap:14px;font-size:13px}#releaseShare{margin-left:auto}
- .cuts{grid-template-columns:1fr;margin-top:18px;gap:5px}
+ .cuts{margin-top:18px;gap:5px}
  .cuts button{min-height:46px;font-size:14px;gap:9px;padding:8px 12px}
  .reading{margin-top:18px;padding-top:24px}#story{margin-top:38px;border-top:1px solid var(--line);padding-top:26px}
  .lyric-tools h2{font-size:29px}.lyric-tools button,.numbness .share-btn{font-size:13px;padding:8px 13px}.lyric-tools{gap:6px}
  #sheet{max-height:min(44svh,385px)}.more,.sources{font-size:12px}
 }
+@media(max-width:560px){.cuts{grid-template-columns:1fr}}
 @media(max-width:370px){
  .numbness .nav .brand-parent,.numbness .nav .brand-slash{display:none}
  .record-head{gap:10px}.record-actions{gap:9px;font-size:12px}
@@ -88,6 +90,7 @@
 
 #story .eyebrow{font:700 13px/1.35 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:15px}
 .video-link{display:inline-flex;flex-direction:column;align-items:start;gap:3px;border:1px solid var(--line);border-radius:10px;font-weight:700;padding:12px 18px}
+.video-link[hidden]{display:none}
 .video-link:hover{border-color:var(--accent)}
 .video-link small{font-size:13px;color:var(--muted);font-weight:400}
 #stage{background:linear-gradient(128deg,#162132,#0b1220 72%);color:#f6faff;padding:16px 18px;border-radius:10px;margin:15px 0;--signal:#e1ff63}

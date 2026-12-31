@@ -73,8 +73,11 @@ test('the published lyric index keeps timestamps, breaks and separate recordings
  assert.ok(rows.find(s=>s.song==='pull-me-like-that').lines[0].startsWith('Streetlight'));
  assert.ok(!rows.some(s=>s.song==='cut-from-the-same-fabric-instrumental'));
  const numbness=rows.filter(s=>s.song==='numbness-as-a-trap');
- assert.equal(numbness.length,3);
- assert.equal(new Set(numbness.map(s=>s.cues[0][0]+':'+s.cues.at(-1)[0])).size,3);
+ assert.equal(numbness.length,4);
+ const lyra=numbness.find(r=>r.version==='lyra');
+ assert.ok(lyra.cues[0][0]>20 && lyra.cues[0][0]<22);
+ assert.equal(lyra.cues.at(-1)[0],205.56);
+ assert.equal(new Set(numbness.map(s=>s.cues[0][0]+':'+s.cues.at(-1)[0])).size,4);
  for(const row of numbness){
   const words=row.cues.map(([,text])=>text).filter(Boolean);
   assert.equal(words.length,48);

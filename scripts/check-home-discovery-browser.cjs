@@ -29,8 +29,24 @@ const data = require('../data/song-links.json');
     }
     await input.fill('Lyra');
     assert.equal(await page.locator('[data-home-song="back-to-your-name"] .home-song-open').getAttribute('href'), '/back-to-your-name/?version=lyra');
-    await input.fill('Barbershop Wobble Edit');
-    assert.equal(await page.locator('[data-home-song="numbness-as-a-trap"] .home-song-open').getAttribute('href'), '/sad-music/numbness-as-a-trap/?version=barbershop-wobble-edit');
+    assert.equal(await page.locator('[data-home-song="numbness-as-a-trap"] .home-song-open').getAttribute('href'), '/sad-music/numbness-as-a-trap/?version=lyra');
+    // A title search opens the unversioned page. Its first play must be the same mix.
+    for (const [title, id, file] of [
+      ['Numbness as a Trap','numbness-as-a-trap','/numbness-as-a-trap/lyra.mp3'],
+      ['Back to Your Name','back-to-your-name','/back-to-your-name/Back-to-Your-Name-Lyra.mp3']
+    ]) {
+      await input.fill(title);
+      const href=await page.locator('[data-home-song="'+id+'"] .home-song-open').getAttribute('href');
+      const songPage=await context.newPage();
+      await songPage.goto(new URL(href,page.url()).href);
+      assert.equal(await songPage.locator('[data-cut][aria-pressed="true"]').getAttribute('data-cut'), 'lyra');
+      await songPage.locator('#releasePlay').click();
+      await songPage.waitForFunction(file => {
+        const media=window.CMDUniversalPlayer?.getMedia();
+        return media && !media.paused && media.currentTime>0 && media.src.endsWith(file);
+      },file);
+      await songPage.close();
+    }
     await input.fill('');
     fs.mkdirSync('/tmp/replay-qa', { recursive: true });
     await page.screenshot({ path: '/tmp/replay-qa/home-mobile.png', fullPage: true });

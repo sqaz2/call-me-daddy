@@ -693,11 +693,16 @@
     "numbness-as-a-trap": {
       "headline": "I want a life I don’t have to escape from.",
       "text": "“I’m tired of being brave in ways nobody gets to see.”\n\nI wrote Numbness as a Trap because I want a life I don’t have to escape from. And I’m still fucking here. ❤️‍🔥\n\nPlay the song and follow the lyrics.",
-      "description": "“I’m tired of being brave in ways nobody gets to see.” The story and three recordings of Numbness as a Trap by MusicSubject × Call Me Daddy.",
+      "description": "“I’m tired of being brave in ways nobody gets to see.” The story and four recordings of Numbness as a Trap by MusicSubject × Call Me Daddy.",
       "sources": [
         "data/song-lyrics.js",
         "sad-music/numbness-as-a-trap/index.html"
-      ]
+      ],
+      "variants": {
+        "lyra": {
+          "description": "“I’m tired of being brave in ways nobody gets to see.” Hear the Lyra voice-clone remix, follow the lyrics and read the story behind Numbness as a Trap."
+        }
+      }
     },
     "never-come-back-down": {
       "headline": "The sunset is bright. The feeling inside doesn’t match.",

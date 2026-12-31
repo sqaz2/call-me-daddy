@@ -284,7 +284,7 @@
       if(nodes.options.open&&!nodes.options.contains(event.target))nodes.options.open=false;
     },true);
     if(q('.cmd-show-lyrics')&&!parentPlayer()){
-      loadFeature('CMDPlayerLyrics','/player-lyrics.js?v=20261231-copy').then(feature=>{
+      loadFeature('CMDPlayerLyrics','/player-lyrics.js?v=20261231-lyra4').then(feature=>{
         if(!feature)return;
         lyricDisplay=feature.mount(root,seconds=>{
           if(!active)return;

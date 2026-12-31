@@ -140,7 +140,7 @@
     for(const event of ['wheel','touchstart','pointerdown','keydown'])
       lines.addEventListener(event,()=>{manualUntil=Date.now()+4500},{passive:true});
 
-    fetch('/data/player-lyrics.json?v=20261231-copy',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(data=>{
+    fetch('/data/player-lyrics.json?v=20261231-lyra4',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(data=>{
       index=data;window.CMDUniversalPlayer?.refresh();
     }).catch(()=>{toggle.title='Lyrics unavailable offline'});
     function update(track,seconds,length,finished){
