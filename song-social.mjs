@@ -1,6 +1,6 @@
 // Shared by the Worker and the browser: a URL must describe one recording.
 export const ORIGIN = 'https://callmedaddy.musicsubject.com';
-export const SOCIAL_VERSION = '20261019-story-share-1';
+export const SOCIAL_VERSION = '20261231-recording-duration-1';
 const own = (object, key) => Object.prototype.hasOwnProperty.call(object || {}, key);
 export function routePath(value) {
   const path = new URL(value, ORIGIN).pathname.replace(/\/index\.html$/i, '/');
@@ -74,6 +74,7 @@ export function rewriteHead(html, record, { client = true } = {}) {
       if (/^<title\b/i.test(tag)) return '';
       if (/^<meta\b/i.test(tag)) {
         const a = attributes(tag), key = (a.property || a.name || '').toLowerCase();
+        if (key === 'music:duration' && record.songId) return '';
         if (key === 'description' || key === 'cmd:social-version' || /^(og:|twitter:)/.test(key)) return '';
       }
       if (/^<link\b/i.test(tag)) {
@@ -85,6 +86,7 @@ export function rewriteHead(html, record, { client = true } = {}) {
     const meta = (key, value, attr = 'property') => `<meta ${attr}="${key}" content="${escapeHTML(value)}">`;
     let social = `<title>${escapeHTML(record.title)}</title>`;
     social += meta('description', record.description, 'name') + meta('og:type', record.type || 'music.song');
+    if (record.type === 'music.song' && record.duration > 0) social += meta('music:duration', record.duration);
     social += meta('og:site_name', 'MusicSubject × Call Me Daddy') + meta('og:title', record.title);
     social += meta('og:description', record.description) + meta('og:url', record.canonical);
     social += meta('og:image', image) + meta('og:image:secure_url', image);

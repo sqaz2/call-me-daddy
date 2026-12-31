@@ -15,6 +15,14 @@ if (window === window.top && !window.CMDSongFavicon) {
       const image = record?.image || original;
       if (record) {
         document.title = record.title;
+        const duration = document.querySelector('meta[property="music:duration"]');
+        if (record.type === 'music.song' && record.duration > 0) {
+          const tag = duration || document.head.appendChild(document.createElement('meta'));
+          tag.setAttribute('property', 'music:duration');
+          tag.content = String(record.duration);
+        } else {
+          duration?.remove();
+        }
         for (const [key, value] of Object.entries({ 'og:title': record.title, 'og:description': record.description, 'og:url': record.canonical, 'og:image': record.image, 'twitter:title': record.title, 'twitter:image': record.image })) {
           const attribute = key.startsWith('twitter:') ? 'name' : 'property';
           let tag = document.querySelector(`meta[${attribute}="${key}"]`);

@@ -946,6 +946,13 @@ export const AUDIO_FACTS = {
     "channels": 2,
     "bytes": 8141158
   },
+  "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name-Lyra.mp3": {
+    "seconds": 209.64,
+    "format": "MP3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bytes": 4878437
+  },
   "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3": {
     "seconds": 223.22,
     "format": "MP3",

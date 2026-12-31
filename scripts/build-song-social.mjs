@@ -3,6 +3,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { loadCatalog } from './sync-song-links.mjs';
+import { AUDIO_FACTS } from '../library/audio-facts.mjs';
 import { loadShareCopy, shareCopyFor, shareTitle } from './song-share-copy.mjs';
 import { ORIGIN, imageURL, readHead, routePath, attributes } from '../song-social.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -71,7 +72,10 @@ export function buildSongSocial({ catalog = loadCatalog(), copies = loadShareCop
       const suffix = label && !/^(main(?: version)?|song|original)$/i.test(label) && !song.title.toLowerCase().includes(label.toLowerCase()) ? ` — ${label}` : '';
       const copy = shareCopyFor(copies, song, variant);
       const title = shareTitle(copy, song, variant);
+      // Match the library's rounded display time for this file, never a sibling mix.
+      const seconds = AUDIO_FACTS[variant.audio]?.seconds;
       versions[variant.id] = { title, description: copy.description,
+        ...(Number.isFinite(seconds) && seconds > 0 ? { duration: Math.round(seconds) } : {}),
         ...artwork(variant.socialImage || variant.cover || song.socialImage || song.cover), imageAlt: `${song.title}${suffix} artwork`, type: 'music.song' };
       associate(variant.experience, song.id, variant.id);
       associate(variant.shareUrl, song.id, variant.id);
@@ -110,7 +114,7 @@ export function buildSongSocial({ catalog = loadCatalog(), copies = loadShareCop
         const album = catalog.find(item => item.id === songId && item.albumMode === 'random');
         record.title = album ? album.title + ' — ' + album.artist : selected.title;
         record.description = album ? copies[songId].description : selected.description;
-        if (album) { record.type = 'music.album'; delete record.version; }
+        if (album) { record.type = 'music.album'; delete record.version; delete record.duration; }
       }
       if (record.image) pages[route] = record;
     }

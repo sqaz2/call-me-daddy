@@ -18,10 +18,17 @@ test('every published catalogue entry and exact audio version is discoverable, a
  }
  assert.equal(new Set(tracks.map(trackKey)).size,tracks.length);
  assert.equal(catalog.length,148);
- assert.equal(tracks.filter(t=>t.audio).length,212);
+ assert.equal(tracks.filter(t=>t.audio).length,213);
  assert.equal(tracks.filter(t=>t.external).length,3);
  assert.ok(!tracks.some(t=>t.audio?.includes('audiobook')||t.songId==='unwritten-skies-ambience'));
  assert.ok(catalog.every(s=>s.groups.some(id=>GROUPS.some(g=>g.id===id&&g.kind==='mood'))));
+});
+test('Back to Your Name keeps both recordings under the 2–4 minute filter',()=>{
+ const results=length=>filterCatalog(catalog,{q:'Back to Your Name',length}).find(s=>s.id==='back-to-your-name');
+ const cuts=results('medium').visibleTracks;
+ assert.deepEqual(Object.fromEntries(cuts.map(t=>[t.variantId,Math.round(t.facts.seconds)])),{main:223,lyra:210});
+ assert.equal(results('short'),undefined);
+ assert.equal(results('long'),undefined);
 });
 test('genre search follows the exact version and does not mistake a subject for a genre',()=>{
  assert.ok(!filterCatalog(catalog,{genre:'trap'}).some(s=>s.id==='numbness-as-a-trap'));

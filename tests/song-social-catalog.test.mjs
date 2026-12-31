@@ -47,6 +47,23 @@ test('every numbered recording with artwork has correct raw HTML, canonical and 
   }
   assert.ok(checked > 50); console.log(`Verified ${checked} recording previews against the complete numbered registry.`);
 });
+test('Back to Your Name shares the selected duration in raw HTML, including the canonical URL', async () => {
+  const path = '/back-to-your-name/';
+  const page = fs.readFileSync('.' + path + 'index.html', 'utf8');
+  for (const [version, duration] of [['main', '223'], ['lyra', '210']]) {
+    const canonical = ORIGIN + path + '?song=back-to-your-name&version=' + version;
+    const routes = [ORIGIN + path + '?version=' + version, canonical];
+    if (version === 'main') routes.push(ORIGIN + path);
+    for (const url of routes) {
+      const response = await decorateSongHTML(new Request(url), source(page), { ASSETS: binding });
+      const html = await response.text();
+      const tags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(m => attributes(m[0]));
+      assert.deepEqual(tags.filter(t => t.property === 'music:duration').map(t => t.content), [duration], url);
+      assert.equal(readHead(html).title, data.songs['back-to-your-name'].versions[version].title);
+      if (url.includes('?')) assert.equal(readHead(html).canonical, canonical);
+    }
+  }
+});
 test('all indexed dedicated pages use their photo as the icon', async () => {
   for (const [route, record] of Object.entries(data.pages)) {
     const file = '.' + (route.endsWith('/') ? route + 'index.html' : route);
