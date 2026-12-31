@@ -13,7 +13,7 @@
       "Check Your Bag"
     ],
     "description": "She asked for my sign before she asked for my name. Now she’s got my whole life mapped out and I still can’t find my shoes.",
-    "lineage": "The Story Mix opens with the questions from Is It Real and lets Check Your Bag answer them. Both songs keep their lyrics.",
+    "lineage": "The Story Mix and the Full Mix keep the words of both songs. The Full Mix brings the astrology verse forward, right after the question about Mercury.",
     "audio": "/media/songs/2026/12/is-it-real-x-check-your-bag/story-mix.mp3",
     "cover": "/media/songs/2026/12/is-it-real-x-check-your-bag/cover.jpg",
     "experience": "/is-it-real-x-check-your-bag/",
@@ -48,6 +48,32 @@
           "method": "Tempo estimated from the two recordings. EBU R128 loudness measured on the published MP3."
         },
         "genre": "Pop"
+      },
+      {
+        "id": "full-mix",
+        "label": "Full Mix",
+        "date": "2026-12-30",
+        "audio": "/media/songs/2026/12/is-it-real-x-check-your-bag/full-mix.mp3",
+        "cover": "/media/songs/2026/12/is-it-real-x-check-your-bag/full-mix.jpg",
+        "duration": 330.005,
+        "experience": "/is-it-real-x-check-your-bag/?version=full-mix",
+        "shareUrl": "/is-it-real-x-check-your-bag/?version=full-mix",
+        "lyricCues": "content/sources/is-it-real-x-check-your-bag-full-mix-cues.json",
+        "productionNote": "At 1:12, “Mercury’s in retrograde?” leads straight into “Is astrology silly, or a map for a mood?” The guitar from Check Your Bag comes back over the drums from Is It Real.",
+        "analysis": {
+          "bpmEstimate": 129,
+          "tempoStatus": "estimated",
+          "tempoNote": "The two recordings sit close to 129 BPM.",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-30",
+          "sourceSha256": "fab33860f1fd5a33f6fa13ccc95b505d2c3e3e945d5d481c37cb6a446b154551",
+          "sourceBytes": 11219231,
+          "integratedLufs": -16.1,
+          "loudnessRangeLu": 4.4,
+          "method": "Tempo estimated from the two recordings. EBU R128 loudness measured on the published MP3."
+        },
+        "genre": "Pop"
       }
     ],
     "discoveryMoods": [
@@ -71,25 +97,49 @@
     "text": "[Intro]\nYeah, yeah, yeah.\n\n[Verse 1]\nIs religion real, or a story we hold?\nDoes faith make a shelter when nights get cold?\nYou turn the question over, I turn it again—\nWho gets to call a mystery truth in the end?\n\n[Pre-Chorus]\nKnock, knock, knock once, what do you know?\nKnock twice, what can’t you prove?\nI catch your eye, let the whole room settle—\nThen I ask what you believe.\n\n[Verse 2]\nYou check the moon before you check the weather,\nSay Mercury’s the reason we can’t get it together.\nYou’ve got three apps open and a crystal in your tote,\nAnd a birth chart ready for my five-word text note.\nYou call it “just a vibe” when the facts don’t align,\nThen blame the whole week on a planet in retrograde time.\nYou asked what my sign is before you asked my name—\nWhat does it mean,\nMercury’s in retrograde?\n\n[Pre-Chorus]\n“Don’t take it personally,” you say with a grin,\nThen read my rising sign like a court case begins.\nYou’ve got the chart, the chart ruler, the house, and the proof—\nI’m just trying to find where you put my shoes.\n\n[Chorus • Check Your Bag]\nYou’ve got a cosmic reason for the coffee gone cold,\nA star-chart verdict before the story gets told.\nYou say, “That’s such a Leo thing,” like the case is closed—\nGirl, I was just hungry, the horoscope knows?\nYou can blame the planets, you can blame the sky,\nBut you still left your charger at my place last night.\n\n[Verse 3]\nIs astrology silly, or a map for a mood?\nCan a birthday tell you what you’re likely to do?\nAnd INFJ girls—here’s a question, no test.\nAre they as good in bed as their personalities are pretty?\nBe honest.\nNo neat little grid for the things we can’t tell,\nA label’s a label, but chemistry sells.\nYou laugh at the question, I leave room for doubt—\nSome answers stay private, some get figured out.\n\n[Chorus • Is It Real]\nIs it real, is it luck, is it something we choose?\nCan a chart tell a truth, or just dress up the clues?\nSay what you think, let the question hang there—\nSome things are a mystery, some need a little care.\n\n[Refrain]\nAt my place last night.\n\n[Verse 4]\nYou say I’m “emotionally unavailable,” then send me a chart,\nWith a color-coded circle and a note marked “heart.”\nYou’ve got a compatibility score for the guy at the store,\nAnd a spreadsheet for why your ex is a Scorpio.\nYou say “I’m not judging,” then your eyebrow goes up,\nWhen I tell you my moon sign’s a mystery to us.\nYou match every mood to a star overhead—\nIf the planets made dinner, would they wash the plates instead?\n\n[Pre-Chorus]\n“Don’t take it personally,” you say with a grin,\nThen read my rising sign like a court case begins.\nYou’ve got the chart, the chart ruler, the house, and the proof—\nI’m just trying to find where you put my shoes.\n\n[Chorus • Check Your Bag]\nYou’ve got a cosmic reason for the coffee gone cold,\nA star-chart verdict before the story gets told.\nYou say, “That’s such a Leo thing,” like the case is closed—\nGirl, I was just hungry, the horoscope knows?\nYou can blame the planets, you can blame the sky,\nBut you still left your charger at my place last night.\n\n[Bridge]\nOne thought, one breath, let the easy takes pass.\nA pretty profile can’t promise what happens past that.\nAsk with a grin, but respect what you hear—\nThe best kind of answer is honest and clear.\n\n[Chorus • Is It Real]\nIs it real, is it luck, is it something we choose?\nCan a chart tell a truth, or just dress up the clues?\nSay what you think, let the question hang there—\nSome things are a mystery, some need a little care.\n\n[Refrain]\nThen I begin again.\nKnock once.\nOnce.\nKnock twice.\nWho knows?\n\n[Bridge]\nMaybe the moon knows, maybe it’s a guess,\nMaybe we’re both a little extra when we’re stressed.\nKeep your stones, your charts, your midnight predictions—\nJust don’t call my snack run a cosmic submission.\n\n[Final Chorus • Check Your Bag]\nYou’ve got a cosmic reason for the coffee gone cold,\nA star-chart verdict before the story gets told.\nYou say, “That’s such a Leo thing,” like the case is closed—\nGirl, I was just hungry, the horoscope knows?\nYou can blame the planets, you can blame the sky,\nBut you still left your charger at my place last night.\n\n[Outro]\nCheck the moon,\nCheck the date,\nCheck your bag—\nYou left your keys at my place."
   },
   "update": {
-    "id": "release-is-it-real-x-check-your-bag",
-    "published": "2026-12-30T20:45:00-06:00",
+    "id": "release-is-it-real-x-check-your-bag-full-mix",
+    "published": "2026-12-30T21:06:00-06:00",
     "type": "New mix",
     "songId": "is-it-real-x-check-your-bag",
-    "variantId": "story-mix",
-    "title": "Is It Real × Check Your Bag (Story Mix)",
-    "summary": "She asked for my sign before she asked for my name. Now she’s got my whole life mapped out and I still can’t find my shoes. Hear both songs trade lines in the Story Mix.",
-    "href": "/is-it-real-x-check-your-bag/",
-    "sharePath": "/updates/release-is-it-real-x-check-your-bag/",
-    "cta": "Play the Story Mix",
+    "variantId": "full-mix",
+    "title": "Is It Real × Check Your Bag (Full Mix)",
+    "summary": "She’s got a cosmic reason for the coffee going cold. I just want to know if the planets are doing the dishes. Play the Full Mix or switch back to the Story Mix on the same page.",
+    "href": "/is-it-real-x-check-your-bag/?version=full-mix",
+    "sharePath": "/updates/release-is-it-real-x-check-your-bag-full-mix/",
+    "cta": "Play the Full Mix",
     "featured": true,
-    "cover": "/media/songs/2026/12/is-it-real-x-check-your-bag/cover.jpg",
+    "cover": "/media/songs/2026/12/is-it-real-x-check-your-bag/full-mix.jpg",
     "cardLines": [
       "Is It Real",
       "× Check Your Bag"
     ],
-    "cardTag": "Story Mix · 5:23",
-    "cardSummary": "She’s got a chart for our future. I’ve got her charger.",
+    "cardTag": "Full Mix · 5:30",
+    "cardSummary": "If the planets made dinner, would they wash the plates instead?",
     "badge": "New mix",
     "intent": "laugh"
-  }
+  },
+  "previousUpdates": [
+    {
+      "id": "release-is-it-real-x-check-your-bag",
+      "published": "2026-12-30T20:45:00-06:00",
+      "type": "New mix",
+      "songId": "is-it-real-x-check-your-bag",
+      "variantId": "story-mix",
+      "title": "Is It Real × Check Your Bag (Story Mix)",
+      "summary": "She asked for my sign before she asked for my name. Now she’s got my whole life mapped out and I still can’t find my shoes. Hear both songs trade lines in the Story Mix.",
+      "href": "/is-it-real-x-check-your-bag/",
+      "sharePath": "/updates/release-is-it-real-x-check-your-bag/",
+      "cta": "Play the Story Mix",
+      "featured": false,
+      "cover": "/media/songs/2026/12/is-it-real-x-check-your-bag/cover.jpg",
+      "cardLines": [
+        "Is It Real",
+        "× Check Your Bag"
+      ],
+      "cardTag": "Story Mix · 5:23",
+      "cardSummary": "She’s got a chart for our future. I’ve got her charger.",
+      "badge": "New mix",
+      "intent": "laugh"
+    }
+  ]
 }

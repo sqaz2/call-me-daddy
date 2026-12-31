@@ -22,6 +22,18 @@
   data.textContent = JSON.stringify(labels);
   document.body.append(data);
   choices.hidden = false;
-  const updateLyrics = () => { words.closest('details').hidden = !words.textContent.trim(); };
-  new MutationObserver(updateLyrics).observe(words, {childList: true});
+  const download = document.getElementById('saveMixCover');
+  const moonCue = document.getElementById('moonCue');
+  const updateDetails = () => {
+    const selected = versions.find(v => v.id === words.dataset.version);
+    if (!selected) return;
+    const full = selected.id === 'full-mix';
+    document.body.classList.toggle('full-mix', full);
+    moonCue.textContent = full ? '4:34' : '4:27';
+    download.href = selected.cover || song.cover;
+    download.download = 'Is-It-Real-x-Check-Your-Bag-' + selected.id + '.jpg';
+    words.closest('details').hidden = !words.textContent.trim();
+  };
+  new MutationObserver(updateDetails).observe(words, {attributes: true, attributeFilter: ['data-version']});
+  updateDetails();
 })();

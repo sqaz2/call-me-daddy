@@ -1016,8 +1016,18 @@
         "is-it-real-x-check-your-bag/index.html",
         "media/songs/2026/12/is-it-real-x-check-your-bag/story-mix.mp3",
         "media/songs/2026/12/is-it-real-x-check-your-bag/cover.jpg",
-        "content/sources/is-it-real-x-check-your-bag-story-mix-cues.json"
-      ]
+        "content/sources/is-it-real-x-check-your-bag-story-mix-cues.json",
+        "media/songs/2026/12/is-it-real-x-check-your-bag/full-mix.mp3",
+        "media/songs/2026/12/is-it-real-x-check-your-bag/full-mix.jpg",
+        "content/sources/is-it-real-x-check-your-bag-full-mix-cues.json"
+      ],
+      "variants": {
+        "full-mix": {
+          "headline": "If the planets made dinner, would they wash the plates instead?",
+          "description": "The Full Mix takes Mercury straight into the astrology verse. Play both versions of Is It Real × Check Your Bag on the same page.",
+          "text": "If the planets made dinner, would they wash the plates instead?\n\nI’ve got a few more questions for her birth chart. Tap the moon in the coffee to play the Full Mix of Is It Real × Check Your Bag."
+        }
+      }
     }
   }
 }

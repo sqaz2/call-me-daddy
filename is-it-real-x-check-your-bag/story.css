@@ -11,8 +11,8 @@
 .moon .release-shell {width:min(1040px, calc(100% - 72px));padding-block:clamp(32px,6vw,80px)}
 .moon .release-hero {
   grid-template-columns:1fr 1fr;
-  grid-template-rows:auto 1fr;
-  grid-template-areas:"art title" "art notes";
+  grid-template-rows:auto auto 1fr;
+  grid-template-areas:"art title" "art choices" "art notes";
   align-items:start;
   gap:26px clamp(32px,6vw,92px);
   padding-bottom:0;
@@ -48,7 +48,7 @@
 .story-actions, #mixChoices:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:24px 0;font-size:14px}
 .moon #releaseShare {margin:0}
 .moon .share-btn,#mixChoices button {font-weight:600;border-radius:8px;font-size:14px;min-height:44px;padding:8px 18px}
-#mixChoices:not([hidden]) {margin-top:0;gap:8px}
+#mixChoices:not([hidden]) {grid-area:choices;margin:0;gap:8px}
 #mixChoices button {border:1px solid var(--line);background:var(--surface);color:var(--paper);cursor:pointer}
 #mixChoices [aria-pressed=true] {background:var(--accent);color:#180d15}
 .story-lyrics {border-block:1px solid var(--line);color:var(--paper)}
@@ -57,8 +57,9 @@
 .story-lyrics pre {margin:12px 0 24px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.65 Georgia,serif}
 @media(max-width:720px) {
   .moon .release-shell {width:min(420px,calc(100% - 36px));padding-block:25px 36px}
-  .moon .release-hero {grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"title" "art" "notes";gap:22px}
+  .moon .release-hero {grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"title" "choices" "art" "notes";gap:22px}
   .moon .release-intro {padding-top:0;text-align:center}
+  #mixChoices:not([hidden]) {justify-content:center;margin-block:-5px}
   .moon .eyebrow {font-size:10px;margin-bottom:10px}
   .moon h1 {font-size:clamp(46px,13vw,64px)}
   .moon h1 em {font-size:.72em;margin-top:3px}
@@ -82,3 +83,13 @@
 @media(max-width:380px) {
   .moon .brand-parent,.moon .brand-slash {display:none}
 }
+.song-release.moon.full-mix {
+  --accent:#98e6e2;
+  --muted:#bfd3d4;
+  --line:#38666b;
+  --surface:#12373c;
+  background:radial-gradient(ellipse at 14% 38%,#063c4a 0,transparent 48%),
+    radial-gradient(ellipse at 89% 0,#3e1920 0,transparent 50%),#0a1218;
+}
+.moon.full-mix .release-play-badge {background:var(--accent);color:#082024}
+.moon.full-mix .release-cover:hover .release-play-badge {background:#c6faf5}

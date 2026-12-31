@@ -18,7 +18,7 @@ test('every published catalogue entry and exact audio version is discoverable, a
  }
  assert.equal(new Set(tracks.map(trackKey)).size,tracks.length);
  assert.equal(catalog.length,148);
- assert.equal(tracks.filter(t=>t.audio).length,211);
+ assert.equal(tracks.filter(t=>t.audio).length,212);
  assert.equal(tracks.filter(t=>t.external).length,3);
  assert.ok(!tracks.some(t=>t.audio?.includes('audiobook')||t.songId==='unwritten-skies-ambience'));
  assert.ok(catalog.every(s=>s.groups.some(id=>GROUPS.some(g=>g.id===id&&g.kind==='mood'))));
@@ -175,13 +175,24 @@ test('The Tune of Magical Song keeps the remaster on slot 1 and the single on sl
  assert.ok(lyrics[remaster.audio].lines.length);
 });
 
-test('Is It Real × Check Your Bag keeps both lyric sheets in the Story Mix under one song',()=>{
+test('Is It Real × Check Your Bag keeps both mixes under one song with the same words in different orders',()=>{
  const id='is-it-real-x-check-your-bag';
  const song=catalog.find(s=>s.id===id);
  const mix=song.tracks.find(t=>t.variantId==='story-mix');
  assert.equal(mix.audio,'/media/songs/2026/12/'+id+'/story-mix.mp3');
  assert.equal(mix.experience,'/'+id+'/');
  assert.equal(mix.facts.seconds,322.58);
+ assert.equal(song.tracks[0].variantId,'story-mix');
+ const full=song.tracks.find(t=>t.variantId==='full-mix');
+ assert.equal(full.audio,'/media/songs/2026/12/'+id+'/full-mix.mp3');
+ assert.equal(full.facts.seconds,330.05);
+ assert.notEqual(full.cover,mix.cover);
+ const otherCues=JSON.parse(fs.readFileSync(full.lyricCues,'utf8'));
+ const words=rows=>rows.map(row=>row[1]).filter(Boolean).sort();
+ assert.deepEqual(words(otherCues),words(JSON.parse(fs.readFileSync(mix.lyricCues,'utf8'))));
+ assert.deepEqual(otherCues.filter(([time])=>time>=274&&time<278),[
+  [274.47,'Who knows?'],[277.14,'Maybe the moon knows, maybe it’s a guess,']
+ ]);
  assert.ok(filterCatalog(catalog,{mood:'comedy'}).some(s=>s.id===id));
  const cues=JSON.parse(fs.readFileSync(mix.lyricCues,'utf8'));
  const lyrics=JSON.parse(fs.readFileSync('content/releases/2026-12-30-'+id+'.json','utf8')).lyrics.text;
