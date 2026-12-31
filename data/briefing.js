@@ -38,7 +38,7 @@ window.CMD_BRIEFING = {
       "variantId": "story-mix",
       "title": "Is It Real × Check Your Bag (Story Mix)",
       "summary": "She asked for my sign before she asked for my name. Now she’s got my whole life mapped out and I still can’t find my shoes. Hear both songs trade lines in the Story Mix.",
-      "href": "/is-it-real-x-check-your-bag/",
+      "href": "/is-it-real-x-check-your-bag/?version=story-mix",
       "sharePath": "/updates/release-is-it-real-x-check-your-bag/",
       "cta": "Play the Story Mix",
       "featured": false,

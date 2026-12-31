@@ -180,9 +180,9 @@ test('Is It Real × Check Your Bag keeps both mixes under one song with the same
  const song=catalog.find(s=>s.id===id);
  const mix=song.tracks.find(t=>t.variantId==='story-mix');
  assert.equal(mix.audio,'/media/songs/2026/12/'+id+'/story-mix.mp3');
- assert.equal(mix.experience,'/'+id+'/');
+ assert.equal(mix.experience,'/'+id+'/?version=story-mix');
  assert.equal(mix.facts.seconds,322.58);
- assert.equal(song.tracks[0].variantId,'story-mix');
+ assert.equal(song.tracks[0].variantId,'full-mix');
  const full=song.tracks.find(t=>t.variantId==='full-mix');
  assert.equal(full.audio,'/media/songs/2026/12/'+id+'/full-mix.mp3');
  assert.equal(full.facts.seconds,330.05);
@@ -196,7 +196,10 @@ test('Is It Real × Check Your Bag keeps both mixes under one song with the same
  assert.ok(filterCatalog(catalog,{mood:'comedy'}).some(s=>s.id===id));
  const cues=JSON.parse(fs.readFileSync(mix.lyricCues,'utf8'));
  const lyrics=JSON.parse(fs.readFileSync('content/releases/2026-12-30-'+id+'.json','utf8')).lyrics.text;
- assert.deepEqual(cues.map(([,line])=>line).filter(Boolean),lyrics.split('\n').filter(line=>line&&!line.startsWith('[')));
+ assert.deepEqual(otherCues.map(([,line])=>line).filter(Boolean),lyrics.split('\n').filter(line=>line&&!line.startsWith('[')));
+ const bridge='Ass with a grin, but respect what you hear—';
+ assert.deepEqual(cues.find(([s])=>s===224.95),[224.95,bridge]);
+ assert.deepEqual(otherCues.find(([s])=>s===239.83),[239.83,bridge]);
  assert.equal(cues.filter(([,line])=>line).length,87);
  assert.deepEqual(cues.filter(([time])=>time>=267&&time<271),[
   [267.03,'Who knows?'],[269.74,'Maybe the moon knows, maybe it’s a guess,']
