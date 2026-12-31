@@ -17,8 +17,8 @@ test('every published catalogue entry and exact audio version is discoverable, a
   for(const v of s.variants?.some(v=>v.audio)?s.variants.filter(v=>v.audio):s.audio?[{id:'main',audio:s.audio}]:[])assert.equal(found.tracks.find(t=>t.variantId===v.id)?.audio,v.audio);
  }
  assert.equal(new Set(tracks.map(trackKey)).size,tracks.length);
- assert.equal(catalog.length,147);
- assert.equal(tracks.filter(t=>t.audio).length,210);
+ assert.equal(catalog.length,148);
+ assert.equal(tracks.filter(t=>t.audio).length,211);
  assert.equal(tracks.filter(t=>t.external).length,3);
  assert.ok(!tracks.some(t=>t.audio?.includes('audiobook')||t.songId==='unwritten-skies-ambience'));
  assert.ok(catalog.every(s=>s.groups.some(id=>GROUPS.some(g=>g.id===id&&g.kind==='mood'))));
@@ -76,7 +76,7 @@ test('exact song titles rank before broader mood matches, even when their words 
 
 test('browse moods and dropdowns share one filter; comedy replaces cinematic',()=>{
  const broad=filterCatalog(catalog,{mood:'comedy'});
- assert.equal(broad.length,21);
+ assert.equal(broad.length,22);
  assert.ok(broad.some(song=>song.id==='krampus'));
  assert.deepEqual(filterCatalog(catalog,{group:'cinematic',mood:'comedy'}).map(s=>s.id),broad.map(s=>s.id));
  assert.deepEqual(filterCatalog(catalog,{group:'comedy'}).map(s=>s.id),broad.map(s=>s.id));
@@ -173,4 +173,21 @@ test('The Tune of Magical Song keeps the remaster on slot 1 and the single on sl
  assert.deepEqual(lyrics[single.audio].cues[0],[0.82,'I feel like']);
  assert.deepEqual(lyrics[single.audio].cues.at(-1),[140.12,'']);
  assert.ok(lyrics[remaster.audio].lines.length);
+});
+
+test('Is It Real × Check Your Bag keeps both lyric sheets in the Story Mix under one song',()=>{
+ const id='is-it-real-x-check-your-bag';
+ const song=catalog.find(s=>s.id===id);
+ const mix=song.tracks.find(t=>t.variantId==='story-mix');
+ assert.equal(mix.audio,'/media/songs/2026/12/'+id+'/story-mix.mp3');
+ assert.equal(mix.experience,'/'+id+'/');
+ assert.equal(mix.facts.seconds,322.58);
+ assert.ok(filterCatalog(catalog,{mood:'comedy'}).some(s=>s.id===id));
+ const cues=JSON.parse(fs.readFileSync(mix.lyricCues,'utf8'));
+ const lyrics=JSON.parse(fs.readFileSync('content/releases/2026-12-30-'+id+'.json','utf8')).lyrics.text;
+ assert.deepEqual(cues.map(([,line])=>line).filter(Boolean),lyrics.split('\n').filter(line=>line&&!line.startsWith('[')));
+ assert.equal(cues.filter(([,line])=>line).length,87);
+ assert.deepEqual(cues.filter(([time])=>time>=267&&time<271),[
+  [267.03,'Who knows?'],[269.74,'Maybe the moon knows, maybe it’s a guess,']
+ ]);
 });

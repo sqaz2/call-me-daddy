@@ -42,7 +42,7 @@
       bleed:'none',
       keywords:['comedy','satire','funny','diss','armando','anti-ai','cheeky'],
       songIds:[
-        'everybody-thinks-theyre-hot','big-dick-willy','running-a-monopoly','anti-generative-ai-diss','back-to-sticks','the-musician-police','one-million-dollars',
+        'is-it-real-x-check-your-bag','everybody-thinks-theyre-hot','big-dick-willy','running-a-monopoly','anti-generative-ai-diss','back-to-sticks','the-musician-police','one-million-dollars',
         'ashes-in-eastwood','side-chick-finder','concrete-under-evergreens','canadian-crop-dusting','superstore-effect','set-a-table-for-two','namaste-hamster',
         'funhouse-meltdown','armando','did-armando-die-after-you-held-his-beer','id-pick-you-first',
         'twas-the-tism-mlord','where-the-bad-girls-at','youtube-W47ebCMfrBI','roast-me-gentle','time-after-time','crazy-2026','gimme-a-minute','im-santa-baby','motherfuckin-grinch','krampus'

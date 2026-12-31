@@ -1006,6 +1006,18 @@
         "care-and-walk-away/index.html",
         "media/songs/2026/12/care-and-walk-away/mic-test.mp4"
       ]
+    },
+    "is-it-real-x-check-your-bag": {
+      "headline": "She checked my rising sign. Did she check her bag?",
+      "text": "She asked for my sign before she asked for my name. Now she’s got my whole life mapped out and I still can’t find my shoes.\n\nTap the moon to play Is It Real × Check Your Bag. Stick around for what she left at my place.",
+      "description": "Is It Real × Check Your Bag by Call Me Daddy. Two songs, one date and a pair of missing shoes. Tap the moon to play the Story Mix.",
+      "sources": [
+        "content/releases/2026-12-30-is-it-real-x-check-your-bag.json",
+        "is-it-real-x-check-your-bag/index.html",
+        "media/songs/2026/12/is-it-real-x-check-your-bag/story-mix.mp3",
+        "media/songs/2026/12/is-it-real-x-check-your-bag/cover.jpg",
+        "content/sources/is-it-real-x-check-your-bag-story-mix-cues.json"
+      ]
     }
   }
 }

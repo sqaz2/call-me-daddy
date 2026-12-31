@@ -61,6 +61,7 @@
     'satans-loan':'deep',
 
     // --- light (comedy / satire / fun / forward motion) ---
+    'is-it-real-x-check-your-bag':'light',
     'archive-nuride-away':'light',
     'calculated-grind':'light',
     'both-feet-down':'light',
