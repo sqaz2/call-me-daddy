@@ -120,6 +120,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "is-it-real-x-check-your-bag": {
+    "surprise": 90,
+    "laugh": 88,
+    "think": 85,
+    "level-up": 20,
+    "heavy": 15,
+    "old-files": 0
+  },
   "time-after-time": {
     "surprise": 80,
     "laugh": 0,

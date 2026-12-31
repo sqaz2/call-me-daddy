@@ -1,6 +1,64 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "is-it-real-x-check-your-bag",
+    "title": "Is It Real × Check Your Bag",
+    "artist": "Call Me Daddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-30",
+    "aliases": [
+      "Is It Real x Check Your Bag",
+      "Is It Real",
+      "Check Your Bag"
+    ],
+    "description": "She asked for my sign before she asked for my name. Now she’s got my whole life mapped out and I still can’t find my shoes.",
+    "lineage": "The Story Mix opens with the questions from Is It Real and lets Check Your Bag answer them. Both songs keep their lyrics.",
+    "audio": "/media/songs/2026/12/is-it-real-x-check-your-bag/story-mix.mp3",
+    "cover": "/media/songs/2026/12/is-it-real-x-check-your-bag/cover.jpg",
+    "experience": "/is-it-real-x-check-your-bag/",
+    "shareUrl": "/is-it-real-x-check-your-bag/",
+    "kind": "Story Mix",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "other",
+    "variants": [
+      {
+        "id": "story-mix",
+        "label": "Story Mix",
+        "date": "2026-12-30",
+        "audio": "/media/songs/2026/12/is-it-real-x-check-your-bag/story-mix.mp3",
+        "cover": "/media/songs/2026/12/is-it-real-x-check-your-bag/cover.jpg",
+        "duration": 322.545,
+        "experience": "/is-it-real-x-check-your-bag/",
+        "shareUrl": "/is-it-real-x-check-your-bag/",
+        "lyricCues": "content/sources/is-it-real-x-check-your-bag-story-mix-cues.json",
+        "productionNote": "At 4:27, “Who knows?” from Is It Real gets an answer from Check Your Bag. Listen for “Maybe the moon knows, maybe it’s a guess.”",
+        "analysis": {
+          "bpmEstimate": 129,
+          "tempoStatus": "estimated",
+          "tempoNote": "The two recordings sit close to 129 BPM.",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2026-12-30",
+          "sourceSha256": "0d70286f427495be885f25618c4fd2240f79380c6e7a91c121b47af729a01e23",
+          "sourceBytes": 10879056,
+          "integratedLufs": -16.2,
+          "loudnessRangeLu": 4.8,
+          "method": "Tempo estimated from the two recordings. EBU R128 loudness measured on the published MP3."
+        },
+        "genre": "Pop",
+        "lyricText": "Yeah, yeah, yeah.\nIs religion real, or a story we hold?\nDoes faith make a shelter when nights get cold?\nYou turn the question over, I turn it again—\nWho gets to call a mystery truth in the end?\nKnock, knock, knock once, what do you know?\nKnock twice, what can’t you prove?\nI catch your eye, let the whole room settle—\nThen I ask what you believe.\nYou check the moon before you check the weather,\nSay Mercury’s the reason we can’t get it together.\nYou’ve got three apps open and a crystal in your tote,\nAnd a birth chart ready for my five-word text note.\nYou call it “just a vibe” when the facts don’t align,\nThen blame the whole week on a planet in retrograde time.\nYou asked what my sign is before you asked my name—\nWhat does it mean,\nMercury’s in retrograde?\n“Don’t take it personally,” you say with a grin,\nThen read my rising sign like a court case begins.\nYou’ve got the chart, the chart ruler, the house, and the proof—\nI’m just trying to find where you put my shoes.\nYou’ve got a cosmic reason for the coffee gone cold,\nA star-chart verdict before the story gets told.\nYou say, “That’s such a Leo thing,” like the case is closed—\nGirl, I was just hungry, the horoscope knows?\nYou can blame the planets, you can blame the sky,\nBut you still left your charger at my place last night.\n\nIs astrology silly, or a map for a mood?\nCan a birthday tell you what you’re likely to do?\nAnd INFJ girls—here’s a question, no test.\nAre they as good in bed as their personalities are pretty?\nBe honest.\nNo neat little grid for the things we can’t tell,\nA label’s a label, but chemistry sells.\nYou laugh at the question, I leave room for doubt—\nSome answers stay private, some get figured out.\nIs it real, is it luck, is it something we choose?\nCan a chart tell a truth, or just dress up the clues?\nSay what you think, let the question hang there—\nSome things are a mystery, some need a little care.\n\nAt my place last night.\nYou say I’m “emotionally unavailable,” then send me a chart,\nWith a color-coded circle and a note marked “heart.”\nYou’ve got a compatibility score for the guy at the store,\nAnd a spreadsheet for why your ex is a Scorpio.\nYou say “I’m not judging,” then your eyebrow goes up,\nWhen I tell you my moon sign’s a mystery to us.\nYou match every mood to a star overhead—\nIf the planets made dinner, would they wash the plates instead?\n“Don’t take it personally,” you say with a grin,\nThen read my rising sign like a court case begins.\nYou’ve got the chart, the chart ruler, the house, and the proof—\nI’m just trying to find where you put my shoes.\nYou’ve got a cosmic reason for the coffee gone cold,\nA star-chart verdict before the story gets told.\nYou say, “That’s such a Leo thing,” like the case is closed—\nGirl, I was just hungry, the horoscope knows?\nYou can blame the planets, you can blame the sky,\nBut you still left your charger at my place last night.\nOne thought, one breath, let the easy takes pass.\nA pretty profile can’t promise what happens past that.\nAsk with a grin, but respect what you hear—\nThe best kind of answer is honest and clear.\nIs it real, is it luck, is it something we choose?\nCan a chart tell a truth, or just dress up the clues?\nSay what you think, let the question hang there—\nSome things are a mystery, some need a little care.\n\nThen I begin again.\n\nKnock once.\nOnce.\nKnock twice.\nWho knows?\nMaybe the moon knows, maybe it’s a guess,\nMaybe we’re both a little extra when we’re stressed.\nKeep your stones, your charts, your midnight predictions—\nJust don’t call my snack run a cosmic submission.\nYou’ve got a cosmic reason for the coffee gone cold,\nA star-chart verdict before the story gets told.\nYou say, “That’s such a Leo thing,” like the case is closed—\nGirl, I was just hungry, the horoscope knows?\nYou can blame the planets, you can blame the sky,\nBut you still left your charger at my place last night.\nCheck the moon,\nCheck the date,\nCheck your bag—\nYou left your keys at my place."
+      }
+    ],
+    "discoveryMoods": [
+      "comedy",
+      "playful",
+      "reflective"
+    ],
+    "moodSource": "The Story Mix alternates questions about belief with jokes about dating and astrology."
+  },
+  {
     "id": "time-after-time",
     "title": "Time After Time",
     "artist": "MusicSubject × Call Me Daddy",
