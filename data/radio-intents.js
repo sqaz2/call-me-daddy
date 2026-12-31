@@ -82,7 +82,6 @@ window.CMD_RADIO_CONFIG = {
     'broke-my-mug-not-my-song':      {surprise: 72, laugh: 78,  think: 58, 'level-up': 70, heavy: 64, 'old-files': 46},
     'friction-the-what':             {surprise: 64, laugh: 68,  think: 82, 'level-up': 56, heavy: 82, 'old-files': 48},
     'couple-friends-couple-calls':   {surprise: 58, laugh: 24,  think: 78, 'level-up': 46, heavy: 78, 'old-files': 56},
-    'numbness-as-a-trap':            {surprise: 56, laugh: 6,   think: 86, 'level-up': 48, heavy: 100,'old-files': 48},
     'never-come-back-down':          {surprise: 54, laugh: 6,   think: 78, 'level-up': 42, heavy: 98, 'old-files': 46},
     'will-to-live':                  {surprise: 72, laugh: 12,  think: 84, 'level-up': 100,heavy: 92, 'old-files': 52},
     '2010-wows':                     {surprise: 76, laugh: 44,  think: 90, 'level-up': 84, heavy: 70, 'old-files': 100}
@@ -120,6 +119,22 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "numbness-as-a-trap": {
+    "surprise": 56,
+    "laugh": 6,
+    "think": 86,
+    "level-up": 48,
+    "heavy": 100,
+    "old-files": 48
+  },
+  "back-to-your-name": {
+    "surprise": 89,
+    "laugh": 0,
+    "think": 65,
+    "level-up": 20,
+    "heavy": 96,
+    "old-files": 0
+  },
   "is-it-real-x-check-your-bag": {
     "surprise": 90,
     "laugh": 88,
@@ -206,14 +221,6 @@ Object.assign(window.CMD_RADIO_CONFIG.profiles, {
     "think": 0,
     "level-up": 10,
     "heavy": 76,
-    "old-files": 0
-  },
-  "back-to-your-name": {
-    "surprise": 89,
-    "laugh": 0,
-    "think": 65,
-    "level-up": 20,
-    "heavy": 96,
     "old-files": 0
   },
   "a-thousand-lives": {

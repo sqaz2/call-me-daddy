@@ -15,6 +15,23 @@ const data = require('../data/song-links.json');
     assert.ok((await input.boundingBox()).y < 400, 'Search must be visible on the first mobile screen');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     assert.equal(await page.locator('[data-home-song]').count(), 4);
+    // Follow the featured cut, even when it isn't the first recording in the catalogue.
+    for (const pick of await page.locator('[data-home-song]').all()) {
+      const id = await pick.getAttribute('data-home-song');
+      const target = await page.evaluate(id => {
+        const song = window.CMD_SONGS.find(s => s.id === id);
+        if (song.albumMode === 'random' || !(song.variants?.length > 1)) return null;
+        const news = window.CMD_BRIEFING.entries.filter(e => e.featured && e.songId === id)
+          .sort((a,b) => Date.parse(b.published) - Date.parse(a.published))[0];
+        return news?.variantId ? news.href : null;
+      }, id);
+      if (target) assert.equal(await pick.locator('.home-song-open').getAttribute('href'), target);
+    }
+    await input.fill('Lyra');
+    assert.equal(await page.locator('[data-home-song="back-to-your-name"] .home-song-open').getAttribute('href'), '/back-to-your-name/?version=lyra');
+    await input.fill('May 2026 Remix');
+    assert.equal(await page.locator('[data-home-song="numbness-as-a-trap"] .home-song-open').getAttribute('href'), '/sad-music/numbness-as-a-trap/?version=may-2026-remix');
+    await input.fill('');
     fs.mkdirSync('/tmp/replay-qa', { recursive: true });
     await page.screenshot({ path: '/tmp/replay-qa/home-mobile.png', fullPage: true });
     await input.fill('musician police');

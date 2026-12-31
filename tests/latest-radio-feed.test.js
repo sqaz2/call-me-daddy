@@ -47,3 +47,28 @@ test('fully extended canonical feed includes new catalog additions and rediscove
   for (let i = 1; i < result.tracks.length; i++)
     assert.ok(Date.parse(result.tracks[i - 1].releasePublished) >= Date.parse(result.tracks[i].releasePublished));
 });
+
+test('December 31 story and remix promote the exact recordings, not the other versions', () => {
+  const e = setup();
+  ['data/songs.js', 'data/briefing.js'].forEach(e.load);
+  const songs = e.window.CMD_SONGS, entries = e.window.CMD_BRIEFING.entries;
+  const opts = { songs, entries, now: Date.parse('2026-12-31T15:00:00Z'), since: Date.parse('2026-12-31T14:00:00Z') };
+  const links = JSON.parse(fs.readFileSync(path.join(root, 'data/song-links.json'))).rows;
+  const tracks = e.build(opts).tracks;
+  const cuts = [['numbness-as-a-trap', 'may-2026-remix', 34, 1], ['back-to-your-name', 'lyra', 84, 2]];
+  for (const [songId, variantId, number, slot] of cuts) {
+    const link = links.find(r => r.number === number && r.slot === slot);
+    const news = entries.find(r => r.songId === songId && r.variantId === variantId && r.published.startsWith('2026-12-31'));
+    assert.equal(news.href, link.target);
+    assert.ok(link.announcements.includes(news.sharePath));
+    assert.equal(songs.filter(s => s.id === songId).length, 1);
+    const versions = tracks.filter(t => t.songId === songId && t.newSinceVisit);
+    assert.deepEqual(Array.from(versions, t => t.variantId), [variantId]);
+    assert.equal(versions[0].audio, link.audio);
+  }
+  assert.ok(tracks.some(t => t.id === 'back-to-your-name:main' && !t.newSinceVisit));
+  e.load('data/content-intensity.js');
+  const guarded = e.build(opts).tracks;
+  assert.ok(!guarded.some(t => t.songId === 'numbness-as-a-trap'));
+  assert.ok(guarded.some(t => t.id === 'back-to-your-name:lyra'));
+});

@@ -92,30 +92,54 @@
     "old-files": 0
   },
   "update": {
-    "id": "release-back-to-your-name",
-    "published": "2026-12-15T20:12:47-06:00",
-    "type": "New release",
+    "id": "release-back-to-your-name-lyra",
+    "published": "2026-12-31T07:27:23-07:00",
+    "type": "New version",
     "songId": "back-to-your-name",
-    "variantId": "main",
-    "title": "Back to Your Name",
-    "summary": "I thought I was done with A Thousand Lives. Then I made a second song by accident.",
-    "href": "/back-to-your-name/",
-    "sharePath": "/updates/release-back-to-your-name/",
-    "cta": "Play Back to Your Name",
+    "variantId": "lyra",
+    "title": "Back to Your Name (Lyra Voice-Clone Remix)",
+    "summary": "Would our souls recognize each other in another lifetime? I made this remix with a clone of my own voice, recorded on my AKG Lyra.",
+    "href": "/back-to-your-name/?version=lyra",
+    "sharePath": "/updates/release-back-to-your-name-lyra/",
+    "cta": "Play the Lyra remix",
     "featured": true,
     "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
     "cardLines": [
       "Back to",
       "Your Name"
     ],
-    "cardTag": "Melodic dubstep",
-    "cardSummary": "Same words as A Thousand Lives. MusicSubject on vocals. A heavier drop.",
-    "badge": "New release",
+    "cardTag": "Lyra remix · 3:30",
+    "cardSummary": "Would our souls recognize each other in another lifetime?",
+    "badge": "New remix",
     "intent": "heavy"
   },
   "lyrics": {
     "text": "[Intro]\n[Instrumental Hook]\n[Verse 1]\nMaybe I'd wake up somewhere new\nMaybe the whole world would rearrange\nBut every road I take somehow\nKeeps bringing me back to your name\n[Build]\nMaybe I'd wake up somewhere new\nMaybe the whole world would rearrange\nEvery road I take somehow—\n[Drop]\n[Instrumental Hook]\n[Verse 2]\nMaybe we'd meet in a crowded room\nOr miss each other by a mile\nMaybe I'd choose a quieter life\nMaybe you'd never know my smile\nBut if the cards get dealt again\nAnd every detail shifts its place\nI'd find the one thing that stays the same\nYour mind would still be my favorite\n[Build]\nEvery road I take somehow\nKeeps bringing me back to your name\n[Drop]\n[Instrumental Hook]\n[Bridge]\nLet the years and the maps all change\nLet the old plans fall apart\nI can lose the shape of everything\nAnd still know where you are\nIf I get one thing to choose\nWhen the whole world starts anew\nI'll find you in a thousand lives\nAnd I'll still choose you\n[Final Drop]\n[Instrumental Hook]\n[Outro]\nA thousand lives, a thousand ways\nYou'd still be my type",
     "snippet": "But every road I take somehow\nKeeps bringing me back to your name",
     "source": "artist-supplied"
-  }
+  },
+  "previousUpdates": [
+    {
+      "id": "release-back-to-your-name",
+      "published": "2026-12-15T20:12:47-06:00",
+      "type": "New release",
+      "songId": "back-to-your-name",
+      "variantId": "main",
+      "title": "Back to Your Name",
+      "summary": "I thought I was done with A Thousand Lives. Then I made a second song by accident.",
+      "href": "/back-to-your-name/",
+      "sharePath": "/updates/release-back-to-your-name/",
+      "cta": "Play Back to Your Name",
+      "featured": false,
+      "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
+      "cardLines": [
+        "Back to",
+        "Your Name"
+      ],
+      "cardTag": "Melodic dubstep",
+      "cardSummary": "Same words as A Thousand Lives. MusicSubject on vocals. A heavier drop.",
+      "badge": "New release",
+      "intent": "heavy"
+    }
+  ]
 }

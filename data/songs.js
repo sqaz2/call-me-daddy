@@ -1,6 +1,132 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "numbness-as-a-trap",
+    "title": "Numbness as a Trap",
+    "artist": "MusicSubject × Call Me Daddy",
+    "year": 2026,
+    "project": "When Things Got Heavy",
+    "description": "A ketamine song about numbness feeling like relief while becoming its own trap.",
+    "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3",
+    "cover": "/media/collections/sad-music/2026/numbness-as-a-trap/cover.jpg",
+    "experience": "/sad-music/numbness-as-a-trap/",
+    "shareToExperience": true,
+    "aliases": [
+      "Ketamine"
+    ],
+    "kind": "3 versions",
+    "variants": [
+      {
+        "id": "may-2026-remix",
+        "label": "May 2026 Remix",
+        "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3",
+        "duration": 230.24,
+        "lyricCues": "content/sources/numbness-as-a-trap-may-2026-cues.json",
+        "lyricText": "My mind won’t stop rehearsing every worst-case line\nI swallow down my own words just to buy a little time\nI’m tired of being brave in ways nobody gets to see\nTired of carrying the weight like it’s all on me\nI don’t want to feel nothing\nI just want it to hurt less\nI keep reaching for a button\nThat I know I’ll regret\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nEveryone thinks I’m steady, but I’m splitting at the seams\nI’m smiling on the surface while I’m bargaining with sleep\nI don’t want to be a problem, don’t want to be a scene\nSo I pick the quiet exit when the noise gets mean\nI don’t want to feel nothing\nBut I’m scared of all I feel\nSo I trade off my breathing\nFor something that seems real\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nIf I’m honest, I’m scared of the damage\nScared of the “one more time” turning into a habit\nScared I’ll forget how to face it\nSo I’m asking for help in the plainest language\nHold me to earth when I start to drift\nSay my name like a rope, like a grip\nI want a life I can actually live\nNot just escape in\nKetamine, I don’t want your mercy\nI don’t want my peace to be purchased\nI want morning without bargaining\nI want my body back, I want my heart in it\nKetamine, you were quiet, you were quick\nBut the silence has teeth and it makes me sick\nSo I’m choosing the hard thing: staying awake\nI’m choosing the hard thing: letting it break"
+      },
+      {
+        "id": "lofi-warehouse-echo",
+        "label": "Lo-fi Warehouse Echo",
+        "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/lofi-warehouse.mp3",
+        "duration": 225.52,
+        "lyricCues": "content/sources/numbness-as-a-trap-lofi-warehouse-cues.json",
+        "lyricText": "My mind won’t stop rehearsing every worst-case line\nI swallow down my own words just to buy a little time\nI’m tired of being brave in ways nobody gets to see\nTired of carrying the weight like it’s all on me\nI don’t want to feel nothing\nI just want it to hurt less\nI keep reaching for a button\nThat I know I’ll regret\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nEveryone thinks I’m steady, but I’m splitting at the seams\nI’m smiling on the surface while I’m bargaining with sleep\nI don’t want to be a problem, don’t want to be a scene\nSo I pick the quiet exit when the noise gets mean\nI don’t want to feel nothing\nBut I’m scared of all I feel\nSo I trade off my breathing\nFor something that seems real\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nIf I’m honest, I’m scared of the damage\nScared of the “one more time” turning into a habit\nScared I’ll forget how to face it\nSo I’m asking for help in the plainest language\nHold me to earth when I start to drift\nSay my name like a rope, like a grip\nI want a life I can actually live\nNot just escape in\nKetamine, I don’t want your mercy\nI don’t want my peace to be purchased\nI want morning without bargaining\nI want my body back, I want my heart in it\nKetamine, you were quiet, you were quick\nBut the silence has teeth and it makes me sick\nSo I’m choosing the hard thing: staying awake\nI’m choosing the hard thing: letting it break"
+      },
+      {
+        "id": "barbershop-wobble-edit",
+        "label": "Barbershop Wobble Edit",
+        "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3",
+        "duration": 215.92,
+        "lyricCues": "content/sources/numbness-as-a-trap-barbershop-wobble-cues.json",
+        "lyricText": "My mind won’t stop rehearsing every worst-case line\nI swallow down my own words just to buy a little time\nI’m tired of being brave in ways nobody gets to see\nTired of carrying the weight like it’s all on me\nI don’t want to feel nothing\nI just want it to hurt less\nI keep reaching for a button\nThat I know I’ll regret\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nEveryone thinks I’m steady, but I’m splitting at the seams\nI’m smiling on the surface while I’m bargaining with sleep\nI don’t want to be a problem, don’t want to be a scene\nSo I pick the quiet exit when the noise gets mean\nI don’t want to feel nothing\nBut I’m scared of all I feel\nSo I trade off my breathing\nFor something that seems real\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nIf I’m honest, I’m scared of the damage\nScared of the “one more time” turning into a habit\nScared I’ll forget how to face it\nSo I’m asking for help in the plainest language\nHold me to earth when I start to drift\nSay my name like a rope, like a grip\nI want a life I can actually live\nNot just escape in\nKetamine, I don’t want your mercy\nI don’t want my peace to be purchased\nI want morning without bargaining\nI want my body back, I want my heart in it\nKetamine, you were quiet, you were quick\nBut the silence has teeth and it makes me sick\nSo I’m choosing the hard thing: staying awake\nI’m choosing the hard thing: letting it break"
+      }
+    ],
+    "date": "2026-05"
+  },
+  {
+    "id": "back-to-your-name",
+    "title": "Back to Your Name",
+    "artist": "MusicSubject x CallMeDaddy",
+    "year": 2026,
+    "month": 12,
+    "date": "2026-12-15",
+    "aliases": [
+      "A 1000 Lives",
+      "A Thousand Lives (MusicSubject vocal)"
+    ],
+    "description": "MusicSubject sings the words from A Thousand Lives over a heavier dubstep beat. At two minutes, the bass drops out and he hangs on one word, “favorite.”",
+    "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3",
+    "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
+    "experience": "/back-to-your-name/",
+    "shareUrl": "/back-to-your-name/?version=main",
+    "kind": "Melodic dubstep",
+    "shareToExperience": true,
+    "shareCategory": "music",
+    "shareGenre": "dubstep",
+    "discoveryMoods": [
+      "romantic",
+      "emotional",
+      "hopeful",
+      "high-energy"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "MusicSubject vocals",
+        "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3",
+        "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
+        "date": "2026-12-15",
+        "duration": 223.224,
+        "genre": "Melodic dubstep",
+        "experience": "/back-to-your-name/?version=main",
+        "shareUrl": "/back-to-your-name/?version=main",
+        "analysis": {
+          "bpmEstimate": 142.5,
+          "tempoStatus": "estimated",
+          "keyEstimate": "E-flat major",
+          "keyStatus": "provisional",
+          "analyzedAt": "2026-12-15",
+          "sourceSha256": "3f6166f6f3d70f1b25b1f989062add8c7ecebf9c5e9ed0d62636a62ea3b676e3",
+          "sourceBytes": 5872027,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "142.5",
+          "tempoAlternatives": [
+            71.3
+          ],
+          "tempoNote": "Primary tracker: 142.5 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 71.3 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: E-flat major, C minor. 2/4 profile/method votes support E-flat major; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
+        }
+      },
+      {
+        "id": "lyra",
+        "label": "Lyra voice-clone remix",
+        "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name-Lyra.mp3",
+        "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
+        "date": "2026-12-31",
+        "duration": 209.6,
+        "genre": "Melodic dubstep",
+        "experience": "/back-to-your-name/?version=lyra",
+        "shareUrl": "/back-to-your-name/?version=lyra",
+        "analysis": {
+          "bpmEstimate": 139.9,
+          "tempoStatus": "estimated",
+          "keyEstimate": "E-flat major",
+          "keyStatus": "estimated",
+          "analyzedAt": "2026-12-31",
+          "sourceSha256": "dbfc9fba2d93a32e9e3e90f2de36418a3e44e5ce63085ce78ca9009715027728",
+          "sourceBytes": 4878437,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "139.9",
+          "tempoAlternatives": [
+            70
+          ],
+          "tempoNote": "Primary tracker: 139.9 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 70.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: E-flat major, G minor. 3/4 profile/method votes support E-flat major; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
+        }
+      }
+    ]
+  },
+  {
     "id": "is-it-real-x-check-your-bag",
     "title": "Is It Real × Check Your Bag",
     "artist": "Call Me Daddy",
@@ -926,89 +1052,6 @@ window.CMD_SONGS = [
           "method": "Spectral flux autocorrelation and Krumhansl–Schmuckler pitch profiles across the full recording and four sections.",
           "tempoNote": "Strong peaks at 139.9 BPM and 69.9 BPM in half time.",
           "keyNote": "C minor ranked first in all four sections. C major scored nearly as high in the outro."
-        }
-      }
-    ]
-  },
-  {
-    "id": "back-to-your-name",
-    "title": "Back to Your Name",
-    "artist": "MusicSubject x CallMeDaddy",
-    "year": 2026,
-    "month": 12,
-    "date": "2026-12-15",
-    "aliases": [
-      "A 1000 Lives",
-      "A Thousand Lives (MusicSubject vocal)"
-    ],
-    "description": "MusicSubject sings the words from A Thousand Lives over a heavier dubstep beat. At two minutes, the bass drops out and he hangs on one word, “favorite.”",
-    "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3",
-    "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
-    "experience": "/back-to-your-name/",
-    "shareUrl": "/back-to-your-name/?version=main",
-    "kind": "Melodic dubstep",
-    "shareToExperience": true,
-    "shareCategory": "music",
-    "shareGenre": "dubstep",
-    "discoveryMoods": [
-      "romantic",
-      "emotional",
-      "hopeful",
-      "high-energy"
-    ],
-    "variants": [
-      {
-        "id": "main",
-        "label": "MusicSubject vocals",
-        "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3",
-        "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
-        "date": "2026-12-15",
-        "duration": 223.224,
-        "genre": "Melodic dubstep",
-        "experience": "/back-to-your-name/?version=main",
-        "shareUrl": "/back-to-your-name/?version=main",
-        "analysis": {
-          "bpmEstimate": 142.5,
-          "tempoStatus": "estimated",
-          "keyEstimate": "E-flat major",
-          "keyStatus": "provisional",
-          "analyzedAt": "2026-12-15",
-          "sourceSha256": "3f6166f6f3d70f1b25b1f989062add8c7ecebf9c5e9ed0d62636a62ea3b676e3",
-          "sourceBytes": 5872027,
-          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
-          "bpmRange": "142.5",
-          "tempoAlternatives": [
-            71.3
-          ],
-          "tempoNote": "Primary tracker: 142.5 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 71.3 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
-          "keyNote": "Global candidates: E-flat major, C minor. 2/4 profile/method votes support E-flat major; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
-        }
-      },
-      {
-        "id": "lyra",
-        "label": "Lyra voice-clone remix",
-        "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name-Lyra.mp3",
-        "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
-        "date": "2026-12-31",
-        "duration": 209.6,
-        "genre": "Melodic dubstep",
-        "experience": "/back-to-your-name/?version=lyra",
-        "shareUrl": "/back-to-your-name/?version=lyra",
-        "analysis": {
-          "bpmEstimate": 139.9,
-          "tempoStatus": "estimated",
-          "keyEstimate": "E-flat major",
-          "keyStatus": "estimated",
-          "analyzedAt": "2026-12-31",
-          "sourceSha256": "dbfc9fba2d93a32e9e3e90f2de36418a3e44e5ce63085ce78ca9009715027728",
-          "sourceBytes": 4878437,
-          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
-          "bpmRange": "139.9",
-          "tempoAlternatives": [
-            70
-          ],
-          "tempoNote": "Primary tracker: 139.9 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 70.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
-          "keyNote": "Global candidates: E-flat major, G minor. 3/4 profile/method votes support E-flat major; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
         }
       }
     ]
@@ -2631,16 +2674,6 @@ window.CMD_SONGS = [
     project:'When Things Got Heavy', description:'A relationship song with more history behind it.',
     audio:'/media/collections/sad-music/2026/couple-friends-couple-calls/main.mp3', cover:'/media/collections/sad-music/2026/couple-friends-couple-calls/cover.jpg', experience:'/sad-music/couple-friends-couple-calls/', kind:'song',
     variants:[{id:'late-night-warehouse',label:'Late Night Warehouse Mix',audio:'/media/collections/sad-music/2026/couple-friends-couple-calls/main.mp3'}]
-  },
-  {
-    id:'numbness-as-a-trap', title:'Numbness as a Trap', artist:'MusicSubject × Call Me Daddy', year:2026,
-    project:'When Things Got Heavy', description:'A ketamine song about numbness feeling like relief while becoming its own trap.',
-    audio:'/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3', cover:'/media/collections/sad-music/2026/numbness-as-a-trap/cover.jpg', experience:'/sad-music/numbness-as-a-trap/', shareToExperience:true, aliases:['Ketamine'], kind:'3 versions',
-    variants:[
-      {id:'may-2026-remix',label:'May 2026 Remix',audio:'/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3',duration:230.24,lyricCues:'content/sources/numbness-as-a-trap-may-2026-cues.json'},
-      {id:'lofi-warehouse-echo',label:'Lo-fi Warehouse Echo',audio:'/media/collections/sad-music/2026/numbness-as-a-trap/lofi-warehouse.mp3',duration:225.52,lyricCues:'content/sources/numbness-as-a-trap-lofi-warehouse-cues.json'},
-      {id:'barbershop-wobble-edit',label:'Barbershop Wobble Edit',audio:'/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3',duration:215.92,lyricCues:'content/sources/numbness-as-a-trap-barbershop-wobble-cues.json'}
-    ]
   },
   {
     id:'never-come-back-down', title:'Never Come Back Down', artist:'MusicSubject × Call Me Daddy', year:2026,

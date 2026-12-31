@@ -12,11 +12,23 @@
   let filter = 'all', expanded = false;
   const versions = song => song.variants?.length ? song.variants : [{ id: 'main', label: song.kind || 'Main version', audio: song.audio }];
   const row = (song, variant) => window.CMDShortLinks?.rowForTrack({ songId: song.id, variantId: variant.id });
-  const date = song => Math.max(0, ...(window.CMD_BRIEFING?.entries || []).filter(e => e.songId === song.id).map(e => Date.parse(e.published) || 0), Date.parse(song.published || song.date) || 0);
-  const dates = new Map(songs.map(song => [song.id, date(song)]));
+  const dates = new Map(songs.map(song => [song.id, Date.parse(song.published || song.date) || 0]));
+  const featured = new Map();
+  for (const entry of window.CMD_BRIEFING?.entries || []) {
+    const published = Date.parse(entry.published);
+    if (!dates.has(entry.songId) || !Number.isFinite(published)) continue;
+    dates.set(entry.songId, Math.max(dates.get(entry.songId), published));
+    if (entry.featured && published > (featured.get(entry.songId)?.published || 0)) {
+      featured.set(entry.songId, { published, entry });
+    }
+  }
   const destination = (song, variant, exact = false) => {
     if (song.albumMode === 'random') return exact ? variant.experience : song.experience;
-    if (exact && variant?.audio) return `/music/?song=${encodeURIComponent(song.id)}&version=${encodeURIComponent(variant.id)}`;
+    if (exact && variant?.audio) {
+      const target = song.shareToExperience && row(song, variant)?.target;
+      if (target && target.startsWith('/') && new URL(target, location.origin).searchParams.get('version') === variant.id) return target;
+      return `/music/?song=${encodeURIComponent(song.id)}&version=${encodeURIComponent(variant.id)}`;
+    }
     return song.experience || `/music/?song=${encodeURIComponent(song.id)}${variant?.id ? `&version=${encodeURIComponent(variant.id)}` : ''}`;
   };
   const styleMatch = song => filter === 'all' || versions(song).some(v => {
@@ -44,15 +56,18 @@
     results.innerHTML = visible.length ? visible.map(song => {
       const variants = versions(song);
       const specific = query && variants.find(v => search.normalize(`${v.id} ${v.label || ''}`).includes(normalized));
-      const preferred = specific || variants[0];
-      const href = destination(song, preferred, Boolean(specific));
+      // A new remix should lead Quick picks without replacing the song's original.
+      const pick = quick && song.albumMode !== 'random' && variants.length > 1 && featured.get(song.id)?.entry;
+      const promoted = pick?.variantId && variants.find(v => v.id === pick.variantId);
+      const preferred = specific || promoted || variants[0];
+      const href = (promoted && pick.href) || destination(song, preferred, Boolean(specific || promoted));
       const image = preferred.cover || song.cover;
       const title = song.albumMode !== 'random' && preferred.title || song.title;
       const category = row(song, preferred)?.shareCategory === 'jokes' ? 'Jokes & satire' : '';
       const caption = [category, song.albumMode === 'random' ? `${variants.length} songs + videos` : variants.length > 1 ? `${variants.length} versions` : 'Song'].filter(Boolean).join(' · ');
-      const detail = specific ? specific.edition || specific.label : caption;
+      const detail = specific || promoted ? preferred.edition || preferred.label || caption : caption;
       return `<article class="home-song" role="listitem" data-home-song="${safe(song.id)}">
-        <a class="home-song-open" href="${safe(href)}" aria-label="Open ${safe(title)}${specific ? ` — ${safe(detail)}` : ''}">
+        <a class="home-song-open" href="${safe(href)}" aria-label="Open ${safe(title)}${specific || promoted ? ` — ${safe(detail)}` : ''}">
           <span class="home-song-art">${image ? `<img src="${safe(image)}" alt="" loading="lazy" decoding="async">` : '<span aria-hidden="true">♪</span>'}</span>
           <span class="home-song-copy"><strong>${safe(title)}</strong><small>${safe(detail)}</small></span><span class="home-song-arrow" aria-hidden="true">→</span>
         </a>
