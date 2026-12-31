@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { syncSongLinks } from './sync-song-links.mjs';
@@ -9,6 +10,7 @@ const checkOnly = process.argv.includes('--check');
 const problems = [];
 
 const markers = {
+  android: ['  // RELEASE-MANIFEST:ANDROID:START', '  // RELEASE-MANIFEST:ANDROID:END'],
   songs: ['  // RELEASE-MANIFEST:SONGS:START', '  // RELEASE-MANIFEST:SONGS:END'],
   lyrics: ['    // RELEASE-MANIFEST:LYRICS:START', '    // RELEASE-MANIFEST:LYRICS:END'],
   updates: ['    // RELEASE-MANIFEST:UPDATES:START', '    // RELEASE-MANIFEST:UPDATES:END'],
@@ -231,6 +233,16 @@ let radioExpected = replaceBlock(radioOriginal, markers.radio, radioBody);
 
 const latestPublished = releases[0]?.update?.published;
 if (latestPublished) briefingExpected = briefingExpected.replace(/updated:\s*"[^"]*"/, `updated: ${JSON.stringify(latestPublished)}`);
+
+// Released Android clients load songs.js but not briefing.js. Send only the
+// fields Home uses to rank songs and choose the featured recording. The older
+// upload modules extend this same list before catalog-cycle.js runs.
+const feed = { window: {} };
+vm.runInNewContext(briefingExpected, feed, { filename: 'data/briefing.js', timeout: 1000 });
+const appEntries = feed.window.CMD_BRIEFING.entries.filter(e => e.songId)
+  .map(({songId, published, variantId, featured, type}) => ({songId, published, variantId, featured, type}));
+const appBody = appEntries.map(entry => `  ${JSON.stringify(entry)},`).join('\n');
+songsExpected = replaceBlock(songsExpected, markers.android, appBody);
 
 const origin = 'https://callmedaddy.musicsubject.com';
 const sitemapBase = withoutBlock(sitemapOriginal, markers.sitemap);

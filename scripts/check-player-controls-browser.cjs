@@ -79,6 +79,10 @@ const {chromium}=require('playwright');
   await dock.getByText('Up next & listening options',{exact:true}).click();
   await page.setViewportSize({width:320,height:720});
   const browsed=page.frames().find(f=>f.parentFrame()&&new URL(f.url()).pathname==='/');
+  // The Search songs link has a fragment. Wait for the destination and
+  // its initial anchor scroll before measuring the bottom of the page.
+  await browsed.waitForLoadState('load');
+  await browsed.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
   // Resizing and expanding the dock update iframe clearance on the next animation
   // frame. A fixed padding threshold can match the previous viewport's layout.
   await browsed.waitForFunction(()=>{

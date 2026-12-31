@@ -2692,3 +2692,104 @@ window.CMD_SONGS = [
     ]
   }
 ];
+
+// Shared by Home and the native catalogue. Keep canonical song dates, slot
+// numbers and recording order independent of when a remix is announced.
+window.CMDReleaseIndex = (songs, entries = []) => {
+  const dates = new Map(songs.map(song => [song.id, Date.parse(song.published || song.date) || 0]));
+  const featured = new Map();
+  for (const entry of entries) {
+    const published = Date.parse(entry.published);
+    if (!dates.has(entry.songId) || !Number.isFinite(published) ||
+        /^(site update|sharing|listening path)\b/i.test(entry.type || '')) continue;
+    dates.set(entry.songId, Math.max(dates.get(entry.songId), published));
+    if (entry.featured && published > (featured.get(entry.songId)?.published || 0)) {
+      featured.set(entry.songId, { published, entry });
+    }
+  }
+  const compare = (a, b) => dates.get(b.id) - dates.get(a.id) || a.title.localeCompare(b.title);
+  const pick = song => song.albumMode !== 'random' && song.variants?.length > 1 && featured.get(song.id)?.entry;
+  return { dates, compare, pick };
+};
+
+if (typeof location !== 'undefined' && location.origin === 'https://appassets.androidplatform.net') {
+  window.CMD_BRIEFING = {entries: [
+  // RELEASE-MANIFEST:ANDROID:START
+  {"songId":"numbness-as-a-trap","published":"2026-12-31T07:32:55-07:00","variantId":"may-2026-remix","featured":true,"type":"New lyric video"},
+  {"songId":"back-to-your-name","published":"2026-12-31T07:27:23-07:00","variantId":"lyra","featured":true,"type":"New version"},
+  {"songId":"is-it-real-x-check-your-bag","published":"2026-12-30T21:06:00-06:00","variantId":"full-mix","featured":true,"type":"New mix"},
+  {"songId":"is-it-real-x-check-your-bag","published":"2026-12-30T20:45:00-06:00","variantId":"story-mix","featured":false,"type":"New mix"},
+  {"songId":"time-after-time","published":"2026-12-29T09:30:00-06:00","variantId":"video-mix","featured":true,"type":"New video"},
+  {"songId":"the-tune-of-magical-song","published":"2026-12-29T07:20:00-06:00","variantId":"single-edit","featured":true,"type":"New edit"},
+  {"songId":"i-need-love","published":"2026-12-29T06:00:00-07:00","variantId":"one-more-try","featured":true,"type":"New version"},
+  {"songId":"care-and-walk-away","published":"2026-12-28T22:17:00-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"archive-nuride-away","published":"2026-12-27T10:38:00-06:00","variantId":"ultimate-cut","featured":true,"type":"New mix"},
+  {"songId":"im-santa-baby","published":"2026-12-23T11:55:00-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"gimme-a-minute","published":"2026-12-22T13:00:00-06:00","featured":true,"type":"New release"},
+  {"songId":"silence-is-violence","published":"2026-12-21T21:14:00-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"krampus","published":"2026-12-18T20:16:00-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"motherfuckin-grinch","published":"2026-12-18T13:05:00-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"back-to-your-name","published":"2026-12-15T20:12:47-06:00","variantId":"main","featured":false,"type":"New release"},
+  {"songId":"a-thousand-lives","published":"2026-12-15T02:01:35-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"crazy-2026","published":"2026-12-07T13:30:57-07:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"time-after-time","published":"2026-12-03T20:21:35-07:00","variantId":"main","featured":false,"type":"New release"},
+  {"songId":"both-feet-down","published":"2026-12-02T15:59:30-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"roast-me-gentle","published":"2026-12-02T15:59:30-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"the-roads-were-bad","published":"2026-12-02T15:59:30-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"eternal-room","published":"2026-10-23T12:00:00-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"calculated-grind","published":"2026-10-22T18:00:00-06:00","variantId":"short-version","featured":true,"type":"Release update"},
+  {"songId":"calculated-grind","published":"2026-10-22T14:30:00-06:00","variantId":"main","featured":false,"type":"Release update"},
+  {"songId":"calculated-grind","published":"2026-10-22T12:30:00-06:00","variantId":"main","featured":false,"type":"New release"},
+  {"songId":"nomadic-hustla","published":"2026-10-21T06:45:00-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"everybody-thinks-theyre-hot","published":"2026-10-20T00:24:00-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"big-dick-willy","published":"2026-10-19T15:00:00-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"her-story","published":"2026-10-19T01:20:14-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"live-it-right","published":"2026-10-18T20:39:40-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"sqaz-kill-you","published":"2026-10-17T19:52:40-06:00","variantId":"main","featured":true,"type":"Archive rework"},
+  {"songId":"this-is-my-story","published":"2026-10-14T22:33:48-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"come-sit-here-with-me","published":"2026-10-14T10:07:00-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"keep-building-your-future","published":"2026-10-11T10:36:00-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"turning-invisible","published":"2026-10-10T16:26:57-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"running-a-monopoly","published":"2026-10-08T20:58:10-06:00","variantId":"main","featured":true,"type":"New release"},
+  {"songId":"times-are-coming","published":"2026-10-01T20:26:14-06:00","variantId":"mastered","featured":true,"type":"New version"},
+  {"songId":"times-are-coming","published":"2026-10-01T09:42:49-06:00","variantId":"main","featured":false,"type":"New release"},
+  {"songId":"since-before-youtube","published":"2026-09-30T12:17:48-06:00","variantId":"final","featured":true,"type":"New release"},
+  {"songId":"8-walmart-parking-lot","published":"2026-09-29T21:32:28-06:00","featured":true,"type":"New release"},
+  {"songId":"nobody-wants-to-listen","published":"2026-09-29T21:32:27-06:00","featured":true,"type":"New release"},
+  {"songId":"2010-wows","published":"2026-09-29T21:32:26-06:00","variantId":"gangster-as-fuck-remix","featured":true,"type":"New version"},
+  {"songId":"2010-wows","published":"2026-09-29T19:24:05-06:00","variantId":"close-my-eyes-ai-mix","featured":false,"type":"New version"},
+  {"songId":"the-games-she-hates","published":"2026-09-25T01:20:00Z","featured":true,"type":"Poem to song · three versions + bonus"},
+  {"songId":"make-me-an-animal","published":"2026-09-12T16:37:47Z","featured":true,"type":"New version"},
+  {"songId":"cheap-to-inform","published":"2026-09-11T01:00:00-06:00","featured":true,"type":"New release"},
+  {"songId":"canadian-crop-dusting","published":"2026-09-10T01:40:00Z","featured":true,"type":"New remix"},
+  {"songId":"everybody-else-less","published":"2026-09-09T12:17:18Z","featured":true,"type":"From the August collection"},
+  {"songId":"set-a-table-for-two","published":"2026-09-07T20:55:00-06:00","featured":true,"type":"New release · two cuts"},
+  {"songId":"satans-loan","published":"2026-09-07T12:00:00-06:00","featured":true,"type":"New release · highlight"},
+  {"songId":"superstore-effect","published":"2026-09-06T06:30:00-06:00","featured":true,"type":"New release · civic satire"},
+  {"songId":"twas-the-tism-mlord","published":"2026-09-02T07:05:00-06:00","featured":true,"type":"New release · final edit"},
+  {"songId":"the-tune-of-magical-song","published":"2026-08-25T06:22:00-06:00","variantId":"deep-dark-dubstep-drop-remastered","featured":false,"type":"Archive rework"},
+  {"songId":"stomp-clamp","published":"2026-09-10T10:30:00Z","featured":true,"type":"Two-song V6 release"},
+  {"songId":"where-the-teeth-are-kept","published":"2026-08-25T07:06:00-06:00","featured":true,"type":"New release"},
+  {"songId":"one-million-dollars","published":"2026-08-25T07:05:00-06:00","featured":true,"type":"Satire"},
+  {"songId":"where-the-bad-girls-at","published":"2026-08-25T07:04:00-06:00","featured":true,"type":"Two-version release"},
+  {"songId":"will-to-live","published":"2026-08-25T07:03:00-06:00","type":"New version"},
+  {"songId":"the-loudest-one-in-my-head","published":"2026-08-25T06:51:00-06:00","featured":true,"type":"New release"},
+  {"songId":"mind-at-war","published":"2026-08-25T06:50:00-06:00","featured":true,"type":"New release"},
+  {"songId":"ashes-in-eastwood","published":"2026-08-25T06:49:00-06:00","featured":true,"type":"Satire"},
+  {"songId":"shooting-star","published":"2026-08-25T06:48:00-06:00","featured":true,"type":"Archive find"},
+  {"songId":"where-monsters-are","published":"2026-08-25T06:25:00-06:00","featured":true,"type":"Latest version"},
+  {"songId":"hard-earned-light","published":"2026-08-25T06:24:00-06:00","featured":true,"type":"New release"},
+  {"songId":"survival-mode","published":"2026-08-25T06:23:00-06:00","featured":true,"type":"New release"},
+  {"songId":"side-chick-finder","published":"2026-08-25T06:10:00-06:00","featured":true,"type":"New release"},
+  {"songId":"one-brick","published":"2026-08-25T06:09:00-06:00","featured":true,"type":"New release"},
+  {"songId":"numbness-as-a-trap","published":"2026-08-25T06:08:00-06:00","type":"New version"},
+  {"songId":"did-armando-die-after-you-held-his-beer","published":"2026-08-23","featured":true,"type":"New release"},
+  {"songId":"id-pick-you-first","published":"2026-08-21","featured":true,"type":"New release"},
+  {"songId":"level-up","published":"2026-08-18","featured":true,"type":"New release"},
+  {"songId":"back-to-sticks","published":"2026-08-17","featured":true,"type":"New release"},
+  {"songId":"funhouse-meltdown","published":"2026-08-17","featured":true,"type":"New release"},
+  {"songId":"namaste-hamster","published":"2026-08-16","featured":true,"type":"New release"},
+  {"songId":"cut-from-the-same-fabric-instrumental","published":"2026-08","featured":true,"type":"Interactive release"},
+  // RELEASE-MANIFEST:ANDROID:END
+  ]};
+}

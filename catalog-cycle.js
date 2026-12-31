@@ -435,6 +435,26 @@
   // catalogue into their bundled newest-first player. Keep optional recordings
   // out of that older client too; website choices belong to the website origin.
   if(location.origin==='https://appassets.androidplatform.net'){
-    window.CMD_SONGS=(window.CMD_SONGS||[]).filter(isRotationAllowed);
+    const songs=(window.CMD_SONGS||[]).filter(isRotationAllowed);
+    const releases=window.CMDReleaseIndex?.(songs,window.CMD_BRIEFING?.entries);
+    // Both installed app builds sort on date and choose the cut matching
+    // song.audio. Adapt only their copy; leave saved queues and slot order alone.
+    window.CMD_SONGS=!releases?songs:songs.sort(releases.compare).map(song=>{
+      const published=releases.dates.get(song.id);
+      const result=published?{...song,date:new Date(published).toISOString()}:{...song};
+      const pick=releases.pick(song);
+      const cut=pick?.variantId && song.variants.find(v=>v.id===pick.variantId && v.audio);
+      if(!cut)return result;
+      result.audio=cut.audio;
+      result.cover=cut.cover||song.cover;
+      const label=cut.edition||cut.label;
+      if(label && !/^(main( version)?|original|song)$/i.test(label)){
+        // Older app rows show kind. Retain genre words for their text filters.
+        const kind=song.kind||'';
+        result.kind=kind && !/^\d+ versions?$/i.test(kind) && !label.toLowerCase().includes(kind.toLowerCase())
+          ? label+' · '+kind : label;
+      }
+      return result;
+    });
   }
 })();

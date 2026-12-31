@@ -2,6 +2,8 @@
 
 Installable Android music app with a local listening interface and an Android Media3 playback service. The app reads the production MusicSubject catalogue on launch, on Refresh, and when returning after two minutes. Publishing through the existing song workflow updates the app without rebuilding it.
 
+Home's Quick picks and the Android catalogue share the release index in `data/songs.js`. Run `node scripts/sync-releases.mjs` after editing the release feed. The generated Android entries travel with the songs, not in a second network request. On the Android asset origin, `catalog-cycle.js` supplies the latest announcement date and featured audio to installed clients before they cache the list. This updates both the visible order and Newest first without changing song IDs, version slots, website defaults, or the queue already playing. Android lists locally playable songs only, with one row per song. Run `node --test tests/android-releases.test.js android/tests/catalog.test.cjs` to verify.
+
 ## Included in 0.1.4
 
 - Artwork-first playback, song search, genre filters, local saved songs and exact version selection.

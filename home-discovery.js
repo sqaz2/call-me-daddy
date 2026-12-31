@@ -12,16 +12,7 @@
   let filter = 'all', expanded = false;
   const versions = song => song.variants?.length ? song.variants : [{ id: 'main', label: song.kind || 'Main version', audio: song.audio }];
   const row = (song, variant) => window.CMDShortLinks?.rowForTrack({ songId: song.id, variantId: variant.id });
-  const dates = new Map(songs.map(song => [song.id, Date.parse(song.published || song.date) || 0]));
-  const featured = new Map();
-  for (const entry of window.CMD_BRIEFING?.entries || []) {
-    const published = Date.parse(entry.published);
-    if (!dates.has(entry.songId) || !Number.isFinite(published)) continue;
-    dates.set(entry.songId, Math.max(dates.get(entry.songId), published));
-    if (entry.featured && published > (featured.get(entry.songId)?.published || 0)) {
-      featured.set(entry.songId, { published, entry });
-    }
-  }
+  const releases = window.CMDReleaseIndex(songs, window.CMD_BRIEFING?.entries);
   const destination = (song, variant, exact = false) => {
     if (song.albumMode === 'random') return exact ? variant.experience : song.experience;
     if (exact && variant?.audio) {
@@ -44,7 +35,7 @@
         const difference = rank(a) - rank(b);
         if (difference) return difference;
       }
-      return dates.get(b.id) - dates.get(a.id) || a.title.localeCompare(b.title);
+      return releases.compare(a, b);
     });
     const quick = !query && filter === 'all' && !expanded;
     const visible = quick ? matching.slice(0, 4) : matching;
@@ -57,7 +48,7 @@
       const variants = versions(song);
       const specific = query && variants.find(v => search.normalize(`${v.id} ${v.label || ''}`).includes(normalized));
       // A new remix should lead Quick picks without replacing the song's original.
-      const pick = quick && song.albumMode !== 'random' && variants.length > 1 && featured.get(song.id)?.entry;
+      const pick = quick && releases.pick(song);
       const promoted = pick?.variantId && variants.find(v => v.id === pick.variantId);
       const preferred = specific || promoted || variants[0];
       const href = (promoted && pick.href) || destination(song, preferred, Boolean(specific || promoted));
