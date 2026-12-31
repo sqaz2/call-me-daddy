@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/share.css">
   <link rel="stylesheet" href="/a-thousand-lives/lives.css?v=20261215-pair">
+<style>.version-choices{display:grid;gap:.55rem;margin:1rem 0}.version-choices button{display:flex;align-items:center;gap:.6rem;padding:.75rem 1rem;border:1px solid var(--hairline);border-radius:12px;background:#ffffff08;color:var(--cream);font:inherit;text-align:left;cursor:pointer;min-height:44px}.version-choices button[aria-pressed=true]{border-color:#f4b5ac;background:#f4b5ac15}.version-choices small{margin-left:auto;color:var(--shade)}.version-choices .cut-icon{width:1em}.lives [hidden]{display:none!important}#releaseLyrics button:disabled{cursor:default;opacity:1}#lyraStory{margin-top:1.5rem}</style>
 </head>
 <body class="song-release lives back-to-your-name" data-song-id="back-to-your-name" data-radio-intent="heavy" data-default-version="main">
 <a class="skip" href="#listen">Skip to the music</a>
@@ -46,7 +47,7 @@
       </button>
     </div>
     <div class="intro">
-      <div class="genre"><i aria-hidden="true"></i> Dubstep · MusicSubject on vocals</div>
+      <div class="genre"><i aria-hidden="true"></i> Dubstep · <span id="releaseCutLabel">MusicSubject vocals</span></div>
       <h1 id="title">Back to <em>Your Name</em></h1>
       <p class="line" id="line">Every road I take somehow<br>Keeps bringing me back to your name</p>
       <div class="transport">
@@ -69,15 +70,16 @@
           <div class="times"><span id="elapsed">0:00</span><span id="releaseDuration">3:43</span></div>
         </div>
       </div>
+      <div class="version-choices" aria-label="Choose a recording"><button type="button" data-cut="main" aria-pressed="true"><span class="cut-icon">▶</span> MusicSubject vocals <small>3:43</small></button><button type="button" data-cut="lyra" aria-pressed="false"><span class="cut-icon">▶</span> Lyra voice-clone remix <small>3:30</small></button></div>
       <p id="releaseStatus" role="status" class="sr">Tap the artwork to play.</p>
       <noscript><a href="/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3">Play the MP3</a></noscript>
       <nav class="actions" aria-label="Song links">
         <a href="#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h11M4 15h15M4 20h8"/></svg>Lyrics</a>
-        <a href="/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3" download="Back-to-Your-Name.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download MP3</a>
+        <a id="versionDownload" href="/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3" download="Back-to-Your-Name.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download MP3</a>
       </nav>
     </div>
   </section>
-  <section class="note" aria-labelledby="noteTitle">
+  <section class="note" id="originalStory" aria-labelledby="noteTitle">
     <div class="ornament" aria-hidden="true">✦</div>
     <h2 id="noteTitle">I thought I was done<br><em>with A Thousand Lives.</em></h2>
     <p>Then I made a second song by accident. Same words, MusicSubject on vocals, and a whole different feel.</p>
@@ -89,12 +91,13 @@
       <span aria-hidden="true">→</span>
     </a>
   </section>
+  <section class="note" id="lyraStory" aria-labelledby="lyraStoryTitle"><div class="ornament" aria-hidden="true">✦</div><h2 id="lyraStoryTitle">Would our souls <em>still recognize each other?</em></h2><p>This version is for the women who believe some connections go deeper than coincidence. I used a clone of my own voice, made with my AKG Lyra microphone, to make these words feel more personal. If we met in another lifetime, under different circumstances, would our souls still recognize each other?</p></section>
   <section id="words" aria-labelledby="wordsTitle">
     <div class="aside">
       <h2 id="wordsTitle">Lyrics</h2>
-      <p>Tap a line to hear it.</p>
+      <p id="wordsHelp">Tap a line to hear it in the original recording.</p>
     </div>
-    <div id="releaseLyrics" data-version="main" data-breaks="68.55 137.15 192">
+    <div id="releaseLyrics" data-version="main" data-lyrics-version="main" data-breaks="68.55 137.15 192">
       <p>
         <button type="button" data-at="21.18">Maybe I'd wake up somewhere new</button>
         <button type="button" data-at="28.08">Maybe the whole world would rearrange</button>
@@ -139,12 +142,12 @@
   <section id="share" aria-labelledby="sendTitle">
     <div class="ornament" aria-hidden="true">✦</div>
     <h2 id="sendTitle">Whose name did <em>you hear?</em></h2>
-    <div data-share data-share-title="Back to Your Name — MusicSubject x CallMeDaddy" data-share-label="Send them the song" data-share-url="https://callmedaddy.musicsubject.com/back-to-your-name/?version=main" data-share-text="I got two songs out of the same words by accident."></div>
+    <div id="releaseShare" data-share data-share-title="Back to Your Name — MusicSubject x CallMeDaddy" data-share-label="Send them the song" data-share-url="https://callmedaddy.musicsubject.com/back-to-your-name/?version=main" data-share-text="I got two songs out of the same words by accident."></div>
   </section>
 </main>
 <footer class="frame"><a href="/music/">← All music</a><a href="#listen">Back to the song ↑</a></footer>
 <audio id="releaseAudio" preload="none" hidden></audio>
-<script src="/data/songs.js?v=20261215-name"></script>
+<script src="/data/songs.js?v=20261231-lyra"></script>
 <script src="/data/song-lyrics.js?v=20261215-name"></script>
 <script src="/data/archive-catalog.js?v=20260824-3"></script>
 <script src="/data/radio-intents.js?v=20261215-name"></script>
@@ -160,6 +163,6 @@
 <script src="/continuous-playback.js?v=20260911-source-sync"></script>
 <script src="/release-page/player.js?v=20260930-1"></script>
 <script src="/share.js?v=20261215-name"></script>
-<script src="/a-thousand-lives/lives.js?v=20261215-pair"></script>
+<script src="/back-to-your-name/versions.js?v=20261231-lyra"></script>
 </body>
 </html>

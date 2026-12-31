@@ -53,6 +53,17 @@
           "tempoNote": "Primary tracker: 142.5 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 71.3 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
           "keyNote": "Global candidates: E-flat major, C minor. 2/4 profile/method votes support E-flat major; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
         }
+      },
+      {
+        "id": "lyra",
+        "label": "Lyra voice-clone remix",
+        "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name-Lyra.mp3",
+        "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
+        "date": "2026-12-31",
+        "duration": 209.6,
+        "genre": "Melodic dubstep",
+        "experience": "/back-to-your-name/?version=lyra",
+        "shareUrl": "/back-to-your-name/?version=lyra"
       }
     ]
   },

@@ -846,8 +846,16 @@
         "content/releases/2026-12-15-back-to-your-name.json",
         "back-to-your-name/index.html",
         "media/songs/2026/12/back-to-your-name/cover.jpg",
-        "media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3"
-      ]
+        "media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3",
+        "media/songs/2026/12/back-to-your-name/Back-to-Your-Name-Lyra.mp3"
+      ],
+      "variants": {
+        "lyra": {
+          "headline": "Would our souls recognize each other in another lifetime?",
+          "text": "This version is for the women who believe some connections go deeper than coincidence. I used a clone of my own voice, made with my AKG Lyra microphone, to make these words feel more personal. If we met in another lifetime, under different circumstances, would our souls still recognize each other?",
+          "description": "A new remix of Back to Your Name using a clone of my own voice made with the AKG Lyra microphone, for the women who believe in a deeper connection."
+        }
+      }
     },
     "motherfuckin-grinch": {
       "headline": "The naughty list got so long I had to take it to Staples.",
