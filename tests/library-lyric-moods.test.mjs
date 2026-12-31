@@ -35,8 +35,8 @@ test('lyrical moods, dropdowns and natural brief searches agree',()=>{
  for(const [id,entry] of Object.entries(EDITORIAL))if(entry.replaceMoods){assert.ok(entry.note,id);assert.ok(entry.moods.every(m=>MOOD_IDS.includes(m)),id);}
 });
 test('questionable lyric mappings do not invent search matches or verified lyric coverage',()=>{
- const c=buildLibraryCatalog(loadCatalog(),[],{lyrics:{'numbness-as-a-trap':{search:'stomp clamp anomalousphrase'}}});
- const s=c.find(s=>s.id==='numbness-as-a-trap');s.searchLyrics='stomp clamp anomalousphrase';
+ const c=buildLibraryCatalog(loadCatalog(),[],{lyrics:{'locked-in-these-walls':{search:'stomp clamp anomalousphrase'}}});
+ const s=c.find(s=>s.id==='locked-in-these-walls');s.searchLyrics='stomp clamp anomalousphrase';
  assert.ok(s.tracks.every(t=>!t.lyricsAvailable&&t.lyricsReview));
  assert.equal(filterCatalog([s],{q:'anomalousphrase'}).length,0);
 });

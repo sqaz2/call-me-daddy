@@ -756,8 +756,7 @@ export const EDITORIAL = {
     ],
     "source": "Artist notes (2026-10-24) and editorial review of the published lyrics / song story; moods describe the writing and intended use, not measured audio features.",
     "replaceMoods": true,
-    "note": "The published catalogue describes numbness becoming its own trap.",
-    "lyricsReview": "The indexed text duplicates I Need That Sound. The correct lyric sheet still needs matching to this song."
+    "note": "The song follows the pull of numbness through to the choice to stay present. The May and Lo-fi recording tags agree and all three versions have separate lyric timings."
   },
   "never-come-back-down": {
     "moods": [

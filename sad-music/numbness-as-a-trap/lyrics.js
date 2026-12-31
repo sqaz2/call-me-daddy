@@ -1,0 +1,149 @@
+(() => {
+  'use strict';
+  const id = document.body.dataset.songId;
+  const song = window.CMD_SONGS?.find(s => s.id === id);
+  const api = window.CMDPlayerLyrics;
+  const el = key => document.getElementById(key);
+  const panel = el('sheet'), follow = el('follow'), copy = el('copy'), hint = el('cueHint');
+  if (!api || !song?.variants?.length) {
+    hint.textContent = 'Refresh to load lyrics.';
+    return;
+  }
+  const recordings = song.variants.map(v => ({...v, src: new URL(v.audio, location.href).href}));
+  const local = el('releaseAudio');
+  let index = {}, version, cues = [], buttons = [], current = -1, following = true, timer;
+  const resetCopy = api.bindCopy(copy, () => cues, el('copyStatus'), el('copyField'));
+  function player() {
+    try { return window.top.CMDUniversalPlayer || window.CMDUniversalPlayer; }
+    catch { return window.CMDUniversalPlayer; }
+  }
+  function owner() {
+    const media = player()?.getMedia?.();
+    if (media?.isConnected) return media;
+    return local;
+  }
+  function selected() {
+    const media = owner();
+    const active = recordings.find(v => v.src === media.src);
+    const choice = document.querySelector('[data-cut][aria-pressed="true"]')?.dataset.cut;
+    return {media: active ? media : null, cut: active || recordings.find(v => v.id === choice) || recordings[0]};
+  }
+  function center(instant = false) {
+    const row = buttons[current];
+    if (!following || !row) return;
+    const top = row.offsetTop - (panel.clientHeight - row.offsetHeight) / 2;
+    panel.scrollTo({top, behavior: instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  }
+  function setFollow(on) {
+    following = on;
+    follow.textContent = on ? 'Following' : 'Follow song';
+    follow.setAttribute('aria-pressed', String(on));
+    if (on) center();
+  }
+  function jump(cut, seconds) {
+    if (selected().cut.id !== cut.id) return;
+    let media = selected().media;
+    if (!media) {
+      el('releasePlay').click();
+      media = selected().media || local;
+    } else if (media.paused || media.ended) {
+      player()?.control('play');
+    }
+    if (media.src !== cut.src) return;
+    media.currentTime = seconds;
+    setFollow(true);
+    update();
+  }
+  function show(cut) {
+    resetCopy();
+    version = cut.id;
+    const sheet = index[new URL(cut.src).pathname];
+    // Never apply another mix's timings. All three cuts share the written song.
+    const words = window.CMDSongLyrics?.lyrics(id) || '';
+    cues = sheet?.version === cut.id && sheet.cues || api.plainLyrics(words.split('\n')).split('\n').filter(Boolean).map(line => [null, line]);
+    copy.disabled = !cues.length;
+    follow.disabled = sheet?.version !== cut.id || !sheet.cues;
+    el('stage').hidden = follow.disabled;
+    hint.textContent = !cues.length ? 'Refresh to load lyrics.' :
+      !follow.disabled ? cut.label + ' · Tap a line to play from there.' : 'Lyrics only · Timing unavailable.';
+    panel.replaceChildren();
+    panel.scrollTop = 0;
+    current = -1;
+    buttons = cues.map(([at, line]) => {
+      if (!line) return null;
+      const row = document.createElement(at === null ? 'p' : 'button');
+      row.textContent = line;
+      if (at !== null) {
+        row.type = 'button';
+        row.addEventListener('click', () => jump(cut, at));
+      }
+      panel.append(row);
+      return row;
+    });
+    setFollow(!follow.disabled);
+  }
+  const sections = [[-1,'Intro'],[0,'Verse 1'],[4,'Pre-chorus'],[8,'Chorus'],[16,'Break'],
+    [17,'Verse 2'],[21,'Pre-chorus'],[25,'Chorus'],[33,'Break'],[34,'Bridge'],[42,'Final chorus'],[50,'Outro']];
+  function stamp(t) {
+    const tenths = Math.round(t * 10);
+    return Math.floor(tenths / 600) + ':' + String(Math.floor(tenths / 10) % 60).padStart(2,'0') + '.' + tenths % 10;
+  }
+  function renderStage(i, media, cut, changed) {
+    if (follow.disabled) return;
+    const time = media && !media.ended ? media.currentTime : 0;
+    const line = cues[i]?.[1];
+    const upcoming = cues.find(([at, text], n) => n > i && text);
+    const isPlaying = media && !media.ended && (time > 0 || !media.paused);
+    el('clock').textContent = stamp(time);
+    el('elapsed').style.transform = 'scaleX(' + Math.min(time / cut.duration, 1) + ')';
+    if (!line) {
+      const delay = Math.max(0, (upcoming?.[0] ?? cut.duration) - time).toFixed(1);
+      el('lead').textContent = !isPlaying ? 'Numbness as a Trap' :
+        !upcoming ? 'Outro · ' + delay + ' s' : (i < 0 ? 'Vocal starts in ' : 'Vocal returns in ') + delay + ' s';
+    }
+    if (!changed && i === current) return;
+    el('stage').classList.toggle('rest', !line);
+    el('part').textContent = line ? 'Lead' : upcoming ? 'Rest' : 'End';
+    el('section').textContent = sections.findLast(([start]) => i >= start)[1];
+    if (line) el('lead').textContent = line;
+    el('nextTime').textContent = upcoming ? 'Next   ' + stamp(upcoming[0]) : 'Call Me Daddy';
+    el('nextLine').textContent = upcoming ? upcoming[1] : 'Numbness as a Trap';
+    el('upcoming').disabled = !upcoming;
+    el('upcoming').onclick = upcoming ? () => jump(cut, upcoming[0]) : null;
+  }
+  function update() {
+    const {media, cut} = selected();
+    const changed = version !== cut.id;
+    if (changed) show(cut);
+    const next = !media || media.ended ? -1 : cues.findLastIndex(([at]) => at !== null && at <= media.currentTime);
+    renderStage(next, media, cut, changed);
+    if (next === current) return;
+    buttons[current]?.removeAttribute('aria-current');
+    current = next;
+    buttons[current]?.setAttribute('aria-current', 'true');
+    if (current === -1 && following) panel.scrollTop = 0;
+    center(changed);
+  }
+  follow.addEventListener('click', () => setFollow(!following));
+  for (const event of ['wheel', 'touchmove']) panel.addEventListener(event, () => setFollow(false), {passive:true});
+  panel.addEventListener('keydown', event => {
+    if (/^(Arrow|Page|End|Home)/.test(event.key)) setFollow(false);
+  });
+  function observe() {
+    clearInterval(timer);
+    if (document.hidden) return;
+    update();
+    // The persistent site browser may keep the playing element in another frame.
+    timer = setInterval(update, 125);
+  }
+  fetch('/data/player-lyrics.json?v=20261231-copy', {cache:'no-cache'})
+    .then(response => response.ok ? response.json() : {}).catch(() => ({})).then(data => {
+      index = data;
+      for (const evt of ['play', 'seeking', 'loadedmetadata', 'ended']) local.addEventListener(evt, update);
+      window.addEventListener('pageshow', observe);
+      window.addEventListener('pagehide', () => clearInterval(timer));
+      document.addEventListener('visibilitychange', observe);
+      window.addEventListener('resize', () => center(true));
+      observe();
+    });
+})();

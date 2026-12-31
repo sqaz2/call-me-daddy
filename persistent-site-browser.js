@@ -203,7 +203,7 @@
   function navigateInside(fromFrame,url){history.pushState({cmdView:url.href},'',url.href);if(fromFrame.contentWindow===ownerWindow)makeFrame(url);else{viewFrame=fromFrame;fromFrame.src=url.href}updatePillState()}
   document.addEventListener('play',event=>{if(isAudibleMedia(event.target))claimOwner(window)},true);
   document.addEventListener('click',event=>{
-    if(!ownerIsActive())return;const a=event.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;const url=sameOriginUrl(a.href);if(!url)return;const here=new URL(originUrl);if(url.pathname===here.pathname&&url.search===here.search&&url.hash)return;event.preventDefault();openView(url);
+    if(!ownerIsActive())return;const a=event.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;const url=sameOriginUrl(a.href);if(!url)return;const here=new URL(location.href);if(url.pathname===here.pathname&&url.search===here.search&&url.hash)return;event.preventDefault();openView(url);
   },true);
   addEventListener('message',event=>{
     if(event.origin!==location.origin)return;const frame=[...frames].find(f=>f.contentWindow===event.source);if(!frame)return;

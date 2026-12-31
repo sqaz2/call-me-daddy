@@ -72,7 +72,18 @@ test('the published lyric index keeps timestamps, breaks and separate recordings
  assert.ok(rows.every(s=>s.cues?.length||s.lines?.length));
  assert.ok(rows.find(s=>s.song==='pull-me-like-that').lines[0].startsWith('Streetlight'));
  assert.ok(!rows.some(s=>s.song==='cut-from-the-same-fabric-instrumental'));
- for(const row of rows.filter(s=>s.song==='numbness-as-a-trap'))assert.match(row.lines.join(' '),/ketamine/i);
+ const numbness=rows.filter(s=>s.song==='numbness-as-a-trap');
+ assert.equal(numbness.length,3);
+ assert.equal(new Set(numbness.map(s=>s.cues[0][0]+':'+s.cues.at(-1)[0])).size,3);
+ for(const row of numbness){
+  const words=row.cues.map(([,text])=>text).filter(Boolean);
+  assert.equal(words.length,48);
+  assert.match(words[0],/^My mind/);
+  assert.match(words[8],/^Ketamine, take me out of my head/);
+  assert.match(words.at(-1),/letting it break$/);
+  assert.doesNotMatch(words.join(' '),/stomp, stomp/i);
+  assert.equal(row.cues.at(-1)[1],'');
+ }
  for(const row of rows.filter(s=>s.song==='broke-my-mug-not-my-song'))assert.match(row.lines.join(' '),/\bmug\b/i);
  assert.ok(rows.find(s=>s.song==='namaste-hamster').lines.some(line=>/Namaste hamster/i.test(line)));
 });

@@ -100,9 +100,9 @@
     if(stationView()||document.visibilityState==='hidden'||!track||!(track.songId||track.id)||!active?.playing()||active.followPages===false)return false;
     const key=trackKey(track);
     const front=window.CMDPersistentSite?.viewingDocument?.();
-    // A track change on an open album stays on its tracklist. Following a
+    // Keep albums and live version selectors on the current page. Following a
     // second copy in a frame would cover the controls and reset scroll.
-    if(track.albumMode==='random'&&track.songId&&track.variantId&&front?.body?.dataset?.songId===track.songId){
+    if((track.albumMode==='random'||front?.body?.dataset?.liveVersions==='true')&&track.songId&&track.variantId&&front?.body?.dataset?.songId===track.songId){
       const url=new URL(location.href);
       if(url.searchParams.get('version')!==track.variantId){
         url.searchParams.set('version',track.variantId);
@@ -216,16 +216,19 @@
       .cmd-menu .cmd-universal-context,.cmd-lyric-mode{color:var(--accent);font-size:13px;font-weight:650}
       .cmd-menu .cmd-moment-copy{width:100%;margin:4px 0;padding:9px;background:#111;color:white;border:1px solid #aaa}
       .cmd-lyric-panel{width:min(850px,calc(100% - 16px));left:0;right:0;margin:auto;overflow:hidden;display:flex;flex-direction:column;padding:0}
-      .cmd-sheet-head .cmd-lyric-mode{flex:1}
+      .cmd-sheet-head .cmd-lyric-mode,.cmd-sheet-head .cmd-copy-status{flex:1 1 128px;color:var(--accent);font-size:13px;font-weight:650}
+      .cmd-sheet-head .cmd-copy-status:empty,.cmd-sheet-head .cmd-copy-status:not(:empty)+.cmd-lyric-mode{display:none}
+      .cmd-lyric-copy-field{width:95%;font-size:16px;user-select:text;-webkit-user-select:text;margin:6px auto;min-height:70px;color:white;background:#191919}
+      .cmd-universal-player .cmd-sheet-head .cmd-sheet-close{min-width:42px;justify-content:center;font-size:20px}
       .cmd-universal-player .cmd-sheet-head button[aria-pressed=true]{background:var(--accent);color:#111}
-      .cmd-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 16px;border-bottom:1px solid #ffffff21}
+      .cmd-sheet-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 8px;padding:4px 16px;border-bottom:1px solid #ffffff21}
       .cmd-lyric-lines{position:relative;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;height:min(56dvh,540px);padding:10px 12px 16px}
       .cmd-universal-player .cmd-lyric-lines button{display:block;width:100%;padding:9px;border-radius:8px;text-align:center;font-size:clamp(18px,2.3vw,32px);font-weight:700;line-height:1.35;color:#a8a8a8;white-space:normal;text-wrap:balance}
       .cmd-universal-player .cmd-lyric-lines button[aria-current=true]{color:var(--accent);background:#c7eea40c}
       @media(min-width:1400px){.cmd-universal-shell{gap:10px}.cmd-universal-player .cmd-universal-detail,.cmd-universal-times{font-size:15px}.cmd-universal-player .cmd-universal-title{font-size:17px}}
       @media(max-width:1000px){.cmd-universal-shell{gap:2px;padding-inline:6px;grid-template-columns:44px minmax(140px,1.35fr) auto minmax(72px,1fr) auto repeat(5,44px)}}
       @media(max-width:760px){
-        .cmd-sheet-head{padding:4px 8px;gap:4px}.cmd-universal-player .cmd-sheet-head button{font-size:12px;padding:6px 8px}
+        .cmd-sheet-head{padding:4px 8px;gap:0 4px}.cmd-universal-player .cmd-sheet-head button{font-size:12px;padding:6px 8px}
         .cmd-universal-shell{grid-template-columns:40px 1fr 1fr repeat(5,38px);grid-template-areas:"art copy copy like share words more close" "transport transport seek seek seek seek time time";gap:1px 0;padding:5px 5px 4px}
         .cmd-universal-player .cmd-universal-art{width:39px;height:39px}
         .cmd-universal-player .cmd-universal-title{font-size:14px}
@@ -239,6 +242,7 @@
       @media(max-width:405px){.cmd-universal-shell{grid-template-columns:40px 92px minmax(0,1fr) repeat(5,35px)}.cmd-universal-controls button,.cmd-universal-player .cmd-close,.cmd-universal-player summary{width:35px}}
       .cmd-universal-player .cmd-transport button{width:44px;height:44px}
       @media(max-width:440px){.cmd-transport{gap:0}}
+      @media(max-width:510px){.cmd-sheet-head .cmd-lyric-mode,.cmd-sheet-head .cmd-copy-status{flex-basis:100%;padding:4px 0 2px}.cmd-universal-player .cmd-sheet-head .cmd-sheet-close{margin-left:auto}}
       @media(max-height:470px){.cmd-lyric-lines{height:40dvh}.cmd-universal-player .cmd-lyric-lines button{font-size:17px;padding:6px}}
     `;
     document.head.appendChild(style);
@@ -254,7 +258,8 @@
       <div class="cmd-universal-times"><span class="cmd-universal-current">0:00</span><span>/</span><span class="cmd-universal-duration">0:00</span></div>
       <button class="cmd-show-lyrics" type="button" aria-expanded="false" aria-controls="cmd-lyrics" disabled>Lyrics</button>
       <div class="cmd-lyric-panel" id="cmd-lyrics" hidden data-no-swipe>
-        <div class="cmd-sheet-head"><span class="cmd-lyric-mode"></span><button type="button" class="cmd-match-line" hidden>Match lines</button><button type="button" class="cmd-reset-lines" hidden>Reset</button><button type="button" class="cmd-sheet-close" aria-label="Hide lyrics">×</button></div>
+        <div class="cmd-sheet-head"><span class="cmd-copy-status" role="status"></span><span class="cmd-lyric-mode"></span><button type="button" class="cmd-copy-lyrics">Copy lyrics</button><button type="button" class="cmd-match-line" hidden>Match lines</button><button type="button" class="cmd-reset-lines" hidden>Reset</button><button type="button" class="cmd-sheet-close" aria-label="Hide lyrics">×</button></div>
+        <textarea readonly hidden aria-label="Lyrics to copy" class="cmd-lyric-copy-field"></textarea>
         <div class="cmd-lyric-lines" tabindex="0" role="region" aria-label="Song lyrics"></div>
       </div>
       <details class="cmd-listening-options"><summary title="Up next &amp; listening options">Up next &amp; listening options</summary><div class="cmd-menu"><small class="cmd-universal-context">Play the site</small><p class="cmd-listening-next"></p><a class="cmd-universal-story" href="/music/">Browse music →</a> <a href="https://xmas.jokes.win/heist" target="_blank" rel="noopener">Christmas puzzle</a> <a class="cmd-my-music" href="/my-music/">My Music</a> <button class="cmd-share-moment" type="button" disabled>Share this moment · 0:00</button><p class="cmd-moment-status" role="status"></p><input class="cmd-moment-copy" aria-label="Song moment link — select and copy" type="url" readonly hidden><p>Swipe the artwork or title left for next, right for previous. Tap the title to return to the playing song.</p><button class="cmd-song-break" type="button">Take a break from this song</button><p>Skips this song and its versions for 30 days on this browser. You can still choose it directly.</p><p class="cmd-break-message" role="status"></p><button class="cmd-undo-break" type="button" hidden>Undo song break</button></div></details>
@@ -279,7 +284,7 @@
       if(nodes.options.open&&!nodes.options.contains(event.target))nodes.options.open=false;
     },true);
     if(q('.cmd-show-lyrics')&&!parentPlayer()){
-      loadFeature('CMDPlayerLyrics','/player-lyrics.js?v=20261219-1').then(feature=>{
+      loadFeature('CMDPlayerLyrics','/player-lyrics.js?v=20261231-copy').then(feature=>{
         if(!feature)return;
         lyricDisplay=feature.mount(root,seconds=>{
           if(!active)return;

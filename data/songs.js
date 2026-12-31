@@ -2619,10 +2619,11 @@ window.CMD_SONGS = [
   {
     id:'numbness-as-a-trap', title:'Numbness as a Trap', artist:'MusicSubject × Call Me Daddy', year:2026,
     project:'When Things Got Heavy', description:'A ketamine song about numbness feeling like relief while becoming its own trap.',
-    audio:'/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3', cover:'/media/collections/sad-music/2026/numbness-as-a-trap/cover.jpg', experience:'/sad-music/numbness-as-a-trap/', kind:'2 versions',
+    audio:'/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3', cover:'/media/collections/sad-music/2026/numbness-as-a-trap/cover.jpg', experience:'/sad-music/numbness-as-a-trap/', shareToExperience:true, aliases:['Ketamine'], kind:'3 versions',
     variants:[
-      {id:'may-2026-remix',label:'May 2026 Remix',audio:'/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3'},
-      {id:'lofi-warehouse-echo',label:'Lo-fi Warehouse Echo',audio:'/media/collections/sad-music/2026/numbness-as-a-trap/lofi-warehouse.mp3'}
+      {id:'may-2026-remix',label:'May 2026 Remix',audio:'/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3',duration:230.24,lyricCues:'content/sources/numbness-as-a-trap-may-2026-cues.json'},
+      {id:'lofi-warehouse-echo',label:'Lo-fi Warehouse Echo',audio:'/media/collections/sad-music/2026/numbness-as-a-trap/lofi-warehouse.mp3',duration:225.52,lyricCues:'content/sources/numbness-as-a-trap-lofi-warehouse-cues.json'},
+      {id:'barbershop-wobble-edit',label:'Barbershop Wobble Edit',audio:'/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3',duration:215.92,lyricCues:'content/sources/numbness-as-a-trap-barbershop-wobble-cues.json'}
     ]
   },
   {

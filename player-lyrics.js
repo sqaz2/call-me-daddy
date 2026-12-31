@@ -17,6 +17,42 @@
   function mark(anchors,n,t){
     return anchors.filter(([i,time])=>i<n?time<t:i>n&&time>t).concat([[n,t]]).sort((a,b)=>a[0]-b[0]);
   }
+  // Use the recording's own sheet. The rendered player includes controls,
+  // timing labels and other text that should never land on the clipboard.
+  function plainLyrics(rows){
+    return (rows||[]).map(row=>Array.isArray(row)?row[1]:row).join('\n').split(/\r?\n/)
+      .map(line=>line.replace(/^(?:\s*\[[^\]]+\])+/,'').trim())
+      .filter(line=>line&&!/^(?:(?:pre|final)[ -]?)?(?:intro|verse|chorus|bridge|outro|hook|refrain|instrumental)(?:\s*\d+)?\s*:?$/i.test(line))
+      .join('\n');
+  }
+  function bindCopy(button,getRows,status,field){
+    let attempt=0,timer;
+    function clear(){
+      attempt++;
+      clearTimeout(timer);
+      status.textContent='';
+      field.hidden=true;field.value='';
+    }
+    button.addEventListener('click',async()=>{
+      clear();
+      const id=attempt,text=plainLyrics(getRows());
+      if(!text){status.textContent='No lyrics to copy.';return}
+      let copied=false;
+      try{await navigator.clipboard.writeText(text);copied=true}catch{}
+      // A different recording may have started during a permission prompt.
+      if(id!==attempt)return;
+      if(!copied){
+        field.value=text;field.hidden=false;
+        field.focus({preventScroll:true});field.select();
+        try{copied=document.execCommand?.('copy')===true}catch{}
+        if(!copied){status.textContent='Press and hold the selected lyrics, then choose Copy.';return}
+        field.hidden=true;field.value='';button.focus({preventScroll:true});
+      }
+      status.textContent='Lyrics copied.';
+      timer=setTimeout(clear,2400);
+    });
+    return clear;
+  }
   function mount(root,seek){
     const q=s=>root.querySelector(s);
     const toggle=q('.cmd-show-lyrics'),panel=q('.cmd-lyric-panel'),lines=q('.cmd-lyric-lines');
@@ -24,6 +60,8 @@
     const match=q('.cmd-match-line'),reset=q('.cmd-reset-lines');
     let index={},path='',sheet=null,cues=[],duration=0,time=0,ended=false;
     let current=-1,buttons=[],anchors=[],editing=false,manualUntil=0,stored=true;
+    const copy=q('.cmd-copy-lyrics');
+    const clearCopy=copy?bindCopy(copy,()=>cues,q('.cmd-copy-status'),q('.cmd-lyric-copy-field')):()=>{};
     const storage=()=>'cmd-line-sync:v1:'+path;
     function readAnchors(){
       try{
@@ -86,6 +124,7 @@
       center();
     }
     function close(){
+      clearCopy();
       panel.hidden=true;toggle.setAttribute('aria-expanded','false');
       editing=false;manualUntil=0;
     }
@@ -101,7 +140,7 @@
     for(const event of ['wheel','touchstart','pointerdown','keydown'])
       lines.addEventListener(event,()=>{manualUntil=Date.now()+4500},{passive:true});
 
-    fetch('/data/player-lyrics.json?v=20261219-1',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(data=>{
+    fetch('/data/player-lyrics.json?v=20261231-copy',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(data=>{
       index=data;window.CMDUniversalPlayer?.refresh();
     }).catch(()=>{toggle.title='Lyrics unavailable offline'});
     function update(track,seconds,length,finished){
@@ -111,6 +150,7 @@
       const next=record&&(record.cues||(length>0&&Number.isFinite(length)))?record:null;
       time=seconds;ended=finished;
       if(key!==path||next!==sheet||(next?.lines&&duration!==length)){
+        clearCopy();
         path=key;sheet=next;duration=length;current=-1;buttons=[];anchors=[];editing=false;manualUntil=0;
         cues=[];lines.replaceChildren();toggle.disabled=!sheet;
         if(!sheet){close();describe();return ''}
@@ -125,5 +165,5 @@
     }
     return {update,close,isOpen:()=>!panel.hidden};
   }
-  window.CMDPlayerLyrics={mount,estimate,mark};
+  window.CMDPlayerLyrics={mount,estimate,mark,plainLyrics,bindCopy};
 })();
