@@ -83,6 +83,7 @@ window.CMD_SAD_MUSIC = [
     summary:'A ketamine song built around the idea that numbness can feel like relief and still become its own trap.',
     story:'I wrote Numbness as a Trap because I want a life I don’t have to escape from.',route:'/sad-music/numbness-as-a-trap/',accent:'numb',
     versions:[
+      {id:'barbershop-wobble-edit',label:'Barbershop Wobble Edit',audio:'/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3',expectedPath:'/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3'},
       {id:'may-2026-remix',label:'May 2026 Remix',audio:'/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3',expectedPath:'/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3',sunoUrl:'https://suno.com/s/Z1iTliC41LPoeT7E'},
       {id:'lofi-warehouse-echo',label:'Lo-fi Warehouse Echo',audio:'/media/collections/sad-music/2026/numbness-as-a-trap/lofi-warehouse.mp3',expectedPath:'/media/collections/sad-music/2026/numbness-as-a-trap/lofi-warehouse.mp3',sunoUrl:'https://suno.com/s/CzOreUaRcNIoQGP2'}
     ]

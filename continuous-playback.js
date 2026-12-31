@@ -5,6 +5,9 @@
   const MAX_SNAPSHOT_AGE=12*60*60*1000;
   const observers=new Set();
   let activeSession=null;
+  // Idle controllers also publish metadata. Only actual playback transfers
+  // recovery rights between two controllers that share a document.
+  let playbackOwner=null;
   const absolute=value=>{try{return new URL(value,location.href).href}catch{return String(value||'')}};
   const cleanRoute=value=>{try{const url=new URL(value,location.href);url.searchParams.delete('cmdResume');return `${url.pathname}${url.search}${url.hash}`}catch{return location.pathname}};
   const readSnapshot=()=>{try{const value=JSON.parse(sessionStorage.getItem(STORAGE_KEY)||'null');return value&&Date.now()-value.updatedAt<MAX_SNAPSHOT_AGE?value:null}catch{return null}};
@@ -51,6 +54,7 @@
     let lastSnapshotAt=0;
     let consecutiveErrors=0;
     let sourceTransition=false;
+    let hiddenAt=null,returnedAt=null;
     let pendingPageFollow=null;
     let destroyed=false;
     let controller=null;
@@ -80,7 +84,7 @@
       }
     });
     const persist=(force=false)=>{
-      if(!hasPlayed)return;
+      if(!hasPlayed||playbackOwner&&playbackOwner!==controller)return;
       const existing=readSnapshot();
       if(!wantsPlayback&&existing?.playerId&&existing.playerId!==id)return;
       const now=Date.now();
@@ -155,6 +159,7 @@
     };
     const pause=()=>{
       wantsPlayback=false;
+      pendingAutoplay=false;
       sourceTransition=false;
       pendingPageFollow=null;
       window.CMDPersistentSite?.cancelFollow?.();
@@ -206,12 +211,17 @@
     };
     const toggle=()=>audio.paused?play():(pause(),false);
     const recover=()=>{
-      if(destroyed||!wantsPlayback||window.CMDPersistentSite?.ownsPlayback?.()===false)return;
+      if(destroyed||!wantsPlayback||pendingAutoplay||window.CMDPersistentSite?.ownsPlayback?.()===false)return;
+      if(playbackOwner&&playbackOwner!==controller)return;
+      const dockMedia=window.CMDUniversalPlayer?.getMedia?.();
+      if(dockMedia&&dockMedia!==audio&&dockMedia.isConnected!==false)return;
       if(audio.ended){next('resume-ended');return;}
       if(audio.paused)play();
     };
 
     listen(audio,'play',()=>{
+      if(audio.paused)return; // A later pause can overtake this queued event.
+      playbackOwner=controller;
       sourceTransition=false;
       hasPlayed=true;
       wantsPlayback=true;
@@ -238,7 +248,16 @@
         window.CMDCatalogCycle?.remember?.(track);
       }
     });
-    listen(audio,'pause',()=>{
+    listen(audio,'pause',event=>{
+      // Android can deliver a queued pause after the document is visible
+      // again. Use the element's live state and the event's original time.
+      // A fresh pause, including a Media Session action, always wins.
+      if(!audio.paused)return;
+      if(wantsPlayback&&!sourceTransition&&!audio.ended&&hiddenAt!=null&&returnedAt!=null&&
+         event.timeStamp>=hiddenAt&&event.timeStamp<returnedAt){
+        recover();
+        if(!audio.paused)return;
+      }
       if(!sourceTransition&&!audio.ended&&document.visibilityState!=='hidden'){
         wantsPlayback=false;
         pendingPageFollow=null;
@@ -277,12 +296,20 @@
       next('error');
     });
 
-    const lifecycleSave=()=>persist(true);
-    listen(document,'visibilitychange',()=>{if(document.visibilityState==='hidden')lifecycleSave();else recover()});
+    const lifecycleSave=event=>{
+      if(hiddenAt==null||returnedAt!=null)hiddenAt=event.timeStamp;
+      returnedAt=null;
+      persist(true);
+    };
+    const foreground=event=>{
+      if(document.visibilityState!=='hidden'&&hiddenAt!=null&&returnedAt==null) returnedAt=event.timeStamp;
+      recover();
+    };
+    listen(document,'visibilitychange',event=>{if(document.visibilityState==='hidden')lifecycleSave(event);else foreground(event)});
     listen(document,'freeze',lifecycleSave);
-    listen(document,'resume',recover);
+    listen(document,'resume',foreground);
     listen(lifecycleTarget,'pagehide',lifecycleSave);
-    listen(lifecycleTarget,'pageshow',recover);
+    listen(lifecycleTarget,'pageshow',foreground);
     listen(lifecycleTarget,'online',recover);
 
     function configureMediaActions(){
@@ -319,7 +346,7 @@
       peekNext:()=>{ensureNext();return preparedIndex>=0?queue[preparedIndex]||null:null;},
       getQueue:()=>queue.map(track=>({...track})),
       getState:()=>({id,index,wantsPlayback,hasPlayed,current:currentTrack(),length:queue.length}),
-      destroy:()=>{destroyed=true;cleanup.forEach(remove=>remove());audio.__cmdContinuousPlayback=false;audio.__cmdContinuousPlaybackController=null;pendingPageFollow=null;window.CMDPersistentSite?.cancelFollow?.();if(preloadLink){preloadLink.remove?.();preloadLink=null}}
+      destroy:()=>{destroyed=true;if(playbackOwner===controller)playbackOwner=null;cleanup.forEach(remove=>remove());audio.__cmdContinuousPlayback=false;audio.__cmdContinuousPlaybackController=null;pendingPageFollow=null;window.CMDPersistentSite?.cancelFollow?.();if(preloadLink){preloadLink.remove?.();preloadLink=null}}
     };
     audio.__cmdContinuousPlaybackController=controller;
 

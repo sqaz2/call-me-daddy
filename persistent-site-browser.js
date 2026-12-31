@@ -17,11 +17,15 @@
       document.querySelectorAll('audio,video').forEach(el=>{if(!isAudibleMedia(el))return;pauseMedia(el)});
       document.dispatchEvent(new CustomEvent('cmd:persistent-pause'));
     };
-    const claimPlayback=()=>{try{window.parent.postMessage({type:CLAIM},location.origin)}catch{}};
+    const claimPlayback=()=>{
+      const site=topSite();
+      if(site?.claimPlayback){site.claimPlayback(window);return}
+      try{window.parent.postMessage({type:CLAIM},location.origin)}catch{}
+    };
     const refresh=()=>{try{window.parent.postMessage({type:REFRESH},location.origin)}catch{}};
     const topSite=()=>{try{return window.top.location.origin===location.origin?window.top.CMDPersistentSite:null}catch{return null}};
-    addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==window.parent)return;if(event.data?.type===PAUSE)pauseLocal()});
-    document.addEventListener('play',event=>{if(isAudibleMedia(event.target))claimPlayback()},true);
+    addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==window.parent)return;if(event.data?.type===PAUSE&&topSite()?.ownsPlayback?.(window)!==true)pauseLocal()});
+    document.addEventListener('play',event=>{if(isAudibleMedia(event.target)&&!event.target.paused)claimPlayback()},true);
     window.CMDPersistentSite={
       version:VERSION,setSession:value=>{if(value)claimPlayback()},claimPlayback,refreshClearance:refresh,
       // Never navigate/unload the frame that owns the running audio.
@@ -78,8 +82,12 @@
   const pauseWindow=win=>{
     if(!win)return;
     if(win===window){document.querySelectorAll('audio,video').forEach(el=>{if(!isAudibleMedia(el))return;pauseMedia(el)});document.dispatchEvent(new CustomEvent('cmd:persistent-pause'));return}
-    try{win.postMessage({type:PAUSE},location.origin)}catch{}
-    try{win.document.querySelectorAll('audio,video').forEach(el=>{if(!isAudibleMedia(el))return;pauseMedia(el)});win.document.dispatchEvent(new CustomEvent('cmd:persistent-pause'))}catch{}
+    // A frozen frame can receive a duplicate postMessage long after it has
+    // regained playback. Use the same-origin handoff or the message, once.
+    try{
+      win.document.querySelectorAll('audio,video').forEach(el=>{if(isAudibleMedia(el))pauseMedia(el)});
+      win.document.dispatchEvent(new CustomEvent('cmd:persistent-pause'));
+    }catch{try{win.postMessage({type:PAUSE},location.origin)}catch{}}
   };
   const frameForWindow=win=>[...frames].find(f=>f.contentWindow===win)||null;
   const cleanupFrames=()=>{const ownerFrame=frameForWindow(ownerWindow);[...frames].forEach(frame=>{if(frame===viewFrame||frame===ownerFrame)return;frame.remove();frames.delete(frame)})};
@@ -154,7 +162,7 @@
         // Keep the address and title action in step after redirects inside the frame.
         history.replaceState({...history.state,cmdView:doc.location.href},'',doc.location.href);
       }
-      doc.addEventListener('play',event=>{if(isAudibleMedia(event.target))claimOwner(frame.contentWindow)},true);
+      doc.addEventListener('play',event=>{if(isAudibleMedia(event.target)&&!event.target.paused)claimOwner(frame.contentWindow)},true);
       doc.addEventListener('click',event=>{const a=event.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;const url=sameOriginUrl(a.href);if(!url)return;const frameUrl=new URL(frame.contentWindow.location.href);if(url.pathname===frameUrl.pathname&&url.search===frameUrl.search&&url.hash)return;event.preventDefault();navigateInside(frame,url)},true);
     }catch{}
   };
@@ -201,13 +209,13 @@
     if(!historyBack){internalNav=true;history.pushState({cmdHome:true},'',originUrl);internalNav=false}
   }
   function navigateInside(fromFrame,url){history.pushState({cmdView:url.href},'',url.href);if(fromFrame.contentWindow===ownerWindow)makeFrame(url);else{viewFrame=fromFrame;fromFrame.src=url.href}updatePillState()}
-  document.addEventListener('play',event=>{if(isAudibleMedia(event.target))claimOwner(window)},true);
+  document.addEventListener('play',event=>{if(isAudibleMedia(event.target)&&!event.target.paused)claimOwner(window)},true);
   document.addEventListener('click',event=>{
     if(!ownerIsActive())return;const a=event.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;const url=sameOriginUrl(a.href);if(!url)return;const here=new URL(location.href);if(url.pathname===here.pathname&&url.search===here.search&&url.hash)return;event.preventDefault();openView(url);
   },true);
   addEventListener('message',event=>{
     if(event.origin!==location.origin)return;const frame=[...frames].find(f=>f.contentWindow===event.source);if(!frame)return;
-    if(event.data?.type===CLAIM)claimOwner(frame.contentWindow);else if(event.data?.type===REFRESH)scheduleClearance();
+    if(event.data?.type===CLAIM&&playingMediaIn(frame.contentWindow))claimOwner(frame.contentWindow);else if(event.data?.type===REFRESH)scheduleClearance();
   });
   addEventListener('resize',scheduleClearance,{passive:true});addEventListener('orientationchange',scheduleClearance,{passive:true});
   addEventListener('popstate',event=>{

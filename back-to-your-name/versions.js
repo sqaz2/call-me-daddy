@@ -42,7 +42,7 @@
     byId('progress').setAttribute('width', Math.min(384, 384 * seconds / Number(seek.max)));
   }
   function render() {
-    const selected = document.querySelector('[data-cut][aria-pressed="true"]')?.dataset.cut || 'main';
+    const selected = document.querySelector('[data-cut][aria-pressed="true"]')?.dataset.cut || document.body.dataset.defaultVersion;
     const variant = variants.find(v => v.id === selected) || variants[0];
     if (activeId !== variant.id) {
       activeId = variant.id;
@@ -52,7 +52,8 @@
       seek.max = variant.duration;
       byId('releaseDuration').textContent = stamp(Math.round(variant.duration));
       byId('originalStory').hidden = activeId !== 'main';
-      byId('wordsHelp').textContent = activeId === 'main' ? 'Tap a line to hear it in the original recording.' : 'Original lyrics for reference. Timing is only available on the original recording.';
+      byId('lyraStory').hidden = activeId !== 'lyra';
+      byId('wordsHelp').textContent = activeId === 'main' ? 'Tap a line to hear it in the original recording.' : 'These are the original lyrics. Choose MusicSubject vocals to jump to a line.';
       times.forEach(cue => { if(cue.button) cue.button.disabled = activeId !== 'main'; });
       current?.button?.removeAttribute('aria-current');
       current = undefined;

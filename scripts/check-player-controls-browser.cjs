@@ -14,6 +14,26 @@ const {chromium}=require('playwright');
   assert.equal(await page.evaluate(()=>[...document.querySelectorAll('audio')].some(a=>!a.paused)),false);
   await page.locator('#listenPlay').click();
   await page.waitForFunction(()=>window.CMDUniversalPlayer.getMedia()?.currentTime>0.1);
+  // Simulate a hidden media interruption and then a real lock-screen Pause.
+  const wake=async manual=>page.evaluate(async manual=>{
+    const controller=window.CMDUniversalPlayer,media=controller.getMedia();
+    const time=media.currentTime,source=media.src;
+    const visibility=value=>{
+      Object.defineProperty(document,'visibilityState',{configurable:true,value});
+      document.dispatchEvent(new Event('visibilitychange'));
+    };
+    visibility('hidden');
+    if(manual)controller.control('pause');else media.pause();
+    await new Promise(resolve=>setTimeout(resolve,70));
+    visibility('visible');
+    delete document.visibilityState;
+    await new Promise(resolve=>setTimeout(resolve,180));
+    return controller.getMedia()===media&&media.src===source&&media.paused===manual&&media.currentTime>=time;
+  },manual);
+  assert.equal(await wake(false),true,'interrupted playback resumes in place');
+  assert.equal(await wake(true),true,'intentional pause survives unlock');
+  await page.locator('#listenPlay').click();
+  await page.waitForFunction(()=>!window.CMDUniversalPlayer.getMedia().paused);
   const dock=page.getByRole('region',{name:'Site-wide music player',exact:true});
   await dock.getByRole('button',{name:'Like Survival Mode',exact:true}).click();
   assert.equal(await dock.locator('.cmd-universal-like').getAttribute('aria-pressed'),'true');

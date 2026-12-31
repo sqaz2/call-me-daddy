@@ -53,7 +53,7 @@ test('Back to Your Name shares the selected duration in raw HTML, including the 
   for (const [version, duration] of [['main', '223'], ['lyra', '210']]) {
     const canonical = ORIGIN + path + '?song=back-to-your-name&version=' + version;
     const routes = [ORIGIN + path + '?version=' + version, canonical];
-    if (version === 'main') routes.push(ORIGIN + path);
+    if (version === 'lyra') routes.push(ORIGIN + path);
     for (const url of routes) {
       const response = await decorateSongHTML(new Request(url), source(page), { ASSETS: binding });
       const html = await response.text();

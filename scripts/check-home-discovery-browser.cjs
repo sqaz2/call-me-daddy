@@ -29,8 +29,8 @@ const data = require('../data/song-links.json');
     }
     await input.fill('Lyra');
     assert.equal(await page.locator('[data-home-song="back-to-your-name"] .home-song-open').getAttribute('href'), '/back-to-your-name/?version=lyra');
-    await input.fill('May 2026 Remix');
-    assert.equal(await page.locator('[data-home-song="numbness-as-a-trap"] .home-song-open').getAttribute('href'), '/sad-music/numbness-as-a-trap/?version=may-2026-remix');
+    await input.fill('Barbershop Wobble Edit');
+    assert.equal(await page.locator('[data-home-song="numbness-as-a-trap"] .home-song-open').getAttribute('href'), '/sad-music/numbness-as-a-trap/?version=barbershop-wobble-edit');
     await input.fill('');
     fs.mkdirSync('/tmp/replay-qa', { recursive: true });
     await page.screenshot({ path: '/tmp/replay-qa/home-mobile.png', fullPage: true });

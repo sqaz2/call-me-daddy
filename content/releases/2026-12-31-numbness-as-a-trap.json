@@ -7,7 +7,7 @@
     "year": 2026,
     "project": "When Things Got Heavy",
     "description": "A ketamine song about numbness feeling like relief while becoming its own trap.",
-    "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3",
+    "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3",
     "cover": "/media/collections/sad-music/2026/numbness-as-a-trap/cover.jpg",
     "experience": "/sad-music/numbness-as-a-trap/",
     "shareToExperience": true,
@@ -17,28 +17,44 @@
     "kind": "3 versions",
     "variants": [
       {
+        "id": "barbershop-wobble-edit",
+        "label": "Barbershop Wobble Edit",
+        "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3",
+        "duration": 215.92,
+        "lyricCues": "content/sources/numbness-as-a-trap-barbershop-wobble-cues.json",
+        "date": "2026-08-02",
+        "shareUrl": "/sad-music/numbness-as-a-trap/?version=barbershop-wobble-edit"
+      },
+      {
         "id": "may-2026-remix",
         "label": "May 2026 Remix",
         "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3",
         "duration": 230.24,
-        "lyricCues": "content/sources/numbness-as-a-trap-may-2026-cues.json"
+        "lyricCues": "content/sources/numbness-as-a-trap-may-2026-cues.json",
+        "date": "2026-05-11",
+        "shareUrl": "/sad-music/numbness-as-a-trap/?version=may-2026-remix"
       },
       {
         "id": "lofi-warehouse-echo",
         "label": "Lo-fi Warehouse Echo",
         "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/lofi-warehouse.mp3",
         "duration": 225.52,
-        "lyricCues": "content/sources/numbness-as-a-trap-lofi-warehouse-cues.json"
-      },
-      {
-        "id": "barbershop-wobble-edit",
-        "label": "Barbershop Wobble Edit",
-        "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3",
-        "duration": 215.92,
-        "lyricCues": "content/sources/numbness-as-a-trap-barbershop-wobble-cues.json"
+        "lyricCues": "content/sources/numbness-as-a-trap-lofi-warehouse-cues.json",
+        "date": "2026-05-11",
+        "shareUrl": "/sad-music/numbness-as-a-trap/?version=lofi-warehouse-echo"
       }
     ],
-    "date": "2026-05"
+    "date": "2026-05",
+    "shareUrl": "/sad-music/numbness-as-a-trap/?version=barbershop-wobble-edit",
+    "openerPolicy": {
+      "mode": "editorial",
+      "defaultVersion": "barbershop-wobble-edit",
+      "eligibleVersions": [
+        "barbershop-wobble-edit",
+        "may-2026-remix",
+        "lofi-warehouse-echo"
+      ]
+    }
   },
   "radio": {
     "surprise": 56,
@@ -49,25 +65,49 @@
     "old-files": 48
   },
   "update": {
-    "id": "release-numbness-as-a-trap-may-remix",
-    "published": "2026-12-31T07:32:55-07:00",
+    "id": "release-numbness-as-a-trap",
+    "published": "2026-12-31T09:18:34-07:00",
     "type": "New lyric video",
     "songId": "numbness-as-a-trap",
-    "variantId": "may-2026-remix",
-    "title": "Numbness as a Trap (May 2026 Remix)",
-    "summary": "“I’m tired of being brave in ways nobody gets to see.” Follow the words as the May remix plays, read the story or download the lyric video.",
-    "href": "/sad-music/numbness-as-a-trap/?version=may-2026-remix",
-    "sharePath": "/updates/release-numbness-as-a-trap-may-remix/",
-    "cta": "Play the May remix",
+    "variantId": "barbershop-wobble-edit",
+    "title": "Numbness as a Trap (Barbershop Wobble Edit)",
+    "summary": "“I want a life I can actually live.” Follow the lyrics through the Barbershop Wobble Edit or read the story behind the song.",
+    "href": "/sad-music/numbness-as-a-trap/?version=barbershop-wobble-edit",
+    "sharePath": "/updates/release-numbness-as-a-trap/",
+    "cta": "Play the Wobble Edit",
     "featured": true,
     "cover": "/media/collections/sad-music/2026/numbness-as-a-trap/cover.jpg",
     "cardLines": [
       "Numbness",
       "as a Trap"
     ],
-    "cardTag": "May 2026 Remix · 3:50",
+    "cardTag": "Barbershop Wobble Edit · 3:36",
     "cardSummary": "“I’m tired of being brave in ways nobody gets to see.”",
     "badge": "New lyric video",
     "intent": "heavy"
-  }
+  },
+  "previousUpdates": [
+    {
+      "id": "release-numbness-as-a-trap-may-remix",
+      "published": "2026-12-31T07:32:55-07:00",
+      "type": "New lyric video",
+      "songId": "numbness-as-a-trap",
+      "variantId": "may-2026-remix",
+      "title": "Numbness as a Trap (May 2026 Remix)",
+      "summary": "“I’m tired of being brave in ways nobody gets to see.” Follow the words as the May remix plays, read the story or download the lyric video.",
+      "href": "/sad-music/numbness-as-a-trap/?version=may-2026-remix",
+      "sharePath": "/updates/release-numbness-as-a-trap-may-remix/",
+      "cta": "Play the May remix",
+      "featured": false,
+      "cover": "/media/collections/sad-music/2026/numbness-as-a-trap/cover.jpg",
+      "cardLines": [
+        "Numbness",
+        "as a Trap"
+      ],
+      "cardTag": "May 2026 Remix · 3:50",
+      "cardSummary": "“I’m tired of being brave in ways nobody gets to see.”",
+      "badge": "New lyric video",
+      "intent": "heavy"
+    }
+  ]
 }

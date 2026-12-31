@@ -7,7 +7,7 @@ window.CMD_SONGS = [
     "year": 2026,
     "project": "When Things Got Heavy",
     "description": "A ketamine song about numbness feeling like relief while becoming its own trap.",
-    "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3",
+    "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3",
     "cover": "/media/collections/sad-music/2026/numbness-as-a-trap/cover.jpg",
     "experience": "/sad-music/numbness-as-a-trap/",
     "shareToExperience": true,
@@ -17,11 +17,23 @@ window.CMD_SONGS = [
     "kind": "3 versions",
     "variants": [
       {
+        "id": "barbershop-wobble-edit",
+        "label": "Barbershop Wobble Edit",
+        "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3",
+        "duration": 215.92,
+        "lyricCues": "content/sources/numbness-as-a-trap-barbershop-wobble-cues.json",
+        "date": "2026-08-02",
+        "shareUrl": "/sad-music/numbness-as-a-trap/?version=barbershop-wobble-edit",
+        "lyricText": "My mind won’t stop rehearsing every worst-case line\nI swallow down my own words just to buy a little time\nI’m tired of being brave in ways nobody gets to see\nTired of carrying the weight like it’s all on me\nI don’t want to feel nothing\nI just want it to hurt less\nI keep reaching for a button\nThat I know I’ll regret\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nEveryone thinks I’m steady, but I’m splitting at the seams\nI’m smiling on the surface while I’m bargaining with sleep\nI don’t want to be a problem, don’t want to be a scene\nSo I pick the quiet exit when the noise gets mean\nI don’t want to feel nothing\nBut I’m scared of all I feel\nSo I trade off my breathing\nFor something that seems real\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nIf I’m honest, I’m scared of the damage\nScared of the “one more time” turning into a habit\nScared I’ll forget how to face it\nSo I’m asking for help in the plainest language\nHold me to earth when I start to drift\nSay my name like a rope, like a grip\nI want a life I can actually live\nNot just escape in\nKetamine, I don’t want your mercy\nI don’t want my peace to be purchased\nI want morning without bargaining\nI want my body back, I want my heart in it\nKetamine, you were quiet, you were quick\nBut the silence has teeth and it makes me sick\nSo I’m choosing the hard thing: staying awake\nI’m choosing the hard thing: letting it break"
+      },
+      {
         "id": "may-2026-remix",
         "label": "May 2026 Remix",
         "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3",
         "duration": 230.24,
         "lyricCues": "content/sources/numbness-as-a-trap-may-2026-cues.json",
+        "date": "2026-05-11",
+        "shareUrl": "/sad-music/numbness-as-a-trap/?version=may-2026-remix",
         "lyricText": "My mind won’t stop rehearsing every worst-case line\nI swallow down my own words just to buy a little time\nI’m tired of being brave in ways nobody gets to see\nTired of carrying the weight like it’s all on me\nI don’t want to feel nothing\nI just want it to hurt less\nI keep reaching for a button\nThat I know I’ll regret\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nEveryone thinks I’m steady, but I’m splitting at the seams\nI’m smiling on the surface while I’m bargaining with sleep\nI don’t want to be a problem, don’t want to be a scene\nSo I pick the quiet exit when the noise gets mean\nI don’t want to feel nothing\nBut I’m scared of all I feel\nSo I trade off my breathing\nFor something that seems real\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nIf I’m honest, I’m scared of the damage\nScared of the “one more time” turning into a habit\nScared I’ll forget how to face it\nSo I’m asking for help in the plainest language\nHold me to earth when I start to drift\nSay my name like a rope, like a grip\nI want a life I can actually live\nNot just escape in\nKetamine, I don’t want your mercy\nI don’t want my peace to be purchased\nI want morning without bargaining\nI want my body back, I want my heart in it\nKetamine, you were quiet, you were quick\nBut the silence has teeth and it makes me sick\nSo I’m choosing the hard thing: staying awake\nI’m choosing the hard thing: letting it break"
       },
       {
@@ -30,18 +42,22 @@ window.CMD_SONGS = [
         "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/lofi-warehouse.mp3",
         "duration": 225.52,
         "lyricCues": "content/sources/numbness-as-a-trap-lofi-warehouse-cues.json",
-        "lyricText": "My mind won’t stop rehearsing every worst-case line\nI swallow down my own words just to buy a little time\nI’m tired of being brave in ways nobody gets to see\nTired of carrying the weight like it’s all on me\nI don’t want to feel nothing\nI just want it to hurt less\nI keep reaching for a button\nThat I know I’ll regret\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nEveryone thinks I’m steady, but I’m splitting at the seams\nI’m smiling on the surface while I’m bargaining with sleep\nI don’t want to be a problem, don’t want to be a scene\nSo I pick the quiet exit when the noise gets mean\nI don’t want to feel nothing\nBut I’m scared of all I feel\nSo I trade off my breathing\nFor something that seems real\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nIf I’m honest, I’m scared of the damage\nScared of the “one more time” turning into a habit\nScared I’ll forget how to face it\nSo I’m asking for help in the plainest language\nHold me to earth when I start to drift\nSay my name like a rope, like a grip\nI want a life I can actually live\nNot just escape in\nKetamine, I don’t want your mercy\nI don’t want my peace to be purchased\nI want morning without bargaining\nI want my body back, I want my heart in it\nKetamine, you were quiet, you were quick\nBut the silence has teeth and it makes me sick\nSo I’m choosing the hard thing: staying awake\nI’m choosing the hard thing: letting it break"
-      },
-      {
-        "id": "barbershop-wobble-edit",
-        "label": "Barbershop Wobble Edit",
-        "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3",
-        "duration": 215.92,
-        "lyricCues": "content/sources/numbness-as-a-trap-barbershop-wobble-cues.json",
+        "date": "2026-05-11",
+        "shareUrl": "/sad-music/numbness-as-a-trap/?version=lofi-warehouse-echo",
         "lyricText": "My mind won’t stop rehearsing every worst-case line\nI swallow down my own words just to buy a little time\nI’m tired of being brave in ways nobody gets to see\nTired of carrying the weight like it’s all on me\nI don’t want to feel nothing\nI just want it to hurt less\nI keep reaching for a button\nThat I know I’ll regret\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nEveryone thinks I’m steady, but I’m splitting at the seams\nI’m smiling on the surface while I’m bargaining with sleep\nI don’t want to be a problem, don’t want to be a scene\nSo I pick the quiet exit when the noise gets mean\nI don’t want to feel nothing\nBut I’m scared of all I feel\nSo I trade off my breathing\nFor something that seems real\nKetamine, take me out of my head\nPut me somewhere the panic can’t tread\nI go quiet, I go thin, I go far\nLike I’m watching my life from behind a glass wall\nKetamine, I’m not healed, I’m paused\nIt’s a break in the chain, not a cure for the cause\nAnd I wake with the same old ache in my chest\nBut for a moment—yeah, for a moment—I rest\n\nIf I’m honest, I’m scared of the damage\nScared of the “one more time” turning into a habit\nScared I’ll forget how to face it\nSo I’m asking for help in the plainest language\nHold me to earth when I start to drift\nSay my name like a rope, like a grip\nI want a life I can actually live\nNot just escape in\nKetamine, I don’t want your mercy\nI don’t want my peace to be purchased\nI want morning without bargaining\nI want my body back, I want my heart in it\nKetamine, you were quiet, you were quick\nBut the silence has teeth and it makes me sick\nSo I’m choosing the hard thing: staying awake\nI’m choosing the hard thing: letting it break"
       }
     ],
-    "date": "2026-05"
+    "date": "2026-05",
+    "shareUrl": "/sad-music/numbness-as-a-trap/?version=barbershop-wobble-edit",
+    "openerPolicy": {
+      "mode": "editorial",
+      "defaultVersion": "barbershop-wobble-edit",
+      "eligibleVersions": [
+        "barbershop-wobble-edit",
+        "may-2026-remix",
+        "lofi-warehouse-echo"
+      ]
+    }
   },
   {
     "id": "back-to-your-name",
@@ -54,11 +70,11 @@ window.CMD_SONGS = [
       "A 1000 Lives",
       "A Thousand Lives (MusicSubject vocal)"
     ],
-    "description": "MusicSubject sings the words from A Thousand Lives over a heavier dubstep beat. At two minutes, the bass drops out and he hangs on one word, “favorite.”",
-    "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3",
+    "description": "Would our souls recognize each other in another lifetime? I made this remix with a clone of my own voice, recorded on my AKG Lyra.",
+    "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name-Lyra.mp3",
     "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
     "experience": "/back-to-your-name/",
-    "shareUrl": "/back-to-your-name/?version=main",
+    "shareUrl": "/back-to-your-name/?version=lyra",
     "kind": "Melodic dubstep",
     "shareToExperience": true,
     "shareCategory": "music",
@@ -70,33 +86,6 @@ window.CMD_SONGS = [
       "high-energy"
     ],
     "variants": [
-      {
-        "id": "main",
-        "label": "MusicSubject vocals",
-        "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3",
-        "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
-        "date": "2026-12-15",
-        "duration": 223.224,
-        "genre": "Melodic dubstep",
-        "experience": "/back-to-your-name/?version=main",
-        "shareUrl": "/back-to-your-name/?version=main",
-        "analysis": {
-          "bpmEstimate": 142.5,
-          "tempoStatus": "estimated",
-          "keyEstimate": "E-flat major",
-          "keyStatus": "provisional",
-          "analyzedAt": "2026-12-15",
-          "sourceSha256": "3f6166f6f3d70f1b25b1f989062add8c7ecebf9c5e9ed0d62636a62ea3b676e3",
-          "sourceBytes": 5872027,
-          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
-          "bpmRange": "142.5",
-          "tempoAlternatives": [
-            71.3
-          ],
-          "tempoNote": "Primary tracker: 142.5 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 71.3 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
-          "keyNote": "Global candidates: E-flat major, C minor. 2/4 profile/method votes support E-flat major; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
-        }
-      },
       {
         "id": "lyra",
         "label": "Lyra voice-clone remix",
@@ -123,8 +112,43 @@ window.CMD_SONGS = [
           "tempoNote": "Primary tracker: 139.9 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 70.0 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
           "keyNote": "Global candidates: E-flat major, G minor. 3/4 profile/method votes support E-flat major; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
         }
+      },
+      {
+        "id": "main",
+        "label": "MusicSubject vocals",
+        "audio": "/media/songs/2026/12/back-to-your-name/Back-to-Your-Name.mp3",
+        "cover": "/media/songs/2026/12/back-to-your-name/cover.jpg",
+        "date": "2026-12-15",
+        "duration": 223.224,
+        "genre": "Melodic dubstep",
+        "experience": "/back-to-your-name/?version=main",
+        "shareUrl": "/back-to-your-name/?version=main",
+        "analysis": {
+          "bpmEstimate": 142.5,
+          "tempoStatus": "estimated",
+          "keyEstimate": "E-flat major",
+          "keyStatus": "provisional",
+          "analyzedAt": "2026-12-15",
+          "sourceSha256": "3f6166f6f3d70f1b25b1f989062add8c7ecebf9c5e9ed0d62636a62ea3b676e3",
+          "sourceBytes": 5872027,
+          "method": "Complete-file automated analysis: Essentia multifeature beat tracking cross-checked against librosa onset autocorrelation; three HPCP key profiles cross-checked against STFT chroma and three local windows. Estimates only; no listening verification or certified beat grid.",
+          "bpmRange": "142.5",
+          "tempoAlternatives": [
+            71.3
+          ],
+          "tempoNote": "Primary tracker: 142.5 BPM; onset estimate: 143.6 BPM. Trackers agree within 4%, allowing half/double time. Half/double-time readings: 71.3 BPM. Tempo may vary; this is not a fixed beat-grid measurement.",
+          "keyNote": "Global candidates: E-flat major, C minor. 2/4 profile/method votes support E-flat major; 2/3 local windows agree. Local tonal estimates differ; possible key/mode changes need musical review."
+        }
       }
-    ]
+    ],
+    "openerPolicy": {
+      "mode": "editorial",
+      "defaultVersion": "lyra",
+      "eligibleVersions": [
+        "lyra",
+        "main"
+      ]
+    }
   },
   {
     "id": "is-it-real-x-check-your-bag",
@@ -2715,7 +2739,8 @@ window.CMDReleaseIndex = (songs, entries = []) => {
 if (typeof location !== 'undefined' && location.origin === 'https://appassets.androidplatform.net') {
   window.CMD_BRIEFING = {entries: [
   // RELEASE-MANIFEST:ANDROID:START
-  {"songId":"numbness-as-a-trap","published":"2026-12-31T07:32:55-07:00","variantId":"may-2026-remix","featured":true,"type":"New lyric video"},
+  {"songId":"numbness-as-a-trap","published":"2026-12-31T09:18:34-07:00","variantId":"barbershop-wobble-edit","featured":true,"type":"New lyric video"},
+  {"songId":"numbness-as-a-trap","published":"2026-12-31T07:32:55-07:00","variantId":"may-2026-remix","featured":false,"type":"New lyric video"},
   {"songId":"back-to-your-name","published":"2026-12-31T07:27:23-07:00","variantId":"lyra","featured":true,"type":"New version"},
   {"songId":"is-it-real-x-check-your-bag","published":"2026-12-30T21:06:00-06:00","variantId":"full-mix","featured":true,"type":"New mix"},
   {"songId":"is-it-real-x-check-your-bag","published":"2026-12-30T20:45:00-06:00","variantId":"story-mix","featured":false,"type":"New mix"},

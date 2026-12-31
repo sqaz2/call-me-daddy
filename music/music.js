@@ -64,7 +64,7 @@
 
   if(!window.CMDPersistentSite){
     const script=document.createElement('script');
-    script.src='/persistent-site-browser.js?v=20260911-source-sync';
+    script.src='/persistent-site-browser.js?v=20261231-newest';
     document.head.appendChild(script);
   }
 
@@ -795,11 +795,46 @@
     return cycle[index]={...track,...next};
   }
 
+  // The focused catalogue owns its own audio element, separate from
+  // release-page controllers. Only recover the source that went to sleep.
+  let sleeping=null;
+  const forgetSleep=()=>{sleeping=null};
+  function pauseCatalog(){
+    forgetSleep();
+    audio.pause();
+  }
+  function rememberSleep(event){
+    if(sleeping&&sleeping.returned==null)return;
+    sleeping=current&&!audio.paused&&!audio.ended
+      ? {src:audio.src,hidden:event.timeStamp,returned:null} : null;
+  }
+  function returnToCatalog(event){
+    if(!sleeping||document.visibilityState==='hidden')return;
+    sleeping.returned??=event.timeStamp;
+    if(!audio.paused)return;
+    const {src}=sleeping;
+    forgetSleep();
+    if(audio.ended||audio.error||audio.src!==src||window.CMDPersistentSite?.ownsPlayback?.()===false)return;
+    const active=window.CMDUniversalPlayer?.getMedia?.();
+    if(active&&active!==audio)return;
+    audio.play().catch(()=>{if(audio.src===src&&audio.paused)status.textContent=statusText('Tap play to resume')});
+  }
+  document.addEventListener('cmd:persistent-pause',forgetSleep);
+  document.addEventListener('visibilitychange',event=>{
+    if(document.visibilityState==='hidden')rememberSleep(event);
+    else returnToCatalog(event);
+  });
+  document.addEventListener('freeze',rememberSleep);
+  document.addEventListener('resume',returnToCatalog);
+  window.addEventListener('pagehide',rememberSleep);
+  window.addEventListener('pageshow',returnToCatalog);
+
   function loadTrack(track,autoplay=true){
     if(!track?.audio)return;
     if(track.albumMode==='random')playedAlbums.add(track);
     current=track;
     lastSongId=track.songId||track.id;
+    forgetSleep();
     audio.src=track.audio;
     title.textContent=track.title;
     const parts=[track.artist,track.project];
@@ -854,7 +889,7 @@
     }
     if(targetIndex<0)return;
     if(current&&(current.songId||current.id)===song.id){
-      if(audio.paused)audio.play().catch(()=>{});else audio.pause();
+      if(audio.paused)audio.play().catch(()=>{});else pauseCatalog();
       return;
     }
     cycleIndex=targetIndex;
@@ -868,13 +903,13 @@
     for(let attempts=0;attempts<=playableSongs.length;attempts+=1){
       if(cycleIndex>=cycle.length-1)buildCycle();
       const track=upcomingTrack(++cycleIndex);
-      if(!track){audio.pause();return;}
+      if(!track){pauseCatalog();return;}
       if(cycleEngine?.isRotationAllowed?.(track)===false)continue;
       if(cycleEngine?.isOnBreak?.(track.songId||track.id))continue;
       loadTrack(track,true);
       return;
     }
-    audio.pause();
+    pauseCatalog();
   }
 
   function previous(){
@@ -886,7 +921,7 @@
 
   play.addEventListener('click',()=>{
     if(!current){nextTrack();return;}
-    if(audio.paused)audio.play().catch(()=>{});else audio.pause();
+    if(audio.paused)audio.play().catch(()=>{});else pauseCatalog();
   });
   prev?.addEventListener('click',previous);
   next?.addEventListener('click',nextTrack);
@@ -1293,7 +1328,13 @@
     if(current)status.textContent=statusText('Playing');
     setActiveCard(lastSongId);
   });
-  audio.addEventListener('pause',()=>{
+  audio.addEventListener('pause',event=>{
+    if(!audio.paused)return;
+    if(sleeping?.returned!=null){
+      if(event.timeStamp>=sleeping.hidden&&event.timeStamp<sleeping.returned)returnToCatalog(event);
+      else forgetSleep();
+      if(!audio.paused)return;
+    }
     play.textContent='▶';
     play.setAttribute('aria-label','Play');
     if(current&&!audio.ended)status.textContent=statusText('Paused');
@@ -1335,7 +1376,7 @@
   if('mediaSession' in navigator){
     try{
       navigator.mediaSession.setActionHandler('play',()=>audio.play().catch(()=>{}));
-      navigator.mediaSession.setActionHandler('pause',()=>audio.pause());
+      navigator.mediaSession.setActionHandler('pause',()=>pauseCatalog());
       navigator.mediaSession.setActionHandler('previoustrack',previous);
       navigator.mediaSession.setActionHandler('nexttrack',nextTrack);
       navigator.mediaSession.setActionHandler('seekbackward',details=>{audio.currentTime=Math.max(0,audio.currentTime-(details.seekOffset||10))});
@@ -1364,6 +1405,7 @@
       loadTrack(track,true);
       return true;
     },
+    pause:pauseCatalog,
     getCurrent:()=>current,
     getQueue:()=>cycle.slice(),
     getQueueIndex:()=>cycleIndex,

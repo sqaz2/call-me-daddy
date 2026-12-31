@@ -49,7 +49,25 @@ test('Level me up protects the trilogy order and skips unavailable audio',()=>{c
 test('Make me think protects the intended three-song rise',()=>{const {cycle}=build('',{intent:'think'});assert.deepEqual(ids(cycle).slice(0,3),['hell-has-people-too','cut-from-the-same-fabric-instrumental','find-your-people']);});
 test('Give me heavy moves from defeat through numbness to pushback',()=>{const {cycle}=build('',{intent:'heavy'});assert.deepEqual(ids(cycle).slice(0,3),['never-come-back-down','numbness-as-a-trap','will-to-live']);});
 test('Show old files opens with the protected memory route',()=>{const {cycle}=build('',{intent:'old-files'});assert.deepEqual(ids(cycle).slice(0,3),['2010-wows','i-need-love','i-wont-let-the-wifi-go']);});
-test('alternate versions rotate deterministically between cycles',()=>{const {window}=loadRadio();const base={intent:'heavy',seed:'variant-route',ignoreHistory:true};const first=window.CMDCatalogCycle.build(window.CMD_SONGS,{...base,cycleNumber:1});const second=window.CMDCatalogCycle.build(window.CMD_SONGS,{...base,cycleNumber:2});assert.notEqual(first.find(track=>track.songId==='numbness-as-a-trap').variantId,second.find(track=>track.songId==='numbness-as-a-trap').variantId);});
+test('alternate versions rotate deterministically between cycles',()=>{const {window}=loadRadio();const base={intent:'heavy',seed:'variant-route',ignoreHistory:true};const first=window.CMDCatalogCycle.build(window.CMD_SONGS,{...base,cycleNumber:1});const second=window.CMDCatalogCycle.build(window.CMD_SONGS,{...base,cycleNumber:2});assert.notEqual(first.find(track=>track.songId==='will-to-live').variantId,second.find(track=>track.songId==='will-to-live').variantId);});
+test('newest recordings open first across radio cycles and still allow deliberate older choices',()=>{
+  const {window}=loadRadio();
+  for(const [id,opener] of [['numbness-as-a-trap','barbershop-wobble-edit'],['back-to-your-name','lyra']]){
+    const song=window.CMD_SONGS.find(s=>s.id===id);
+    assert.equal(song.variants[0].id, opener);
+    assert.equal(song.variants[0].audio, song.audio);
+    for(let cycleNumber=1;cycleNumber<8;cycleNumber++){
+      const track=window.CMDCatalogCycle.selectVariant(song,{cycleNumber,seed:'cycle-'+cycleNumber});
+      assert.equal(track.variantId,opener);
+      assert.equal(track.audio,song.audio);
+    }
+    for(const cut of song.variants){
+      const track=window.CMDCatalogCycle.selectVariant(song,{forcedVariantId:cut.id});
+      assert.equal(track.audio,cut.audio);
+      assert.equal(track.variantId,cut.id);
+    }
+  }
+});
 test('legacy exact song/version links still take the first slot',()=>{const search='?song=i-need-love&version=dubstep-cinematic-terror&intent=think&seed=shared-route&share=1';const {cycle}=build(search,{intent:'think',seed:'shared-route'});assert.equal(cycle[0].songId,'i-need-love');assert.equal(cycle[0].variantId,'dubstep-cinematic-terror');});
 test('unknown intentions fall back to Play the site',()=>{const {window}=loadRadio();assert.equal(window.CMDCatalogCycle.normalizeIntent('make-me-a-sandwich'),'surprise');const cycle=window.CMDCatalogCycle.build(window.CMD_SONGS,{intent:'make-me-a-sandwich',seed:'fallback-route',cycleNumber:1,ignoreHistory:true});assert.ok(cycle.every(track=>track.radioIntent==='surprise'));});
 test('every catalog identity has an explicit intention profile',()=>{const {window}=loadRadio();assert.deepEqual(Object.keys(window.CMD_RADIO_CONFIG.profiles).sort(),Array.from(window.CMD_SONGS,song=>song.id).sort());});

@@ -262,7 +262,7 @@ function persistentEnvironment(){
   env.document.dispatchEvent=()=>{};
   Object.assign(env.context,{HTMLAudioElement:Media,HTMLVideoElement:class{},sessionStorage:{getItem:()=>null},history:{pushState(){},replaceState(){}},CustomEvent:class{constructor(type){this.type=type}},requestAnimationFrame:()=>1,MutationObserver:class{observe(){}disconnect(){}},addEventListener:globalEvents.addEventListener.bind(globalEvents)});
   vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../persistent-site-browser.js'),'utf8'),env.context);
-  return {...env,site:env.window.CMDPersistentSite,rootAudio};
+  return {...env,site:env.window.CMDPersistentSite,rootAudio,globalEvents};
 }
 test('returning from browsing opens the playing recording instead of the original audio-owner page',async()=>{
   const env=persistentEnvironment();env.rootAudio.src='/armando.mp3';
@@ -428,4 +428,26 @@ test('estimated lyrics follow saved line times without reversing the timeline',(
   const cues=estimate(sheet,40,anchors);
   assert.equal(cues[1][0],18);assert.equal(cues[3][0],36);assert.equal(cues[2][0],27);
   assert.deepEqual(Array.from(mark(anchors,2,12),p=>p[0]),[2,3]);
+});
+
+
+test('a queued claim from a paused story cannot silence the new owner on unlock',()=>{
+  const env=persistentEnvironment();env.site.setSession(true);env.site.open('/first/');
+  const guest=env.document.body.querySelector('iframe').contentWindow;
+  guest.audio.paused=false;env.site.claimPlayback(guest);
+  env.rootAudio.paused=false;env.site.claimPlayback(env.window);
+  assert.equal(guest.audio.paused,true);
+  env.globalEvents.emit('message',{origin:env.location.origin,source:guest,data:{type:'cmd:claim-playback'}});
+  assert.equal(env.site.ownsPlayback(),true);
+  assert.equal(env.rootAudio.paused,false);
+});
+
+test('same-origin playback transfer does not queue a second pause after the owner changes',()=>{
+  const env=persistentEnvironment();env.site.setSession(true);env.site.open('/first/');
+  const guest=env.document.body.querySelector('iframe').contentWindow;
+  const messages=[];guest.postMessage=message=>messages.push(message.type);
+  guest.audio.paused=false;env.site.claimPlayback(guest);
+  env.site.claimPlayback(env.window);
+  assert.equal(guest.audio.paused,true);
+  assert.deepEqual(messages,[]);
 });

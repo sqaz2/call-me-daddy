@@ -229,3 +229,54 @@ test('repeat off stops at the end and repeat all can resume the same queue',()=>
   controller.configureQueue({loopLocal:true});controller.next();
   assert.equal(audio.playCalls,2);assert.equal(controller.current().id,'a');
 });
+
+test('a pause queued during screen lock cannot undo a successful foreground resume',()=>{
+  const env=environment(),audio=new FakeAudio();
+  const core=env.window.CMDContinuousPlayback.create({audio,tracks:[{audio:'/first.mp3'}]});
+  core.play();audio.currentTime=53;
+  env.document.visibilityState='hidden';env.document.emit('visibilitychange',{timeStamp:100});
+  audio.paused=true; // The native player stops before the page can process its pause event.
+  env.document.visibilityState='visible';env.document.emit('visibilitychange',{timeStamp:150});
+  audio.emit('pause',{timeStamp:120});
+  assert.deepEqual([audio.paused,core.getState().wantsPlayback,audio.playCalls,audio.currentTime],[false,true,2,53]);
+  env.document.visibilityState='hidden';audio.pause();
+  env.document.visibilityState='visible';env.document.emit('visibilitychange');
+  assert.equal(audio.playCalls,3);
+});
+
+test('a delayed interruption from the hidden page resumes the current recording only once',()=>{
+  const env=environment(),audio=new FakeAudio();
+  const core=env.window.CMDContinuousPlayback.create({audio,tracks:[{audio:'/first.mp3'},{audio:'/second.mp3'}]});
+  core.play();audio.currentTime=64;
+  env.document.visibilityState='hidden';env.document.emit('visibilitychange',{timeStamp:100});
+  env.document.emit('freeze',{timeStamp:110});
+  env.document.visibilityState='visible';env.document.emit('visibilitychange',{timeStamp:250});
+  audio.paused=true;audio.emit('pause',{timeStamp:130});
+  env.document.emit('resume');env.windowEvents.emit('pageshow');
+  assert.deepEqual([audio.paused,audio.playCalls,audio.loadCalls,audio.currentTime,core.current().audio],[false,2,0,64,'/first.mp3']);
+  audio.paused=true;audio.emit('pause',{timeStamp:260});
+  env.document.emit('resume');
+  assert.equal(audio.paused,true,'a fresh, visible pause sticks');
+});
+
+test('only the most recent same-page audio recovers after screen lock',()=>{
+  const env=environment(),a=new FakeAudio(),b=new FakeAudio('/other.mp3');
+  const first=env.window.CMDContinuousPlayback.create({id:'one',audio:a,tracks:[{audio:'/first.mp3'}]});
+  const second=env.window.CMDContinuousPlayback.create({id:'two',audio:b,tracks:[{audio:'/other.mp3'}]});
+  first.play();env.document.visibilityState='hidden';a.pause();second.play();b.pause();
+  env.document.visibilityState='visible';env.document.emit('visibilitychange');
+  assert.deepEqual([a.paused,b.paused,a.playCalls,b.playCalls],[true,false,1,2]);
+  assert.equal(env.window.CMDContinuousPlayback.readSnapshot().playerId,'two');
+});
+
+test('a lock-screen pause during reload cancels the pending metadata autoplay',()=>{
+  const storage=new Map(),env=environment({storage}),audio=new FakeAudio();
+  const opts={id:'one',tracks:[{audio:'/first.mp3'}]};
+  const first=env.window.CMDContinuousPlayback.create({...opts,audio});
+  first.play();audio.currentTime=54;
+  env.document.visibilityState='hidden';env.document.emit('visibilitychange');
+  const reload=environment({storage,navigationType:'reload'}),restored=new FakeAudio();
+  const second=reload.window.CMDContinuousPlayback.create({...opts,audio:restored});
+  second.pause();restored.emit('loadedmetadata');reload.document.emit('resume');
+  assert.equal(restored.playCalls,0);assert.equal(restored.currentTime,54);
+});

@@ -23,9 +23,10 @@
     // follow their story pages through the existing universal owner.
     return track&&picked&&track.songId===picked.songId&&track.variantId===picked.variantId?{...track,experience:selectedRoute}:track;
   };
+  const pause=catalog.pause||(()=>audio.pause());
   const handle=player.connect({id:'focused-catalog',audio,getTrack,getUpcoming:()=>catalog.peekNext?.(),getQueue:()=>catalog.getQueue?.(),getQueueIndex:()=>catalog.getQueueIndex?.(),
-    getContext:track=>track?.variantLabel||intent?.label||'Radio',play:()=>audio.play(),pause:()=>audio.pause(),
-    toggle:()=>audio.paused?audio.play():audio.pause(),next:catalog.next,previous:catalog.previous,
+    getContext:track=>track?.variantLabel||intent?.label||'Radio',play:()=>audio.play(),pause,
+    toggle:()=>audio.paused?audio.play():pause(),next:catalog.next,previous:catalog.previous,
     replaceElement:el('catalogPlayer')});
   const storyLabel=el('listenStory').textContent;
   let painted='';

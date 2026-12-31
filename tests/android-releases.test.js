@@ -23,6 +23,15 @@ test('Android uses the same published ordering and featured recordings as Home w
   const expected = M.playable(web.CMD_SONGS).filter(s=>s.rotation!=='opt-in').sort(index.compare);
   const rows = M.playable(native.CMD_SONGS).sort((a,b)=>String(b.date||b.year||'').localeCompare(String(a.date||a.year||'')));
   const queue = M.latest(rows);
+  for (const [id, variant] of [['numbness-as-a-trap','barbershop-wobble-edit'],['back-to-your-name','lyra']]) {
+    const row = rows.find(s=>s.id===id);
+    assert.equal(queue.find(t=>t.songId===id).variantId, variant);
+    assert.equal(M.track(row).variantId, variant);
+    for (const cut of row.variants) {
+      const [chosen] = M.selectedQueue(rows,id,cut.id);
+      assert.equal(chosen.audio,M.url(cut.audio));
+    }
+  }
   const first = Array.from(expected.slice(0,8), s=>s.id);
   assert.deepEqual(Array.from(rows.slice(0,8),s=>s.id),first);
   assert.deepEqual(Array.from(queue.slice(0,8),s=>s.songId),first);

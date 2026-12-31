@@ -69,8 +69,6 @@
 
   if(Array.isArray(window.CMD_SAD_MUSIC)){
     const addSadVersion=(song,id,label,audio)=>{if(!song)return;if(!Array.isArray(song.versions))song.versions=[];if(!song.versions.some(version=>version.id===id))song.versions.push({id,label,audio,expectedPath:audio});};
-    const numbness=window.CMD_SAD_MUSIC.find(song=>song.id==='numbness-as-a-trap');
-    addSadVersion(numbness,'barbershop-wobble-edit','Barbershop Wobble Edit','/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3');
     const will=window.CMD_SAD_MUSIC.find(song=>song.id==='will-to-live');
     addSadVersion(will,'more-original-2026','More Original 2026 Version · base status unknown','/media/collections/sad-music/2026/will-to-live/more-original-2026.mp3');
     if(will)will.story='Four versions are preserved together. This newly uploaded one sounds more original, but its status as the base master is still unconfirmed.';
