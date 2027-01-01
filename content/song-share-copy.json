@@ -1041,6 +1041,16 @@
           "text": "If the planets made dinner, would they wash the plates instead?\n\nI’ve got a few more questions for her birth chart. Tap the moon in the coffee to play the Full Mix of Is It Real × Check Your Bag."
         }
       }
+    },
+    "giant-footsteps": {
+      "headline": "Giant Footsteps — Two little hops and a stretch",
+      "text": "Two little hops and a stretch to reach the next footprint.\n\n“Come back, little dreamer” sounds different once you hear what happened to that kid. Play Giant Footsteps or sing along with the lyric video.",
+      "description": "It took two little hops and a stretch to reach the next footprint in the snow. Years later, the hardest step is asking for help. Hear Giant Footsteps and follow the words in the record-along video.",
+      "sources": [
+        "content/releases/2027-01-01-giant-footsteps.json",
+        "content/sources/giant-footsteps-cues.json",
+        "giant-footsteps/index.html"
+      ]
     }
   }
 }

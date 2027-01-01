@@ -1,0 +1,31 @@
+.footsteps{--paper:#fff8ea;--accent:#ffce81;--line:#304463;--muted:#b5c8dd;--surface:#13253a;background:radial-gradient(ellipse at 78% 10%,#213f61,transparent 43rem),#091423}
+.footsteps .eyebrow,.footsteps .release-status,.footsteps .share-btn,.footsteps small{font-size:.875rem}
+.footsteps .release-intro h1 em{display:block;letter-spacing:-.05em}
+.footsteps .facts{color:var(--muted);margin:0 0 1.3rem}
+.footsteps .story{font:1.3rem/1.55 Georgia,serif;max-width:37ch;margin:0 0 1.35rem}
+.song-links,.downloads{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.65rem}
+.song-links a,.downloads a,.guide a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px}
+.footsteps .share-btn,#copySong{padding:.6rem 1rem;border:1px solid var(--line);background:var(--surface);border-radius:2rem;color:var(--paper);min-height:44px;cursor:pointer}
+.footsteps h2{font:normal clamp(1.6rem,3.5vw,2.25rem)/1.12 Georgia,serif;margin:0}
+.guide{display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:2.25rem;padding:2.5rem 0;border-top:1px solid var(--line)}
+.guide p{color:var(--muted);max-width:34ch;font-size:1rem}
+.guide video{display:block;width:100%;height:auto;background:#081220;border-radius:6px}
+.guide a,.downloads a{flex-direction:column;align-items:flex-start;gap:.3rem}
+.footsteps small{font-weight:400;color:var(--muted)}
+#watch,#lyrics{scroll-margin-top:5rem}
+.footsteps .release-lyrics summary,.footsteps .release-lyrics pre{font-size:1rem}
+#copySong{margin:0 0 1rem}
+.downloads{padding-top:2rem;gap:1.5rem 3.2rem}
+@media(max-width:720px){
+ .footsteps .release-hero{grid-template-columns:minmax(0,1fr);gap:1rem;padding-bottom:1.2rem}
+ .footsteps .eyebrow{margin-bottom:.6rem}
+ .footsteps .release-intro h1{font-size:clamp(2rem,11.2vw,4.2rem);margin-bottom:.75rem}
+ .footsteps .release-intro h1 em{display:inline}
+ .footsteps .facts{font-size:.9rem;margin-bottom:.65rem}
+ .footsteps .story{font-size:1.1rem;margin-bottom:.7rem}
+ .song-links{gap:.45rem 1rem;font-size:.9rem}
+ .guide{grid-template-columns:minmax(0,1fr);gap:1.35rem;padding:1.6rem 0}
+ .guide p{max-width:none}
+ .downloads h2{width:100%}
+ .downloads{gap:1rem 1.8rem}
+}

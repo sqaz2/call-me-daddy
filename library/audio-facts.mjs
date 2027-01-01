@@ -1148,5 +1148,12 @@ export const AUDIO_FACTS = {
     "sampleRate": 48000,
     "channels": 2,
     "bytes": 8750972
+  },
+  "/media/songs/2027/01/giant-footsteps/Giant-Footsteps-Session.mp3": {
+    "seconds": 200.18,
+    "format": "MP3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "bytes": 8008200
   }
 };

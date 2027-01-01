@@ -1,3 +1,4 @@
+import { giantFootstepsWav } from './giant-footsteps.mjs';
 import { handleRequest } from './index.mjs';
 import { handleLibrary } from './library.mjs';
 import { starMuffSocial } from './starmuff.mjs';
@@ -46,6 +47,10 @@ export async function decorateSongHTML(request, response, env) {
 export default { async fetch(request, env) {
   const library = await handleLibrary(request, env);
   if (library) return library;
+  if (new URL(request.url).pathname.endsWith('/Giant-Footsteps-Session.wav')) {
+    const wav = await giantFootstepsWav(request, env);
+    if (wav) return wav;
+  }
   const response = await handleRequest(request, env);
   // Revalidate playback code and the service worker on subsequent visits.
   if (/^\/(?:continuous-playback\.js|universal-player\.js|player-lyrics\.js|data\/player-lyrics\.json|persistent-site-browser\.js|share\.js|listener-taste\.js|song-moments\.js|quiet-tip(?:-ui)?\.js|sw\.js|app\/install\.js|my-music\/(?:library|page)\.js|music\/(?:music|listening)\.js)$/.test(new URL(request.url).pathname)) {

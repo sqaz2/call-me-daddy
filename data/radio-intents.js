@@ -119,6 +119,14 @@ window.CMD_RADIO_CONFIG = {
 };
 /* RELEASE-MANIFEST:RADIO:START */
 Object.assign(window.CMD_RADIO_CONFIG.profiles, {
+  "giant-footsteps": {
+    "surprise": 82,
+    "laugh": 0,
+    "think": 99,
+    "level-up": 55,
+    "heavy": 34,
+    "old-files": 0
+  },
   "numbness-as-a-trap": {
     "surprise": 56,
     "laugh": 6,

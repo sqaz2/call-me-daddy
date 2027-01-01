@@ -1,6 +1,56 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "giant-footsteps",
+    "title": "Giant Footsteps",
+    "artist": "Call Me Daddy",
+    "year": 2027,
+    "month": 1,
+    "date": "2027-01-01",
+    "description": "It took two little hops and a stretch to reach the next footprint in the snow. Years later, the hardest step is asking for help.",
+    "audio": "/media/songs/2027/01/giant-footsteps/Giant-Footsteps-Session.mp3",
+    "cover": "/media/songs/2027/01/giant-footsteps/cover.jpg?art=c2f96e0eb4256f5e",
+    "experience": "/giant-footsteps/",
+    "shareUrl": "/giant-footsteps/",
+    "kind": "Acoustic pop",
+    "shareCategory": "music",
+    "shareGenre": "other",
+    "shareToExperience": true,
+    "discoveryMoods": [
+      "reflective",
+      "emotional"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Session Mix",
+        "audio": "/media/songs/2027/01/giant-footsteps/Giant-Footsteps-Session.mp3",
+        "cover": "/media/songs/2027/01/giant-footsteps/cover.jpg?art=c2f96e0eb4256f5e",
+        "date": "2027-01-01",
+        "duration": 200.18,
+        "lyricCues": "content/sources/giant-footsteps-cues.json",
+        "genre": "Acoustic pop",
+        "video": "/media/songs/2027/01/giant-footsteps/Giant-Footsteps-Record-Along.mp4",
+        "watchUrl": "/giant-footsteps/?version=main#watch",
+        "productionNote": "A single vocal take runs through the song. Guitar from the later takes fills the pauses. The record-along video keeps the same timing with a quieter lead vocal.",
+        "analysis": {
+          "bpmEstimate": 67,
+          "tempoStatus": "confirmed",
+          "tempoNote": "The session is set to 67 BPM.",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2027-01-01",
+          "sourceSha256": "35ce227912c44ded1661d3677b2cf9150e2c36600456f7ed9420b470fd6ea936",
+          "sourceBytes": 8008200,
+          "integratedLufs": -14.1,
+          "loudnessRangeLu": 3.5,
+          "method": "Session tempo and EBU R128 measurement of the released MP3."
+        },
+        "lyricText": "Come back, come back\nLittle dreamer\nTake one honest step\nStep, step, step, step\nStep, step, step\nWe were kids\nThose were giant footsteps\nTwo little hops and a stretch\nGot to the next\nSnow up to our knees\nCouldn’t feel our feet\nI think I did twenty grand in damage\nTo the houses and cars on the street\nCome back, little dreamer\nWith your pockets full of plans\n’Fore the grown-up rules\nPut the ruler in your hands\nYou could make a mountain pass\nWith two steps in the snow\nYou never asked permission\nJust to see how far you’d go\nThat kid is still inside you\nStill imagining the climb\nUnlearn the hard restraints\nAnd give that wonder back its time\nWe were kids\nI got my head on straight\nQuit making every day a test\nStarted showing up to class\nWith a little less defense\nThen she sat beside me\nQuiet, thoughtful, taking notes\nLike she saw the softer parts\nI never let folks know\nI was learning how to stand\nWith both feet on the ground\nAnd your hand found mine\nAnd the whole room quieted down\nI thought a careful heart\nCould keep the hurt away\nBut you left and every promise\nHad a price I couldn’t pay\nYour books came back\nIn the paper bag, the corners bent\nI kept the little note you wrote\nThough I knew what it meant\nI told myself\nOne night will make the ache let go\nThen one night turned to another\nAn old habit took hold\nI worked so hard\nTo change the road beneath my shoes\nThen heartbreak pulled me backward\nTo the things I swore I’d lose\nI won’t dress it up like fate\nI know the choice was mine\nI was hurting\nI was lonely\nI keep reaching for the habit\nWhen the room gets thin\nAnd I count the steps\nBack to the kid within\nIf that kid is still inside me\nLet him ask for help this time\nLet the truth be more\nThan something I can hide behind\nI was learning how to stand\nWith both feet on the ground\nAnd your hand found mine\nAnd the whole room quieted down\nYou left and I went searching\nFor a way to disappear\nBut I’m still here\nStill learning how to face\nWhat brought me here\nStill here\nStill here\nLearning how to face it\nCome back, come back, little dreamer\nWith your pockets full of plans\nBefore the grown-up rules\nPut a ruler in your hands\nYou could make a mountain pass\nWith two steps in the snow\nYou never asked permission\nJust to see how far you’d go\nNow every limit they handed you\nFeels bolted in stone\nLet’s loosen what they taught you\nYou were never theirs to own\nThat kid is still inside you\nStill imagining the climb\nUnlearn the hard restraints\nAnd give that wonder back its time\nCome back, come back, little dreamer\nTake one honest step\nThere’s a life beyond the hurt\nYou haven’t met yet"
+      }
+    ]
+  },
+  {
     "id": "numbness-as-a-trap",
     "title": "Numbness as a Trap",
     "artist": "MusicSubject × Call Me Daddy",
@@ -2770,6 +2820,7 @@ window.CMDReleaseIndex = (songs, entries = []) => {
 if (typeof location !== 'undefined' && location.origin === 'https://appassets.androidplatform.net') {
   window.CMD_BRIEFING = {entries: [
   // RELEASE-MANIFEST:ANDROID:START
+  {"songId":"giant-footsteps","published":"2027-01-01T08:30:00-06:00","variantId":"main","featured":true,"type":"New release"},
   {"songId":"numbness-as-a-trap","published":"2026-12-31T09:27:16-07:00","variantId":"lyra","featured":true,"type":"New version"},
   {"songId":"numbness-as-a-trap","published":"2026-12-31T09:18:34-07:00","variantId":"barbershop-wobble-edit","featured":false,"type":"New lyric video"},
   {"songId":"numbness-as-a-trap","published":"2026-12-31T07:32:55-07:00","variantId":"may-2026-remix","featured":false,"type":"New lyric video"},

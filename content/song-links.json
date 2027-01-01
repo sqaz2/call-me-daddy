@@ -703,6 +703,13 @@
         "story-mix",
         "full-mix"
       ]
+    },
+    {
+      "number": 93,
+      "songId": "giant-footsteps",
+      "versions": [
+        "main"
+      ]
     }
   ]
 }

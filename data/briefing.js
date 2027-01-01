@@ -1,12 +1,35 @@
 window.CMD_BRIEFING = {
   timezone: "America/Edmonton",
-  updated: "2026-12-31T09:27:16-07:00",
+  updated: "2027-01-01T08:30:00-06:00",
   entries: [
     {"id":"project-starmuff-first-edition","published":"2026-10-21","type":"Project release","title":"StarMuff — I built a place for the music to live.","summary":"I built a place for the music to live. Step inside StarMuff, meet the original space-and-math adventure, and take its soundtrack with you.","href":"/starmuff/","sharePath":"/updates/project-starmuff-first-edition/","cta":"Explore the project","featured":true,"featuredOrder":0.25,"cardLines":["STARMUFF","FIRST EDITION"],"cardTag":"A game. A soundtrack. A world to step into.","cardSummary":"Come for the music. Find out where it lives.","badge":"PROJECT SPOTLIGHT","cover":"https://starmuff.com/og-image.png"},
     {id:"live-it-right-in-progress",published:"2026-10-18",type:"Song in progress",title:"Live It Right — the idea behind the song",summary:"A song about waiting for instructions while your life keeps happening. Read the story, see the artwork and explore the words taking shape.",href:"/live-it-right/",sharePath:"/updates/live-it-right-in-progress/",cta:"Read the song notes",badge:"Song in progress",cardImage:"/media/projects/2026/10/live-it-right/cover.webp"},
     {id:"understanding-ai-audio",published:"2026-10-18T01:55:00-06:00",type:"Article",title:"What AI audio detectors can actually tell you",summary:"Does editing a recording make it AI-generated? A plain-language guide to recorded sound, generated audio, and the limits of a detector score.",href:"/reading/ai-audio-detectors/",sharePath:"/reading/ai-audio-detectors/",cta:"Read the article",badge:"8 min read"},
     {id:"project-from-sample-to-song",published:"2026-09-09",type:"Experiment",title:"I built the DAW. Then I made the beat.",summary:"A Satan’s.loan sample went through my own drum machine, a Grok-assisted beat and two Suno versions. Follow the song and the DAW as they develop.",href:"/from-sample-to-song/",sharePath:"/updates/project-from-sample-to-song/",cta:"Open the production diary",badge:"Work in progress"},
     // RELEASE-MANIFEST:UPDATES:START
+    {
+      "id": "release-giant-footsteps",
+      "published": "2027-01-01T08:30:00-06:00",
+      "type": "New release",
+      "songId": "giant-footsteps",
+      "variantId": "main",
+      "title": "Giant Footsteps",
+      "summary": "It took two little hops and a stretch to reach the next footprint in the snow. Years later, the hardest step is asking for help. Play the session mix or sing along with the lyric video.",
+      "href": "/giant-footsteps/",
+      "sharePath": "/updates/release-giant-footsteps/",
+      "cta": "Play Giant Footsteps",
+      "featured": true,
+      "cover": "/media/songs/2027/01/giant-footsteps/cover.jpg?art=c2f96e0eb4256f5e",
+      "cardLines": [
+        "Giant",
+        "Footsteps"
+      ],
+      "cardTag": "Session Mix · 3:20",
+      "cardSummary": "“Come back, little dreamer, with your pockets full of plans.”",
+      "badge": "New release",
+      "intent": "think",
+      "featuredOrder": 0.0012531328320802004
+    },
     {
       "id": "release-numbness-as-a-trap-lyra",
       "published": "2026-12-31T09:27:16-07:00",
@@ -28,7 +51,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "“I’m tired of being brave in ways nobody gets to see.”",
       "badge": "New version",
       "intent": "heavy",
-      "featuredOrder": 0.0012755102040816326
+      "featuredOrder": 0.002506265664160401
     },
     {
       "id": "release-numbness-as-a-trap",
@@ -95,7 +118,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Would our souls recognize each other in another lifetime?",
       "badge": "New remix",
       "intent": "heavy",
-      "featuredOrder": 0.00510204081632653
+      "featuredOrder": 0.006265664160401001
     },
     {
       "id": "release-is-it-real-x-check-your-bag-full-mix",
@@ -118,7 +141,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "If the planets made dinner, would they wash the plates instead?",
       "badge": "New mix",
       "intent": "laugh",
-      "featuredOrder": 0.0063775510204081625
+      "featuredOrder": 0.007518796992481203
     },
     {
       "id": "release-is-it-real-x-check-your-bag",
@@ -163,7 +186,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "The elf says he’ll tell Santa. The toys keep dancing.",
       "badge": "Music video",
       "intent": "old-files",
-      "featuredOrder": 0.008928571428571428
+      "featuredOrder": 0.010025062656641603
     },
     {
       "id": "release-the-tune-of-magical-song-single-edit",
@@ -186,7 +209,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "A question about the boy I used to be. A bass line that talks back.",
       "badge": "Single Edit",
       "intent": "old-files",
-      "featuredOrder": 0.01020408163265306
+      "featuredOrder": 0.011278195488721804
     },
     {
       "id": "release-we-fall-in-love-too-quickly",
@@ -209,7 +232,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "“I need a friend / Or more than friends.”",
       "badge": "New version",
       "intent": "think",
-      "featuredOrder": 0.011479591836734693
+      "featuredOrder": 0.012531328320802003
     },
     {
       "id": "release-care-and-walk-away",
@@ -232,7 +255,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "“I can care and walk away. Both those things can be okay.”",
       "badge": "New release",
       "intent": "think",
-      "featuredOrder": 0.012755102040816325
+      "featuredOrder": 0.013784461152882205
     },
     {
       "id": "release-archive-nuride-away",
@@ -255,7 +278,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "A daisy in the wipers, a shark above the highway and two mixes on the same beat.",
       "badge": "New mix",
       "intent": "old-files",
-      "featuredOrder": 0.01403061224489796
+      "featuredOrder": 0.015037593984962405
     },
     {
       "id": "release-im-santa-baby",
@@ -278,7 +301,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "One red velvet dress. One shaved leg. The family group chat has questions.",
       "badge": "New song",
       "intent": "laugh",
-      "featuredOrder": 0.015306122448979591
+      "featuredOrder": 0.016290726817042606
     },
     {
       "id": "release-gimme-a-minute",
@@ -300,7 +323,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Grandma’s got a subscription service. The album is free. Ten songs, ten videos.",
       "badge": "New album",
       "intent": "laugh",
-      "featuredOrder": 0.016581632653061222
+      "featuredOrder": 0.017543859649122806
     },
     {
       "id": "release-silence-is-violence",
@@ -323,7 +346,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Who does your silence protect? A 21-second voice memo grows into a choir.",
       "badge": "New song",
       "intent": "think",
-      "featuredOrder": 0.017857142857142856
+      "featuredOrder": 0.018796992481203006
     },
     {
       "id": "release-krampus",
@@ -346,7 +369,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Grandma tips Krampus twenty bucks. Watch the music video.",
       "badge": "New video",
       "intent": "laugh",
-      "featuredOrder": 0.01913265306122449
+      "featuredOrder": 0.020050125313283207
     },
     {
       "id": "release-motherfuckin-grinch",
@@ -369,7 +392,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Eight deer, a candy-painted sleigh and a noise complaint. Watch the music video.",
       "badge": "New video",
       "intent": "laugh",
-      "featuredOrder": 0.02040816326530612
+      "featuredOrder": 0.021303258145363407
     },
     {
       "id": "release-back-to-your-name",
@@ -414,7 +437,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "I was counting in years. You were counting in lifetimes.",
       "badge": "New release",
       "intent": "heavy",
-      "featuredOrder": 0.022959183673469385
+      "featuredOrder": 0.023809523809523808
     },
     {
       "id": "release-crazy-2026",
@@ -437,7 +460,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Three “damn, that’s crazy”s in, and they want to start over.",
       "badge": "New release",
       "intent": "laugh",
-      "featuredOrder": 0.024234693877551016
+      "featuredOrder": 0.025062656641604005
     },
     {
       "id": "release-time-after-time",
@@ -482,7 +505,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Mid-thirties, still got miles to go. A song about keeping your footing and deciding what it costs to fit in.",
       "badge": "New release",
       "intent": "level-up",
-      "featuredOrder": 0.026785714285714284
+      "featuredOrder": 0.02756892230576441
     },
     {
       "id": "release-roast-me-gentle",
@@ -505,7 +528,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "East Coast vowels, Alberta plates and a whole comeback ready to go. Then comes one raised eyebrow.",
       "badge": "New release",
       "intent": "laugh",
-      "featuredOrder": 0.02806122448979592
+      "featuredOrder": 0.02882205513784461
     },
     {
       "id": "release-the-roads-were-bad",
@@ -528,7 +551,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Red Deer after midnight, a detour past the last open sign and a track saved for the ride.",
       "badge": "New release",
       "intent": "think",
-      "featuredOrder": 0.02933673469387755
+      "featuredOrder": 0.03007518796992481
     },
     {
       "id": "release-eternal-room",
@@ -551,7 +574,7 @@ window.CMD_BRIEFING = {
       "badge": "NEW RELEASE",
       "intent": "think",
       "variantId": "main",
-      "featuredOrder": 0.030612244897959183
+      "featuredOrder": 0.03132832080200501
     },
     {
       "id": "release-calculated-grind-short-version",
@@ -574,7 +597,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Let the numbers back it up. Every rep, every set.",
       "badge": "UPDATED",
       "intent": "level-up",
-      "featuredOrder": 0.03188775510204082
+      "featuredOrder": 0.03258145363408521
     },
     {
       "id": "release-calculated-grind-focused-trap",
@@ -641,7 +664,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Hustla, hustla, demon in the night.",
       "badge": "NEW RELEASE",
       "intent": "heavy",
-      "featuredOrder": 0.03571428571428571
+      "featuredOrder": 0.03634085213032581
     },
     {
       "id": "release-everybody-thinks-theyre-hot",
@@ -664,7 +687,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Everybody wants their turn. Who’s actually listening?",
       "badge": "THREE MIXES",
       "intent": "laugh",
-      "featuredOrder": 0.03698979591836734
+      "featuredOrder": 0.03759398496240601
     },
     {
       "id": "release-big-dick-willy",
@@ -687,7 +710,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Started with a picture. Turned into a song I couldn’t leave alone.",
       "badge": "TWO VERSIONS",
       "intent": "laugh",
-      "featuredOrder": 0.03826530612244898
+      "featuredOrder": 0.03884711779448621
     },
     {
       "id": "release-her-story",
@@ -710,7 +733,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "A familiar laugh. A borrowed face. Something has come home.",
       "badge": "NEW SONG",
       "intent": "heavy",
-      "featuredOrder": 0.03954081632653061
+      "featuredOrder": 0.040100250626566414
     },
     {
       "id": "release-live-it-right",
@@ -733,7 +756,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Fifteen years in my head. One day to bring it to life with AI. Now let it get stuck in yours.",
       "badge": "NEW SONG",
       "intent": "think",
-      "featuredOrder": 0.04081632653061224
+      "featuredOrder": 0.041353383458646614
     },
     {
       "id": "sqaz-archive-kill-you",
@@ -756,7 +779,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "The recording, the people who shared it, and why it survived.",
       "badge": "ARCHIVE STORY",
       "intent": "old-files",
-      "featuredOrder": 0.042091836734693876
+      "featuredOrder": 0.042606516290726815
     },
     {
       "id": "release-this-is-my-story",
@@ -779,7 +802,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "A song started in 2009. A recording saved in a 2010 email. Two new lives in 2026.",
       "badge": "TWO NEW REMIXES",
       "intent": "old-files",
-      "featuredOrder": 0.04336734693877551
+      "featuredOrder": 0.043859649122807015
     },
     {
       "id": "release-come-sit-here-with-me",
@@ -802,7 +825,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "I've made so many things alone. I'd like to make some room for you.",
       "badge": "NEW RELEASE",
       "intent": "think",
-      "featuredOrder": 0.044642857142857144
+      "featuredOrder": 0.045112781954887216
     },
     {
       "id": "release-keep-building-your-future",
@@ -825,7 +848,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "The full song, the artwork, and a short looping visual. Keep being you.",
       "badge": "NEW RELEASE",
       "intent": "level-up",
-      "featuredOrder": 0.04591836734693877
+      "featuredOrder": 0.046365914786967416
     },
     {
       "id": "release-turning-invisible",
@@ -848,7 +871,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Yes, you read that correctly. This is a remixed email you’re listening to.",
       "badge": "NEW AI MIX",
       "intent": "old-files",
-      "featuredOrder": 0.047193877551020405
+      "featuredOrder": 0.047619047619047616
     },
     {
       "id": "release-running-a-monopoly",
@@ -871,7 +894,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Five dollars. Two potato patties. One hostile takeover from within.",
       "badge": "NEW RELEASE",
       "intent": "laugh",
-      "featuredOrder": 0.04846938775510203
+      "featuredOrder": 0.04887218045112782
     },
     {
       "id": "release-times-are-coming-mastered",
@@ -894,7 +917,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Mixed, then mastered in generative.download — the DAW I built. Hear the new version and the original.",
       "badge": "NEW VERSION",
       "intent": "level-up",
-      "featuredOrder": 0.04974489795918367
+      "featuredOrder": 0.05012531328320801
     },
     {
       "id": "release-times-are-coming",
@@ -939,7 +962,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "It ain’t brand new—it’s just new to you. The final song, plus a release note from a very slow McDonald’s drive-through line.",
       "badge": "NEW RELEASE",
       "intent": "level-up",
-      "featuredOrder": 0.052295918367346934
+      "featuredOrder": 0.05263157894736842
     },
     {
       "id": "release-8-walmart-parking-lot",
@@ -961,7 +984,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Eight twelve in the morning after an all-night DAW build. Burger King breakfast, the van, and a Walmart parking lot. Hear the remastered recording.",
       "badge": "NEW RELEASE",
       "intent": "surprise",
-      "featuredOrder": 0.05357142857142857
+      "featuredOrder": 0.05388471177944862
     },
     {
       "id": "release-nobody-wants-to-listen",
@@ -983,7 +1006,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "I can make music, but nobody wants to listen. The main track and four alternate cuts, including I Can Make Music — Chant and both Music with the Devil versions.",
       "badge": "NEW RELEASE",
       "intent": "think",
-      "featuredOrder": 0.0548469387755102
+      "featuredOrder": 0.05513784461152882
     },
     {
       "id": "2010-wows-gangster-remix",
@@ -1006,7 +1029,7 @@ window.CMD_BRIEFING = {
       "cardTag": "2010 WOWS · Another version",
       "cardSummary": "Gangster as Fuck Remix joins the existing 2010 WOWS versions.",
       "badge": "NEW MIX",
-      "featuredOrder": 0.05612244897959184
+      "featuredOrder": 0.05639097744360902
     },
     {
       "id": "2010-wows-close-my-eyes",
@@ -1050,7 +1073,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "A fourteen-year-old poem. Three versions. One bonus.",
       "badge": "New release",
       "intent": "think",
-      "featuredOrder": 0.0586734693877551
+      "featuredOrder": 0.05889724310776942
     },
     {
       "id": "release-make-me-an-animal-v6",
@@ -1071,7 +1094,7 @@ window.CMD_BRIEFING = {
       "cardTag": "New version · Suno v6",
       "cardSummary": "The new v6 recording. One Animal family, with the three earlier recordings preserved.",
       "badge": "NEW · v6",
-      "featuredOrder": 0.059948979591836725
+      "featuredOrder": 0.06015037593984962
     },
     {
       "id": "release-cheap-to-inform",
@@ -1093,7 +1116,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Two open wounds. Two sold-out rooms. An imagined scene about family hurt and the audience around it—not an autobiography.",
       "badge": "Scene study",
       "intent": "think",
-      "featuredOrder": 0.061224489795918366
+      "featuredOrder": 0.06140350877192982
     },
     {
       "id": "release-canadian-crop-dusting",
@@ -1115,7 +1138,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "No confession. No discussion. Just good ol’ Canadian crop dusting.",
       "badge": "New remix",
       "intent": "laugh",
-      "featuredOrder": 0.0625
+      "featuredOrder": 0.06265664160401002
     },
     {
       "id": "release-everybody-else-less",
@@ -1137,7 +1160,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "You feel like shit. Somebody else catches it. The original track, its story, and the lyrics.",
       "badge": "New song page",
       "intent": "think",
-      "featuredOrder": 0.06377551020408163
+      "featuredOrder": 0.06390977443609022
     },
     {
       "id": "release-set-a-table-for-two",
@@ -1159,7 +1182,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "The wedding cut. The voice clone. Same words, very different guests.",
       "badge": "New release",
       "intent": "laugh",
-      "featuredOrder": 0.06505102040816327
+      "featuredOrder": 0.06516290726817042
     },
     {
       "id": "release-satans-loan",
@@ -1181,7 +1204,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Borrowed time · flower through concrete — MusicSubject & Call Me Daddy.",
       "badge": "New today",
       "intent": "think",
-      "featuredOrder": 0.06632653061224489
+      "featuredOrder": 0.06641604010025062
     },
     {
       "id": "release-superstore-effect",
@@ -1203,7 +1226,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "Eighty carts remaining. A Superstore rant became the superstore effect — MusicSubject & Call Me Daddy.",
       "badge": "New today",
       "intent": "laugh",
-      "featuredOrder": 0.06760204081632652
+      "featuredOrder": 0.06766917293233082
     },
     {
       "id": "release-twas-the-tism-mlord",
@@ -1225,7 +1248,7 @@ window.CMD_BRIEFING = {
       "cardSummary": "The lyrics stayed medieval; the Halloween treatment is visual. The final release is the shorter hand-edited cut with micro-stutters and a glitching outro.",
       "badge": "Final release",
       "intent": "laugh",
-      "featuredOrder": 0.06887755102040816
+      "featuredOrder": 0.06892230576441102
     },
     {
       "id": "release-the-tune-of-magical-song",

@@ -141,6 +141,8 @@ async function fromR2(request, bucket, key) {
 // Opt in only bundled recordings whose published lengths we also verify in CI.
 // The asset binding does not always include a size with its full-file response.
 export const streamingLengths = new Map([
+  ['/media/songs/2027/01/giant-footsteps/Giant-Footsteps-Session.mp3', 8008200],
+  ['/media/songs/2027/01/giant-footsteps/Giant-Footsteps-Record-Along.mp4', 7504430],
   ['/media/songs/2026/12/time-after-time/video-mix.m4a', 1176070],
   ['/media/songs/2026/12/time-after-time/video.mp4', 24883853],
   ['/media/songs/2026/12/time-after-time/video.picture.mp4', 24883853],
