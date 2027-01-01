@@ -22,6 +22,7 @@
     'numbness-as-a-trap':'raw',
 
     // --- deep (melancholy / heartbreak / heavy but not ambush) ---
+    'giant-footsteps':'deep',
     'care-and-walk-away':'deep',
     'eternal-room':'deep',
     'her-story':'deep',
