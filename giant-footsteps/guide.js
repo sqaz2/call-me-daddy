@@ -27,29 +27,53 @@
     catch { return window.CMDUniversalPlayer; }
   };
   const ours = media => song && media && (media.currentSrc || media.src) === new URL(song.audio, location.href).href;
+  let previous, previousAudio;
   const pauseMusic = () => {
     const player = dock(), audio = player?.getMedia();
-    if (!audio || audio === guide || audio.paused) return;
-    if (ours(audio) && !audio.ended) guide.currentTime = audio.currentTime;
-    player.control('pause');
-  };
-  const handBack = () => {
-    guide.pause();
-    const player = dock();
-    if (ours(player?.getMedia())) player.control('seek', guide.ended ? 0 : guide.currentTime);
+    if (!audio || audio === guide) return;
+    previous = player.getActive();
+    previousAudio = audio;
+    if (!audio.paused) {
+      if (ours(audio) && !audio.ended) guide.currentTime = audio.currentTime;
+      player.control('pause');
+    }
   };
   byId('showGuide').addEventListener('click', () => {
     pauseMusic();
     guide.play().catch(() => guide.focus());
   });
-  guide.addEventListener('play', pauseMusic);
-  byId('releasePlay').addEventListener('click', () => {
-    if (!guide.paused) handBack();
-  }, true);
-  guide.addEventListener('pause', () => {
-    const player = dock(), audio = player?.getMedia();
-    if (audio?.paused && ours(audio) && !guide.ended) player.control('seek', guide.currentTime);
+  // Register the guide without activating it. Otherwise the generic video
+  // handler takes over as an unknown song before the old position can be read.
+  guide.addEventListener('play', () => {
+    pauseMusic();
+    byId('releaseStatus').hidden = true;
+    byId('guideStatus').hidden = false;
   });
+  guide.addEventListener('pause', () => {
+    byId('releaseStatus').hidden = false;
+    byId('guideStatus').hidden = true;
+  });
+  if (song) window.CMDUniversalPlayer?.connect({
+    id:'giant-footsteps-guide', media:guide, followPages:false,
+    track:{title:song.title, artist:song.artist, cover:song.cover, audio:guide.src,
+      variantLabel:'Record-along video', experience:'/giant-footsteps/#watch',
+      shareUrl:'/giant-footsteps/#watch'}
+  });
+  byId('releasePlay').addEventListener('click', () => {
+    if (guide.paused && dock()?.getMedia() !== guide) return;
+    const position = guide.ended ? 0 : guide.currentTime;
+    guide.pause();
+    if (previousAudio?.isConnected && ours(previousAudio)) previous?.activate();
+    previous = previousAudio = null;
+    if (ours(dock()?.getMedia())) {
+      dock().control('seek', position);
+    } else {
+      const audio = byId('releaseAudio');
+      audio.addEventListener('playing', () => {
+        if (ours(audio)) audio.currentTime = position;
+      }, {once:true});
+    }
+  }, true);
   // A retained dock may live in the parent document.
   const stopGuide = event => { if (event.target !== guide && !guide.paused) guide.pause(); };
   document.addEventListener('play', stopGuide, true);
