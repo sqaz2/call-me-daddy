@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {loadCatalog} from '../scripts/sync-song-links.mjs';
 import {buildCatalog,filterCatalog,makeQueue,shareURL,trackKey,GROUPS} from '../library/model.mjs';
@@ -17,8 +18,8 @@ test('every published catalogue entry and exact audio version is discoverable, a
   for(const v of s.variants?.some(v=>v.audio)?s.variants.filter(v=>v.audio):s.audio?[{id:'main',audio:s.audio}]:[])assert.equal(found.tracks.find(t=>t.variantId===v.id)?.audio,v.audio);
  }
  assert.equal(new Set(tracks.map(trackKey)).size,tracks.length);
- assert.equal(catalog.length,149);
- assert.equal(tracks.filter(t=>t.audio).length,215);
+ assert.equal(catalog.length,150);
+ assert.equal(tracks.filter(t=>t.audio).length,216);
  assert.equal(tracks.filter(t=>t.external).length,3);
  assert.ok(!tracks.some(t=>t.audio?.includes('audiobook')||t.songId==='unwritten-skies-ambience'));
  assert.ok(catalog.every(s=>s.groups.some(id=>GROUPS.some(g=>g.id===id&&g.kind==='mood'))));
@@ -211,4 +212,16 @@ test('Is It Real × Check Your Bag keeps both mixes under one song with the same
  assert.deepEqual(cues.filter(([time])=>time>=267&&time<271),[
   [267.03,'Who knows?'],[269.74,'Maybe the moon knows, maybe it’s a guess,']
  ]);
+});
+test('Music, Music has one short Replay Mix and keeps its own measured audio',()=>{
+ const song=catalog.find(s=>s.id==='music-music');
+ assert.equal(song.tracks.length,1);
+ const [track]=song.tracks;
+ assert.equal(track.variantId,'main');
+ assert.equal(track.audio,'/media/songs/2027/01/music-music/Music-Music.mp3');
+ assert.equal(track.facts.seconds,105.64);
+ assert.equal(track.facts.bytes,4226695);
+ assert.equal(track.analysis.sourceSha256,'f2e1e959862e1708dceaedc61a335b3e26ac9af088b757b033aab072ba49b6bf');
+ assert.equal(createHash('sha256').update(fs.readFileSync('.'+track.audio)).digest('hex'),track.analysis.sourceSha256);
+ assert.ok(song.groups.includes('feel-good'));
 });
