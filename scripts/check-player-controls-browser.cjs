@@ -9,6 +9,7 @@ const {chromium}=require('playwright');
   const page=await context.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   const base=process.env.BASE_URL||'http://127.0.0.1:8765';
+  await require('./check-song-video-browser.cjs')(browser, base);
   // The full mix must survive mode changes even on builds without H.264.
   const release=await context.newPage();
   release.on('pageerror',error=>errors.push(error.message));

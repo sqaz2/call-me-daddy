@@ -102,6 +102,7 @@ window.CMD_SONGS = [
         "id": "barbershop-wobble-edit",
         "label": "Barbershop Wobble Edit",
         "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/barbershop-wobble.mp3",
+        "video": "/media/collections/sad-music/2026/numbness-as-a-trap/wobble-lyrics.mp4",
         "duration": 215.92,
         "lyricCues": "content/sources/numbness-as-a-trap-barbershop-wobble-cues.json",
         "date": "2026-08-02",
@@ -112,6 +113,7 @@ window.CMD_SONGS = [
         "id": "may-2026-remix",
         "label": "May 2026 Remix",
         "audio": "/media/collections/sad-music/2026/numbness-as-a-trap/may-2026.mp3",
+        "video": "/media/collections/sad-music/2026/numbness-as-a-trap/lyrics.mp4",
         "duration": 230.24,
         "lyricCues": "content/sources/numbness-as-a-trap-may-2026-cues.json",
         "date": "2026-05-11",
@@ -2479,7 +2481,8 @@ window.CMD_SONGS = [
       {
         "id": "main",
         "label": "Main version",
-        "audio": "/media/songs/2026/09/satans-loan/audio.mp3"
+        "audio": "/media/songs/2026/09/satans-loan/audio.mp3",
+        "video": "/media/songs/2026/09/satans-loan/video.mp4"
       }
     ],
     "sunoUrl": "https://suno.com/song/de757840-78d3-43f6-9fda-635a089acc3a"
@@ -2590,6 +2593,7 @@ window.CMD_SONGS = [
     description: 'The inspiring third movement: learn the new tool, bring meaning to it and grow strong enough for the future instead of asking the future to shrink.',
     audio: '/media/songs/2026/08/level-up/audio.mp3',
     cover: '/media/songs/2026/08/level-up/cover.jpg',
+    videoRole: 'background',
     video: '/media/songs/2026/08/level-up/video.mp4',
     videoWide: '/media/songs/2026/08/level-up/video-wide.mp4',
     experience: '/level-up/',
@@ -2608,6 +2612,7 @@ window.CMD_SONGS = [
     description: 'A dubstep satire about the vocabulary, iteration, editing and judgment behind AI-assisted music—and the people ready to retreat to rocks rather than learn new controls.',
     audio: '/media/songs/2026/08/back-to-sticks/audio.mp3',
     cover: '/media/songs/2026/08/back-to-sticks/cover.jpg',
+    videoRole: 'background',
     video: '/media/songs/2026/08/back-to-sticks/video.mp4',
     videoHd: '/media/songs/2026/08/back-to-sticks/video-hd.mp4',
     experience: '/back-to-sticks/',
@@ -2645,6 +2650,7 @@ window.CMD_SONGS = [
     description: 'Two voice clips—an “unce” beat and a humorous rush through the world’s problems—shaped into a finished song with a Suno style prompt.',
     audio: '/media/songs/2026/08/funhouse-meltdown/audio.mp3',
     cover: '/media/songs/2026/08/funhouse-meltdown/cover-v2.jpg',
+    videoRole: 'background',
     video: '/media/songs/2026/08/funhouse-meltdown/video.mp4',
     videoHd: '/media/songs/2026/08/funhouse-meltdown/video-hd.mp4',
     experience: '/funhouse-meltdown/',

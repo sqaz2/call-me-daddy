@@ -9,7 +9,7 @@ node scripts/sync-releases.mjs
 node scripts/sync-releases.mjs --check
 ```
 
-The sync command validates local audio, artwork, story routes and share routes, then updates the canonical song catalog, homepage/update feed, radio profile, sitemap and a static social-preview page under `updates/`.
+The sync command validates local audio, video, artwork, story routes and share routes, then updates the canonical song catalog, homepage/update feed, radio profile, sitemap and a static social-preview page under `updates/`.
 
 Before syncing, add the song to `content/song-share-copy.json`: `headline`, `text`, `description`, and real repo-relative `sources`, with optional `variants[VERSION_ID]` overrides. Read the writing and story first. Lead with a specific detail, joke or question, then invite people to open what is actually on the page. Do not default to “Listen to…” or promise an article when the link opens only a recording. Keep stored copy URL-free; the runtime appends the exact numbered recording link once. Different writing or perspectives need reviewed overrides; unchanged remixes can inherit.
 
@@ -40,6 +40,36 @@ domain. `music` opts out; variant metadata takes priority. Existing reviewed
 comedy assignments live in `content/song-share-categories.json`. Explicit
 satire/comedy/parody `kind` labels also classify new releases automatically.
 See `SHORT-LINKS.md` for the one-time domain activation and verification.
+
+## Song and video playback
+
+The persistent player adds an inline Song and Video switch automatically when
+the playing recording has a matching video. For each new release or remix,
+pair the picture with the full mix on the same timeline.
+
+- Set `video` alongside `audio` on the matching entry in `song.variants`. Use the
+  media file URL, such as `/media/songs/YYYY/MM/slug/live.mp4`. Leave it off
+  cuts without their own video.
+- Use `song.video` for a film that matches `song.audio`. Only recordings with
+  that exact audio source can inherit the film. A song marked `catalogVideo: true`
+  does not pass its video down to variants.
+- Mark decorative footage with `"videoRole": "background"` on the entry that
+  declares it. Keep any quieter vocal guide as a separate Sing along option
+  and explain that it leaves room for the listener's voice.
+
+For split MP4s, register the output in `scripts/assemble-release-media.mjs`.
+Before assembly, sync accepts `content/video/slug/name.part00` as the source
+for `name.mp4`. The build verifies all parts and the combined file hash.
+
+Use the shared controls unless a custom page already has its own video stage.
+Keep one audio element playing the full mix. Show the picture muted and inline
+without opening a tab, window or frame.
+
+After syncing, open `/music/?song=SONG_ID&version=VERSION_ID` and any custom page.
+At 0:23 switch from Song to Video and back, both paused and playing. Confirm
+the time, volume and play state carry through, then seek in Video and check
+that the picture follows. Try a cut without a video and confirm the switch
+is absent.
 
 ## If the song story is not written yet
 

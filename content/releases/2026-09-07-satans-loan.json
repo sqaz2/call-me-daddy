@@ -22,7 +22,8 @@
       {
         "id": "main",
         "label": "Main version",
-        "audio": "/media/songs/2026/09/satans-loan/audio.mp3"
+        "audio": "/media/songs/2026/09/satans-loan/audio.mp3",
+        "video": "/media/songs/2026/09/satans-loan/video.mp4"
       }
     ],
     "sunoUrl": "https://suno.com/song/de757840-78d3-43f6-9fda-635a089acc3a"

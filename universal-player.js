@@ -148,6 +148,7 @@
   }
   function dismiss(){
     dismissed=true;
+    window.CMDSongVideo?.close();
     cancelFollow();
     closePanels();
     active?.pause();
@@ -375,6 +376,7 @@
     if(parent?.adopt?.(active,window)){root.hidden=true;return}
     if(parent&&!active.playing()){root.hidden=true;return}
     const media=active.media(),track=activeTrack(),playing=active.playing(),duration=active.duration(),time=active.time();
+    window.CMDSongVideo?.update(root,media);
     try{window.CMDMyMusic?.rememberPlayback?.({track,media,playing,queue:active.queue?.()||[track],index:active.queueIndex?.()||0})}catch{}
     try{window.CMDQuietTip?.observe?.({track,media,playing})}catch{}
     const ratio=Number.isFinite(duration)&&duration>0?Math.max(0,Math.min(1,time/duration)):0;
@@ -483,6 +485,7 @@
     }catch{return false}
   }
   window.CMDUniversalPlayer={version:VERSION,dismiss,closePanels,connect,observeContinuous,adopt,followTrack,cancelFollow,resolveRoute,fallbackRoute,openCurrentTrack,getActive:()=>active?.handle||null,getTrack:activeTrack,getMedia:()=>active?.media()||null,control:(action,...args)=>{if(action==='share')return shareActive();if(action==='shareMoment')return shareMoment();if(['play','pause','toggle','next','previous','seek'].includes(action))return active?.[action]?.(...args)},refresh:()=>render(),contactUrl:CONTACT_URL};
+  loadFeature('CMDSongVideo','/song-video.js?v=20270102-1').then(()=>render());
   loadFeature('CMDListenerTaste','/listener-taste.js?v=20260926-library-1').then(()=>render());
   loadFeature('CMDSongMoments','/song-moments.js?v=20261229-playme-1').then(()=>render());
   loadFeature('CMDShare','/share.js?v=20261229-playme-1').then(()=>render());

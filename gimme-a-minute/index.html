@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="/gimme-a-minute/album.css?v=20261223-android">
 <link rel="stylesheet" href="/app/link.css?v=20261223">
 </head>
-<body class="song-release album" data-song-id="gimme-a-minute" data-radio-intent="laugh">
+<body class="song-release album" data-song-id="gimme-a-minute" data-live-versions="true" data-radio-intent="laugh">
 <div class="sleeve">
   <header class="mast">
     <a href="/" class="wordmark"><svg aria-hidden="true" viewBox="0 0 36 32"><path d="M1 30 9 5l7-3-6 17zM11 31 21 1h6L17 29zM21 30 31 3l4-2-6 23z"/></svg>Call Me Daddy</a>
@@ -53,10 +53,10 @@
           <input type="range" step="0.1" min="0" value="0" id="filmSeek" aria-label="Seek video">
           <span id="filmTime">0:00</span>
           <button id="expand" type="button" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
-          <button id="closeFilm" type="button" aria-label="Close video and keep listening">✕</button>
+          <button id="closeFilm" type="button" aria-label="Back to song" title="Back to song">Song</button>
         </div>
       </section>
-      <p id="filmError" role="alert" hidden>Video unavailable. The song can still play.</p>
+      <p id="filmError" role="alert" hidden>Video unavailable. You can keep listening or try the video again.</p>
       <div class="list-head"><h2>Tracklist</h2><span>Tap a song or watch the video</span></div>
       <ol class="cuts">
         <li>
@@ -194,7 +194,7 @@
       clearRequest();
       const button = event.target.closest('[data-watch]');
       const audio = player.getMedia();
-      if (!button || !audio || audio.paused || player.getTrack()?.variantId !== button.dataset.watch) return;
+      if (!button || !audio || audio.ended || player.getTrack()?.variantId !== button.dataset.watch) return;
       pending = { button, audio, src:audio.src };
       button.setAttribute('aria-busy', 'true');
       button.querySelector('span').textContent = 'Syncing…';
@@ -206,7 +206,7 @@
       const { button, audio, src } = pending;
       clearRequest();
       if (!document.hidden && document.getElementById('cinema').hidden &&
-          player.getMedia() === audio && audio.src === src && !audio.paused) button.click();
+          player.getMedia() === audio && audio.src === src && !audio.ended) button.click();
     }, { once:true });
   })();
 </script>
@@ -225,6 +225,6 @@
 <script src="/continuous-playback.js?v=20260911-source-sync"></script>
 <script src="/release-page/player.js?v=20260930-1"></script>
 <script src="/share.js?v=20261223-ten"></script>
-<script src="/gimme-a-minute/album.js?v=20261222-sync"></script>
+<script src="/gimme-a-minute/album.js?v=20270102-views"></script>
 </body>
 </html>

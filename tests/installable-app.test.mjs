@@ -48,7 +48,7 @@ test('existing page share scripts refresh without changing their other attribute
 });
 test('share code revalidates on subsequent page loads',async()=>{
   const env={ASSETS:{fetch:async()=>new Response('/* share code */',{headers:{'content-type':'text/javascript','cache-control':'public, max-age=86400'}})}};
-  for(const file of ['/share.js?v=old','/universal-player.js?v=old']){
+  for(const file of ['/share.js?v=old','/universal-player.js?v=old','/song-video.js','/song-video.css','/data/songs.js?v=old']){
     const response=await siteWorker.fetch(new Request('https://callmedaddy.musicsubject.com'+file),env);
     assert.equal(response.headers.get('cache-control'),'no-cache');assert.equal(await response.text(),'/* share code */');
   }

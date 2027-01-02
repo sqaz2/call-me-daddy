@@ -12,6 +12,8 @@ Read README.md, RELEASE-WORKFLOW.md and ADDING-SONGS.md before publishing music.
 - Page navigation must preserve the audio element, queue and position. The persistent browser keeps the playback owner alive; iframe navigation must go through the top-level site browser. Only one dock should be visible, controlling the real owner.
 - Ignore idle player initialization when another player is active. Remove obsolete media listeners and do not register a native fallback over an existing shared controller.
 - Decorative muted video must not claim playback or override song metadata. Preserve special-project sequencing and deliberate followPages:false opt-outs.
+- For every full-length video, set `song.variants[].video` on the matching recording or `song.video` for `song.audio`. Mark decorative loops with `videoRole: "background"`. See `RELEASE-WORKFLOW.md` for matching and testing.
+- Use the persistent player's inline Song and Video controls by default. A custom stage must keep the same audio element, mix, volume, position and play/pause state in both views. Keep the picture muted and in sync through seeks. Never open a new window or start another soundtrack. Offer quieter guide vocals separately under Sing along.
 
 ## Concurrent work and release checks
 
