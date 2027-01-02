@@ -24,6 +24,8 @@
         "lyricCues": "content/sources/numbness-as-a-trap-lyra-cues.json",
         "date": "2026-12-31",
         "shareUrl": "/sad-music/numbness-as-a-trap/?version=lyra",
+        "video": "/media/collections/sad-music/2026/numbness-as-a-trap/lyra-film.mp4",
+        "watchUrl": "/sad-music/numbness-as-a-trap/?version=lyra&watch=1",
         "analysis": {
           "bpmEstimate": 90.0,
           "tempoStatus": "estimated",

@@ -37,9 +37,9 @@ function pictureOnly(video) {
 }
 
 // Keep the parts private. Verify the approved web file before publishing.
-function assembleVideo(slug, parts, expectedHash, name = 'video') {
+function assembleVideo(slug, parts, expectedHash, name = 'video', directory = 'songs/2026/12') {
   const source = new URL(`../content/video/${slug}/`, import.meta.url);
-  const output = new URL(`../media/songs/2026/12/${slug}/${name}.mp4`, import.meta.url);
+  const output = new URL(`../media/${directory}/${slug}/${name}.mp4`, import.meta.url);
   const video = Buffer.concat(Array.from({ length: parts }, (_, index) =>
     fs.readFileSync(new URL(name + '.part' + String(index).padStart(2, '0'), source))
   ));
@@ -56,7 +56,12 @@ export function assembleTimeAfterTime() {
   assembleVideo('time-after-time', 3, '620f827ac129781a929e7c522df2781bb66aa2ff110ef92bb0571990ed4e9e9e');
 }
 
+export function assembleLyraFilm() {
+  assembleVideo('numbness-as-a-trap', 3, '4d67e1dfc54a7eabf300cacd56a3646b95f83ab321bc7f88bba24575624231b5', 'lyra-film', 'collections/sad-music/2026');
+}
+
 export function assembleReleaseMedia() {
+  assembleLyraFilm();
   assembleTimeAfterTime();
   assembleVideo('im-santa-baby', 3, 'ccd06779e9111d597f8740d0083dd55dfc5153f257ea4eb139b2ae2294b822cc');
   assembleVideo('motherfuckin-grinch', 2, '7d43b7c0893ed3906d3f5d8088305574c52729beef61605fc38b7a0a33c8b9dc');

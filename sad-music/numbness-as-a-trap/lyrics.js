@@ -181,3 +181,119 @@
       observe();
     });
 })();
+
+// The dock keeps the original recording, queue and position. Only the picture follows.
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const film = el('lyraFilm'), panel = el('filmPanel'), watch = el('watchFilm');
+  const play = el('filmPlay'), expand = el('filmExpand'), status = el('filmStatus');
+  const cut = document.querySelector('[data-cut="lyra"]');
+  const recording = window.CMD_SONGS?.find(s => s.id === document.body.dataset.songId)?.variants?.find(v => v.id === 'lyra');
+  if (!recording || !cut || !film) return;
+  const src = new URL(recording.audio, location.href).href;
+  function media() {
+    let dock = window.CMDUniversalPlayer;
+    try { dock = window.top.CMDUniversalPlayer || dock; } catch {}
+    const audio = dock?.getMedia();
+    return audio?.isConnected && audio.ownerDocument.defaultView?.document === audio.ownerDocument &&
+      (audio.src || audio.currentSrc) === src ? audio : null;
+  }
+
+  let source, bindings, joining = false, timer;
+  function follow(audio) {
+    bindings?.abort();
+    source = audio;
+    if (!audio) return;
+    bindings = new AbortController();
+    for (const type of ['playing','pause','waiting','seeking','seeked','timeupdate','ratechange','ended','emptied']) {
+      audio.addEventListener(type, sync, {signal:bindings.signal});
+    }
+  }
+  function setView(open) {
+    panel.hidden = !open;
+    watch.setAttribute('aria-expanded', String(open));
+    status.hidden = true;
+    if (!open) {
+      film.pause();
+      follow(null);
+      if (document.fullscreenElement === panel) document.exitFullscreen().catch(() => {});
+    } else if (!film.src) {
+      film.defaultMuted = film.muted = true;
+      film.src = el('filmFile').href;
+    }
+    sync();
+  }
+  function failed() {
+    if (panel.hidden) return;
+    setView(false);
+    film.removeAttribute('src');
+    film.load();
+    status.hidden = false;
+    status.textContent = 'Video unavailable. Tap Watch video to retry.';
+  }
+  function sync() {
+    const audio = media();
+    const available = audio || cut.getAttribute('aria-pressed') === 'true';
+    watch.hidden = !panel.hidden || !available;
+    if (panel.hidden || document.hidden) return film.pause();
+    if (!available || (source && !audio) || audio?.ended) return setView(false);
+    try {
+      const front = window.top.CMDPersistentSite?.viewingDocument?.();
+      if (front && front !== document) return film.pause();
+    } catch {}
+    if (source !== audio) follow(audio);
+    const active = !!audio && !audio.paused;
+    play.setAttribute('aria-pressed', String(active));
+    play.setAttribute('aria-label', (active ? 'Pause' : 'Play') + ' Lyra music video');
+    const running = active && !audio.seeking && audio.readyState >= 3;
+    if (!running) film.pause();
+    if (!audio || audio.seeking || film.seeking) return;
+    if (film.readyState >= 1) {
+      const delta = audio.currentTime - film.currentTime;
+      if (Math.abs(delta) > (running ? .16 : .04)) {
+        film.currentTime = Math.min(audio.currentTime, film.duration);
+      } else {
+        const nudge = running && Math.abs(delta) > .025 ? Math.max(-.08, Math.min(.08, delta)) : 0;
+        film.playbackRate = Math.max(.25, audio.playbackRate + nudge);
+      }
+    }
+    if (running && film.paused && !film.ended && !joining) {
+      joining = true;
+      film.play().catch(e => { if (e.name !== 'AbortError') failed(); }).finally(() => { joining = false; });
+    }
+  }
+
+  watch.addEventListener('click', () => {
+    if (!media()) cut.click();
+    setView(true);
+    play.focus({preventScroll:true});
+    panel.scrollIntoView({block:'nearest', behavior:'instant'});
+  });
+  play.addEventListener('click', () => cut.click());
+  el('filmBack').addEventListener('click', () => { setView(false); watch.focus(); });
+  expand.hidden = !document.fullscreenEnabled;
+  expand.addEventListener('click', () => {
+    if (document.fullscreenElement === panel) document.exitFullscreen().catch(() => {});
+    else panel.requestFullscreen().catch(() => {});
+  });
+  document.addEventListener('fullscreenchange', () => {
+    expand.textContent = document.fullscreenElement === panel ? 'Exit full screen' : 'Full screen';
+  });
+  for (const event of ['loadedmetadata','seeked','canplay','playing']) film.addEventListener(event, sync);
+  film.addEventListener('error', failed);
+  function observe() {
+    clearInterval(timer);
+    sync();
+    if (!document.hidden) timer = setInterval(sync, 250);
+  }
+  window.addEventListener('pagehide', () => { clearInterval(timer); film.pause(); follow(null); });
+  window.addEventListener('pageshow', observe);
+  document.addEventListener('visibilitychange', observe);
+  const params = new URLSearchParams(location.search);
+  if (params.get('watch') === '1' && (!params.has('version') || params.get('version') === 'lyra')) {
+    setView(true);
+    requestAnimationFrame(() => panel.scrollIntoView({block:'nearest', behavior:'instant'}));
+  }
+  observe();
+})();
