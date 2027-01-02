@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/release-page/style.css">
   <link rel="stylesheet" href="/share.css">
-  <link rel="stylesheet" href="./story.css?v=20261231-lyra4">
+  <link rel="stylesheet" href="./story.css?v=20270102-film">
 </head>
 <body class="song-release numbness" data-song-id="numbness-as-a-trap" data-radio-intent="heavy" data-live-versions="true" data-default-version="lyra">
   <a class="release-skip" href="#releasePlay">Skip to the music</a>
@@ -38,6 +38,7 @@
       </div>
       <div class="intro">
         <p>“I’m tired of being brave in ways nobody gets to see.”</p>
+        <button type="button" id="watchFilm" aria-controls="filmPanel" aria-expanded="false" hidden>Watch video</button>
         <div class="record-actions">
           <a href="#story">Read the story ↓</a>
           <a href="#words">Lyrics ↓</a>
@@ -45,6 +46,17 @@
         </div>
       </div>
     </section>
+    <section id="filmPanel" aria-label="Lyra music video" data-no-swipe hidden>
+      <button type="button" id="filmPlay" aria-label="Play Lyra music video" aria-pressed="false">
+        <video id="lyraFilm" muted playsinline disablepictureinpicture preload="metadata" poster="/media/collections/sad-music/2026/numbness-as-a-trap/lyra-film.jpg" aria-hidden="true"></video>
+      </button>
+      <div class="film-tools">
+        <button type="button" id="filmBack">Song only</button>
+        <a id="filmFile" download="Numbness-as-a-Trap-Lyra-Film.mp4" href="/media/collections/sad-music/2026/numbness-as-a-trap/lyra-film.mp4">Download video ↓</a>
+        <button type="button" id="filmExpand" hidden>Full screen</button>
+      </div>
+    </section>
+    <p id="filmStatus" role="status" hidden></p>
     <section class="cuts" aria-label="Choose a recording">
       <button type="button" data-cut="lyra" aria-pressed="true"><span class="cut-icon" aria-hidden="true">▶</span><span>Lyra voice-clone remix</span><time>3:43</time></button>
       <button type="button" data-cut="barbershop-wobble-edit" aria-pressed="false"><span class="cut-icon" aria-hidden="true">▶</span><span>Barbershop Wobble Edit</span><time>3:36</time></button>
@@ -90,7 +102,7 @@
   </main>
 <audio id="releaseAudio" preload="none" hidden></audio>
 <footer class="footer"><div class="shell footer-inner"><span>MusicSubject × Call Me Daddy</span><a href="/music/">All music</a></div></footer>
-<script src="/data/songs.js?v=20261231-lyra4"></script>
+<script src="/data/songs.js?v=20270102-film"></script>
 <script src="/data/song-lyrics.js?v=20261231-lyra4"></script>
 <script src="/data/archive-catalog.js?v=20260824-3"></script>
 <script src="/data/radio-intents.js?v=20261230-main"></script>
@@ -107,6 +119,6 @@
 <script src="/continuous-playback.js?v=20261231-lyra4"></script>
 <script src="/release-page/player.js?v=20260930-1"></script>
 <script src="/share.js?v=20261231-lyra4"></script>
-<script src="./lyrics.js?v=20261231-lyra4"></script>
+<script src="./lyrics.js?v=20270102-film"></script>
 </body>
 </html>
