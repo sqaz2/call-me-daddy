@@ -1,0 +1,56 @@
+.song-release.late-night {
+  --paper:#ffeed0; --muted:#c9bfbe; --accent:#ff9871; --line:#433540; --surface:#24212d;
+  background:radial-gradient(ellipse at 80% 30%,#56282180,transparent 39rem),
+             radial-gradient(ellipse at top left,#20233b,transparent 45rem),#0b0e19;
+  font-family:Inter,system-ui,sans-serif;
+}
+.late-night .topbar{background:#0b0e19de}
+.late-night .brand,.late-night .navlinks a{font-size:.875rem}
+.late-night .brand-parent{font-size:.75rem}
+.late-night .brand-slash{color:var(--accent)}
+.late-night .release-shell{max-width:1050px;padding-top:clamp(2rem,6vw,5rem)}
+.late-night .eyebrow{color:var(--accent);font-size:.875rem;margin-bottom:1rem}
+.late-night h1{font-size:clamp(4.6rem,8vw,7.75rem);margin-bottom:1.35rem;line-height:.91;letter-spacing:-.08em}
+.late-night h1 em{display:block;letter-spacing:-.057em;font-size:1.06em}
+.late-night .facts{color:var(--muted);font-size:.9375rem}
+.late-night .story{font-size:clamp(1rem,1.7vw,1.19rem);max-width:37ch;margin:1.15rem 0 1.5rem;line-height:1.58}
+.late-night .release-stage{max-width:475px}
+.late-night .release-cover{border:0;border-radius:8px;box-shadow:0 20px 60px #0809169c}
+.late-night .release-play-badge{margin:auto;width:fit-content;border-radius:32px;background:#0c0e19f2;padding:.93rem 1.4rem;line-height:1.3;color:#fff5de;font-size:1rem;font-weight:650;border-color:#fff3}
+.late-night #releasePlayIcon{color:var(--accent)}
+.late-night #releaseDuration{font-size:.91rem;color:var(--muted);margin-left:.2rem;font-variant-numeric:tabular-nums}
+.late-night .release-cover:is(:hover,[aria-pressed=true]) .release-play-badge{border-color:var(--accent)}
+.late-night .release-status{text-align:center;min-height:1.6em;margin:.8rem 0 0;font-size:.875rem}
+.late-night .song-links,.late-night .lyric-tools{display:flex;gap:.85rem;align-items:center;flex-wrap:wrap}
+.late-night .song-links .share-compact{margin:0;padding:0;border:0;position:relative}
+.late-night #showWords,.late-night .share-btn,.late-night #copySong{padding:.7rem 1.38rem;line-height:1.4;color:var(--paper);border:1px solid #ffeed067;border-radius:2rem;font-size:1rem;font-weight:620;min-height:48px;background:transparent;cursor:pointer}
+.late-night #showWords{background:var(--paper);color:#141624}
+.late-night .song-links .share-btn:hover,.late-night #copySong:hover{border-color:var(--accent);color:var(--accent)}
+.late-night .share-status{position:absolute;top:100%;left:0;width:12rem;font-size:.875rem;line-height:1.25}
+.late-night .session{border-top:1px solid var(--line);display:grid;grid-template-columns:.85fr 1.3fr;gap:1rem;padding:2.5rem 0}
+.late-night .session h2{font-size:clamp(1.8rem,3.1vw,2.5rem);line-height:1.18;letter-spacing:-.05em;margin:0}
+.late-night .session p{color:var(--muted);line-height:1.65;font-size:1.0625rem;margin:0;max-width:54ch}
+#lyrics{scroll-margin-top:6.5rem}
+.late-night .release-lyrics summary{font-size:1.15rem;font-weight:620;padding:1.32rem 0}
+.late-night .release-lyrics pre{font:400 1.0625rem/1.78 system-ui,sans-serif;max-width:60ch;padding:1.6rem 0 2.4rem}
+.late-night #copyFallback{width:100%;min-height:130px;color:var(--paper);background:var(--surface);font-size:1rem}
+.late-night .footer-inner{font-size:.875rem}
+@media(max-width:720px){
+  .late-night .release-shell{padding-top:1.5rem;width:min(92%,480px)}
+  .late-night .release-hero{gap:1.15rem;padding-bottom:2.2rem}
+  .late-night .release-stage{grid-row:1;max-width:min(87vw,390px)}
+  .late-night .release-cover{max-width:none}
+  .late-night .eyebrow{margin-bottom:.45rem}
+  .late-night h1{font-size:clamp(2.65rem,13vw,4.25rem);line-height:1.06;margin:0}
+  .late-night h1 em{display:inline}
+  .late-night .facts{margin:.64rem 0 0}
+  .late-night .story{margin:.85rem 0 1.15rem}
+  .late-night .session{grid-template-columns:1fr;gap:.75rem;padding:1.75rem 0}
+  .late-night .session p{font-size:1rem}
+  .late-night .nav{display:flex;min-height:60px;height:auto;flex-wrap:nowrap}
+  .late-night .navlinks{width:auto;gap:.92rem;flex-wrap:nowrap}
+  .late-night .navlinks a{min-height:40px;padding:0;border:0;background:transparent;font-size:.875rem}
+  .late-night .release-status{margin-top:.65rem}
+  .late-night .release-play-badge{font-size:.95rem;padding:.8rem 1.05rem;inset:auto 8px 10px}
+}
+@media(max-width:520px){.late-night .brand-parent,.late-night .brand-slash{display:none}}

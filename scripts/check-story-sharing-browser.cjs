@@ -15,7 +15,7 @@ const out='/tmp/replay-qa/story-sharing';fs.mkdirSync(out,{recursive:true});
     Object.defineProperty(navigator,'clipboard',{value:{writeText:text=>{window.copies.push(text);return Promise.resolve()}}});
    });
    const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));
-   for(const id of ['big-dick-willy','her-story','this-is-my-story']){
+   for(const id of ['big-dick-willy','her-story','this-is-my-story','music-music']){
     const row=registry.rows.find(row=>row.songId===id&&row.version==='main');
     const expected=`https://${registry.domains[row.shareCategory==='jokes'?'jokes':row.genre]}/${row.number}`;
     const playMe='https://playme.here/music/'+row.number;
@@ -23,6 +23,23 @@ const out='/tmp/replay-qa/story-sharing';fs.mkdirSync(out,{recursive:true});
     const response=await page.goto(base+row.target,{waitUntil:'load'});
     const html=await response.text();assert(html.includes(row.share.description.replace(/&/g,'&amp;').replace(/"/g,'&quot;')));
     await page.evaluate(()=>window.CMDShortLinks.ready);
+    if(id==='music-music'&&!facebook){
+     const play=page.locator('#releasePlay');
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+     await play.tap();
+     await page.waitForFunction(src=>{
+      const audio=window.CMDUniversalPlayer?.getMedia();
+      return audio&&!audio.paused&&audio.currentTime>0.15&&new URL(audio.currentSrc).pathname===src;
+     },row.audio,{timeout:10000});
+     await page.evaluate(()=>window.CMDUniversalPlayer.control('seek',96));
+     await page.waitForFunction(()=>window.CMDUniversalPlayer.getMedia().currentTime>96.2);
+     await play.tap();
+     await page.waitForFunction(()=>window.CMDUniversalPlayer.getMedia().paused);
+     assert.equal(await page.locator('video').count(),0);
+     await page.locator('#showWords').click();
+     await page.locator('#copySong').click();
+     assert.match(await page.evaluate(()=>window.copies.at(-1)),/Couple cars, couple friends/);
+    }
     await page.locator('#releaseShare [data-action="more"]').click();
     if(facebook){
      assert.equal(await page.evaluate(()=>window.copies.at(-1)),post);
@@ -44,6 +61,6 @@ const out='/tmp/replay-qa/story-sharing';fs.mkdirSync(out,{recursive:true});
    }
    assert.deepEqual(errors,[]);await context.close();
   }
-  fs.writeFileSync(out+'/report.json',JSON.stringify({passed:true,cases:['native post from actual page buttons','Facebook full post','explicit URL-only copy','server-rendered story preview','390px layout','user gesture retained'],songs:['big-dick-willy','her-story','this-is-my-story']},null,2));
+  fs.writeFileSync(out+'/report.json',JSON.stringify({passed:true,cases:['native post from actual page buttons','Facebook full post','explicit URL-only copy','server-rendered story preview','390px layout','user gesture retained','Music, Music first tap, outro seek, pause and lyric copy'],songs:['big-dick-willy','her-story','this-is-my-story','music-music']},null,2));
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exit(1)});

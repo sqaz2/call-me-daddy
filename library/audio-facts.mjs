@@ -1155,5 +1155,12 @@ export const AUDIO_FACTS = {
     "sampleRate": 44100,
     "channels": 2,
     "bytes": 8008200
+  },
+  "/media/songs/2027/01/music-music/Music-Music.mp3": {
+    "seconds": 105.64,
+    "format": "MP3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "bytes": 4226695
   }
 };
