@@ -451,3 +451,92 @@ test('same-origin playback transfer does not queue a second pause after the owne
   assert.equal(guest.audio.paused,true);
   assert.deepEqual(messages,[]);
 });
+
+// Exercise the actual release script against the real dock, including an owner
+// in the parent document, without needing an MP4 decoder for these checks.
+function footsteps({paused=false,hash='',framed=false,other=false}={}){
+  const host=environment(),env=framed?environment():host;
+  const song={id:'giant-footsteps',title:'Giant Footsteps',audio:'/session.mp3',experience:'/giant-footsteps/'};
+  const {document,window}=env;
+  window.top=host.window;
+  window.addEventListener=()=>{};
+  document.body.dataset.songId=song.id;
+  env.location.hash=hash;
+  window.CMD_SONGS=host.window.CMD_SONGS=[song];
+  function media(src,doc=document){
+    doc.defaultView={document:doc};
+    return Object.assign(new Media(src),{ownerDocument:doc,isConnected:true,readyState:4,playbackRate:1,currentTime:0});
+  }
+  const html=fs.readFileSync(path.resolve(__dirname,'../giant-footsteps/index.html'),'utf8');
+  const nodes={};
+  for(const match of html.matchAll(/<(\w+)\b[^>]*?\sid="([^"]+)"[^>]*>/g)){
+    const [,tag,id]=match;
+    const element=tag==='video'||tag==='audio'?media(''):new Element(tag);
+    element.id=id;
+    element.hidden=/\shidden\b/.test(match[0]);
+    element.muted=/\smuted\b/.test(match[0]);
+    element.click=()=>element.emit('click');
+    nodes[id]=element;
+  }
+  nodes.guide.src='https://example.test/guide.mp4';
+  document.getElementById=id=>nodes[id];
+  const track=other?songs[0]:song;
+  const audio=media(new URL(track.audio,env.location.href).href,host.document);
+  audio.currentTime=23;
+  host.api.connect({id:'full',media:audio,track,followPages:false,activate:true});
+  if(!paused)audio.play();
+  vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../giant-footsteps/guide.js'),'utf8'),env.context);
+  return {nodes,host,env,audio};
+}
+test('Giant Footsteps switches view without touching the active audio, navigation or queue',async()=>{
+  const {nodes,host,audio}=footsteps();
+  nodes.showVideo.click();
+  await flush();
+  assert.equal(nodes.film.muted,true);
+  assert.equal(nodes.film.paused,false);
+  assert.equal(nodes.film.currentTime,23);
+  audio.currentTime=96.5; audio.emit('seeked');
+  assert.equal(nodes.film.currentTime,96.5);
+  nodes.showSong.click();
+  assert.equal(nodes.film.paused,true);
+  assert.equal(nodes.releaseCover.hidden,false);
+  assert.equal(host.api.getMedia(),audio);
+  assert.deepEqual([audio.plays,audio.pauses,audio.loads,audio.currentTime,nodes.guide.plays],[1,0,0,96.5,0]);
+  assert.deepEqual([...host.navigations,...host.opened],[]);
+});
+test('Giant Footsteps Watch starts at the exact paused catalog position and follows resume',async()=>{
+  const {nodes,host,audio}=footsteps({paused:true,framed:true,hash:'#watch'});
+  assert.equal(nodes.film.hidden,false);
+  assert.equal(nodes.film.currentTime,23);
+  nodes.showSong.click(); nodes.showVideo.click();
+  assert.deepEqual([audio.plays,audio.pauses,nodes.film.plays],[0,0,0]);
+  host.api.control('play'); await flush();
+  assert.equal(nodes.film.paused,false);
+  host.api.control('pause');
+  assert.equal(nodes.film.paused,true);
+  assert.equal(host.api.getMedia(),audio);
+  assert.equal(nodes.releaseAudio.plays,0);
+});
+test('Giant Footsteps never takes over another song on arrival or keeps playing its picture on skip',()=>{
+  const other=footsteps({framed:true,other:true,hash:'#watch'});
+  assert.equal(other.nodes.film.plays,0);
+  assert.equal(other.audio.pauses,0);
+  const {nodes,audio}=footsteps({hash:'#watch'});
+  audio.src='https://example.test/another.mp3'; audio.emit('emptied');
+  assert.equal(nodes.film.hidden,true);
+  assert.equal(nodes.film.paused,true);
+  assert.equal(audio.pauses,0);
+});
+test('Giant Footsteps Sing along is opt-in and returns the guide position to the full mix',()=>{
+  const {nodes,audio,host}=footsteps({paused:true});
+  nodes.releasePlay.addEventListener('click',()=>host.api.control('toggle'));
+  nodes.showGuide.click();
+  assert.equal(host.api.getMedia(),nodes.guide);
+  assert.equal(nodes.guide.currentTime,23);
+  nodes.guide.currentTime=75;
+  nodes.releasePlay.click();
+  assert.equal(host.api.getMedia(),audio);
+  assert.equal(audio.currentTime,75);
+  assert.equal(audio.paused,false);
+  assert.equal(nodes.guide.paused,true);
+});
