@@ -1,6 +1,54 @@
 window.CMD_SONGS = [
   // RELEASE-MANIFEST:SONGS:START
   {
+    "id": "music-music",
+    "title": "Music, Music",
+    "artist": "Call Me Daddy",
+    "year": 2027,
+    "month": 1,
+    "date": "2027-01-02",
+    "description": "A couple cars, a couple friends and the same two jokes. Somebody presses record, and the plan for the night becomes the hook.",
+    "audio": "/media/songs/2027/01/music-music/Music-Music.mp3",
+    "cover": "/media/songs/2027/01/music-music/cover.jpg?art=9e5e8d48e0156f32",
+    "experience": "/music-music/",
+    "shareUrl": "/music-music/",
+    "kind": "Acoustic pop / hip-hop",
+    "shareCategory": "music",
+    "shareGenre": "hiphop",
+    "shareToExperience": true,
+    "discoveryMoods": [
+      "feel-good",
+      "playful"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Replay Mix",
+        "audio": "/media/songs/2027/01/music-music/Music-Music.mp3",
+        "cover": "/media/songs/2027/01/music-music/cover.jpg?art=9e5e8d48e0156f32",
+        "date": "2027-01-02",
+        "duration": 105.64,
+        "lyricCues": "content/sources/music-music-cues.json",
+        "genre": "Acoustic pop / hip-hop",
+        "productionNote": "The “couple tracks” repeats overlap the last held “cool.” The closing vocal slows to a record stop.",
+        "analysis": {
+          "bpmEstimate": 75,
+          "tempoStatus": "confirmed",
+          "tempoNote": "75 BPM through the verses. The ending slows to a stop.",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2027-01-02",
+          "sourceSha256": "f2e1e959862e1708dceaedc61a335b3e26ac9af088b757b033aab072ba49b6bf",
+          "sourceBytes": 4226695,
+          "integratedLufs": -12.3,
+          "loudnessRangeLu": 3.4,
+          "method": "Session tempo and EBU R128 measurement of the released MP3."
+        },
+        "lyricText": "I got a couple friends\nHaving friends is cool\nWe're gonna make some music (music)\nWe're gonna make some music\nCouple friends\nCouple cars, couple friends\nLate night glow\nSame two jokes, but we still laugh though\nNo big dream, just a beat on loop (on loop)\nWe don't need much, just a room and truth\nTurn it up, turn it loose, let it hit\nOne more take, we don't overthink it\nIf it's real then it's good, that's it (that's it)\nPress record, watch the moment flip\nHaving friends is cool\nHaving friends is cool\nWe're gonna make some music\nYeah, yeah, we're gonna make some music\nSome days rough, but we show up clean\nLittle bit of chaos, big caffeine\nMessy ideas turning into sound\nThat's how a good night gets found\nHands in the air, let the bass talk\nSmall crew, big vibe on a long walk\nIf it's ours, it can't be wrong\nWe hit play and we move on\nHaving friends is cool\nHaving friends is cool\nWe're gonna make some music\nYeah, we're gonna make some music\nCouple friends\nCouple cars, couple friends\nCouple tracks\nCouple tracks\nHaving friends is cool (couple tracks, couple tracks)\nWe're gonna make some music"
+      }
+    ]
+  },
+  {
     "id": "giant-footsteps",
     "title": "Giant Footsteps",
     "artist": "Call Me Daddy",
@@ -2828,6 +2876,7 @@ window.CMDReleaseIndex = (songs, entries = []) => {
 if (typeof location !== 'undefined' && location.origin === 'https://appassets.androidplatform.net') {
   window.CMD_BRIEFING = {entries: [
   // RELEASE-MANIFEST:ANDROID:START
+  {"songId":"music-music","published":"2027-01-02T00:00:00-06:00","variantId":"main","featured":true,"type":"New release"},
   {"songId":"giant-footsteps","published":"2027-01-01T08:30:00-06:00","variantId":"main","featured":true,"type":"New release"},
   {"songId":"numbness-as-a-trap","published":"2026-12-31T09:27:16-07:00","variantId":"lyra","featured":true,"type":"New version"},
   {"songId":"numbness-as-a-trap","published":"2026-12-31T09:18:34-07:00","variantId":"barbershop-wobble-edit","featured":false,"type":"New lyric video"},

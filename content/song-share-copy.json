@@ -1051,6 +1051,16 @@
         "content/sources/giant-footsteps-cues.json",
         "giant-footsteps/index.html"
       ]
+    },
+    "music-music": {
+      "headline": "Couple cars, couple friends. Who’s pressing record?",
+      "text": "“Same two jokes, but we still laugh though.”\n\nSend this to the friend who already knows both jokes. Play Music, Music and see how long you can hold that last “cool.”",
+      "description": "A couple of friends turn one more take into a chorus. Play Music, Music by Call Me Daddy and follow the lyrics all the way to the record stop.",
+      "sources": [
+        "content/releases/2027-01-02-music-music.json",
+        "content/sources/music-music-cues.json",
+        "music-music/index.html"
+      ]
     }
   }
 }

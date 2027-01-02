@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "song": {
+    "id": "music-music",
+    "title": "Music, Music",
+    "artist": "Call Me Daddy",
+    "year": 2027,
+    "month": 1,
+    "date": "2027-01-02",
+    "description": "A couple cars, a couple friends and the same two jokes. Somebody presses record, and the plan for the night becomes the hook.",
+    "audio": "/media/songs/2027/01/music-music/Music-Music.mp3",
+    "cover": "/media/songs/2027/01/music-music/cover.jpg?art=9e5e8d48e0156f32",
+    "experience": "/music-music/",
+    "shareUrl": "/music-music/",
+    "kind": "Acoustic pop / hip-hop",
+    "shareCategory": "music",
+    "shareGenre": "hiphop",
+    "shareToExperience": true,
+    "discoveryMoods": [
+      "feel-good",
+      "playful"
+    ],
+    "variants": [
+      {
+        "id": "main",
+        "label": "Replay Mix",
+        "audio": "/media/songs/2027/01/music-music/Music-Music.mp3",
+        "cover": "/media/songs/2027/01/music-music/cover.jpg?art=9e5e8d48e0156f32",
+        "date": "2027-01-02",
+        "duration": 105.64,
+        "lyricCues": "content/sources/music-music-cues.json",
+        "genre": "Acoustic pop / hip-hop",
+        "productionNote": "The “couple tracks” repeats overlap the last held “cool.” The closing vocal slows to a record stop.",
+        "analysis": {
+          "bpmEstimate": 75,
+          "tempoStatus": "confirmed",
+          "tempoNote": "75 BPM through the verses. The ending slows to a stop.",
+          "keyEstimate": null,
+          "keyStatus": "uncertain",
+          "analyzedAt": "2027-01-02",
+          "sourceSha256": "f2e1e959862e1708dceaedc61a335b3e26ac9af088b757b033aab072ba49b6bf",
+          "sourceBytes": 4226695,
+          "integratedLufs": -12.3,
+          "loudnessRangeLu": 3.4,
+          "method": "Session tempo and EBU R128 measurement of the released MP3."
+        }
+      }
+    ]
+  },
+  "radio": {
+    "surprise": 93,
+    "laugh": 14,
+    "think": 19,
+    "level-up": 78,
+    "heavy": 12,
+    "old-files": 0
+  },
+  "lyrics": {
+    "source": "artist-supplied",
+    "snippet": "Couple cars, couple friends\nLate night glow\nSame two jokes, but we still laugh though",
+    "text": "I got a couple friends\nHaving friends is cool\nWe're gonna make some music (music)\nWe're gonna make some music\n\nCouple friends\nCouple cars, couple friends\nLate night glow\nSame two jokes, but we still laugh though\nNo big dream, just a beat on loop (on loop)\nWe don't need much, just a room and truth\n\nTurn it up, turn it loose, let it hit\nOne more take, we don't overthink it\nIf it's real then it's good, that's it (that's it)\nPress record, watch the moment flip\n\nHaving friends is cool\nHaving friends is cool\nWe're gonna make some music\nYeah, yeah, we're gonna make some music\n\nSome days rough, but we show up clean\nLittle bit of chaos, big caffeine\nMessy ideas turning into sound\nThat's how a good night gets found\n\nHands in the air, let the bass talk\nSmall crew, big vibe on a long walk\nIf it's ours, it can't be wrong\nWe hit play and we move on\n\nHaving friends is cool\nHaving friends is cool\nWe're gonna make some music\nYeah, we're gonna make some music\n\nCouple friends\nCouple cars, couple friends\nCouple tracks\nCouple tracks\nHaving friends is cool (couple tracks, couple tracks)\nWe're gonna make some music"
+  },
+  "update": {
+    "id": "release-music-music",
+    "published": "2027-01-02T00:00:00-06:00",
+    "type": "New release",
+    "songId": "music-music",
+    "variantId": "main",
+    "title": "Music, Music",
+    "summary": "“We’re gonna make some music” starts as a plan and comes back as the chorus. Hear the last “cool” hang on as the record slows to a stop.",
+    "href": "/music-music/",
+    "sharePath": "/updates/release-music-music/",
+    "cta": "Play Music, Music",
+    "featured": true,
+    "cover": "/media/songs/2027/01/music-music/cover.jpg?art=9e5e8d48e0156f32",
+    "cardLines": [
+      "Music,",
+      "Music"
+    ],
+    "cardTag": "Replay Mix · 1:46",
+    "cardSummary": "Same two jokes, but we still laugh though.",
+    "badge": "New release",
+    "intent": "surprise"
+  }
+}
