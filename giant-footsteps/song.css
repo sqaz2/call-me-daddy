@@ -12,7 +12,6 @@
 .guide video{display:block;width:100%;height:auto;background:#081220;border-radius:6px}
 .guide a,.downloads a{flex-direction:column;align-items:flex-start;gap:.3rem}
 .footsteps small{font-weight:400;color:var(--muted)}
-#watch,#lyrics{scroll-margin-top:5rem}
 .footsteps .release-lyrics summary,.footsteps .release-lyrics pre{font-size:1rem}
 #copySong{margin:0 0 1rem}
 .downloads{padding-top:2rem;gap:1.5rem 3.2rem}
@@ -28,4 +27,24 @@
  .guide p{max-width:none}
  .downloads h2{width:100%}
  .downloads{gap:1rem 1.8rem}
+}
+
+.footsteps [hidden]{display:none!important}
+.footsteps .release-cover{max-width:none;border-radius:10px}
+.footsteps .release-stage{align-self:start}
+#practice,#watch,#lyrics{scroll-margin-top:6rem}
+.view-switch{display:flex;padding:4px;gap:4px;background:#071424c9;border:1px solid var(--line);border-radius:2rem}
+.view-switch button,#showGuide,#returnToMix{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;cursor:pointer;border:0;border-radius:2rem;color:var(--paper);background:transparent;font-size:.95rem;font-weight:700}
+.view-switch button{flex:1}
+.view-switch svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.view-switch button[aria-pressed=true]{background:var(--accent);color:#0c1b2f}
+#viewHint{font-size:.875rem;line-height:1.4;margin:.6rem 0 .85rem;text-align:center;color:var(--muted)}
+#film{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#050b14;pointer-events:none}
+#film:not([hidden]) + .release-play-badge{position:static;border:0;border-top:1px solid var(--line)}
+#showGuide,#returnToMix{border:1px solid var(--line);background:var(--surface);color:var(--accent);padding:.65rem 1.2rem}
+#returnToMix{margin:.75rem auto 0}
+.footsteps button:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+@media(max-width:720px){
+ .footsteps .release-stage{max-width:480px}
+ #showGuide{width:100%}
 }

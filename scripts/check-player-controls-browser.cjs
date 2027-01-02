@@ -9,6 +9,47 @@ const {chromium}=require('playwright');
   const page=await context.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   const base=process.env.BASE_URL||'http://127.0.0.1:8765';
+  // The full mix must survive mode changes even on builds without H.264.
+  const release=await context.newPage();
+  release.on('pageerror',error=>errors.push(error.message));
+  await release.goto(base+'/giant-footsteps/');
+  await release.locator('#releasePlay').tap();
+  await release.waitForFunction(()=>window.CMDUniversalPlayer.getMedia()?.currentTime>.1);
+  const hasDecoder=await release.evaluate(()=>{
+    const player=window.CMDUniversalPlayer;
+    player.control('pause');
+    player.control('seek',23);
+    window.originalMix=player.getMedia();
+    window.mixInterruptions=[];
+    for(const type of ['pause','loadstart','emptied']){
+      window.originalMix.addEventListener(type,()=>window.mixInterruptions.push(type));
+    }
+    return !!document.querySelector('#film').canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
+  });
+  await release.waitForFunction(()=>!window.originalMix.seeking);
+  await release.locator('#showVideo').tap();
+  if(hasDecoder)await release.waitForFunction(()=>{
+    const film=document.querySelector('#film');
+    return film.readyState>=2 && film.muted && film.paused && Math.abs(film.currentTime-23)<.1;
+  });
+  assert.equal(await release.evaluate(()=>window.originalMix.paused && Math.abs(window.originalMix.currentTime-23)<.1),true);
+  await release.locator('#showSong').tap();
+  await release.locator('#releasePlay').tap();
+  await release.waitForFunction(()=>window.originalMix.currentTime>23.2);
+  await release.evaluate(()=>window.mixInterruptions.length=0);
+  await release.locator('#showVideo').tap();
+  if(hasDecoder)await release.waitForFunction(()=>{
+    const film=document.querySelector('#film');
+    return !film.paused && film.muted && film.readyState>=2 && Math.abs(film.currentTime-window.originalMix.currentTime)<.2;
+  });
+  await release.locator('#showSong').tap();
+  assert.equal(await release.evaluate(()=>window.CMDUniversalPlayer.getMedia()===window.originalMix &&
+    !window.originalMix.paused && window.originalMix.currentTime>23 && document.querySelector('#guide').paused),true);
+  assert.deepEqual(await release.evaluate(()=>window.mixInterruptions),[]);
+  assert.equal(context.pages().length,2);
+  assert.equal(release.frames().length,1);
+  console.log('Giant Footsteps inline switching passed. MP4 decoder available:',hasDecoder);
+  await release.close();
   const selected='/music/?song=survival-mode&version=celtic-north-remix';
   await page.goto(base+selected,{waitUntil:'load'});
   assert.equal(await page.evaluate(()=>[...document.querySelectorAll('audio')].some(a=>!a.paused)),false);
