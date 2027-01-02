@@ -1,0 +1,67 @@
+.cmd-universal-player .cmd-view-switch {
+  display: flex;
+  width: fit-content;
+  margin: 6px auto 0;
+  padding: 3px;
+  border: 1px solid #ffffff25;
+  border-radius: 30px;
+  background: #07090b;
+}
+.cmd-universal-player .cmd-view-switch button {
+  min-width: 88px;
+  height: 38px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e6e6e6;
+}
+.cmd-universal-player .cmd-view-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #141619;
+}
+.cmd-universal-player video.cmd-picture {
+  display: block;
+  position: static;
+  width: 100%;
+  height: min(56.25vw, 48vh);
+  height: min(56.25vw, 48dvh);
+  object-fit: contain;
+  background: black;
+  cursor: pointer;
+}
+.cmd-universal-player .cmd-picture-error {
+  padding: 8px 12px;
+  text-align: center;
+  color: #ffdeae;
+}
+button.cmd-watch-recording {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  margin: 4px;
+  border: 1px solid currentColor;
+  border-radius: 30px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.cmd-watch-recording:hover { background: #ffffff18; }
+button.cmd-watch-recording[hidden] { display: none !important; }
+@media (min-width: 1050px) {
+  .cmd-universal-player.has-song-video .cmd-universal-shell { padding-right: 174px; }
+  .cmd-universal-player .cmd-view-switch {
+    position: absolute;
+    z-index: 1;
+    bottom: calc(7px + env(safe-area-inset-bottom));
+    right: max(12px, (100% - 1656px) / 2);
+    margin: 0;
+  }
+  .cmd-universal-player .cmd-view-switch button { min-width: 72px; height: 36px; }
+}
+@media (max-height: 420px) {
+  .cmd-universal-player video.cmd-picture { max-height: max(56px, calc(100dvh - 165px)); }
+}

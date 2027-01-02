@@ -56,6 +56,23 @@ function requireLocalAsset(value, label) {
   if (!file || !fs.existsSync(file)) report(`${label} does not exist: ${value}`);
 }
 
+function requireVideoAsset(recording, label) {
+  const video = recording?.video;
+  if (video == null) return;
+  if (typeof video !== 'string' || !video.trim()) return report(`${label} needs a video file URL`);
+  if (!recording.audio && !recording.catalogVideo && recording.videoRole !== 'background') {
+    report(`${label} needs matching audio on the same recording`);
+  }
+  if (/^https?:\/\//i.test(video)) return;
+  if (!video.startsWith('/media/')) return report(`${label} must use the dated /media/ structure: ${video}`);
+  const file = localFile(video);
+  if (fs.statSync(file, { throwIfNoEntry: false })?.isFile()) return;
+  // Sync runs before assemble-release-media.mjs checks all parts and their combined hash.
+  const { dir, name, ext } = path.parse(file);
+  const firstPart = path.join(root, 'content', 'video', path.basename(dir), name + '.part00');
+  if (ext !== '.mp4' || !fs.existsSync(firstPart)) report(`${label} does not exist: ${video}`);
+}
+
 function requireLocalPage(value, label) {
   if (!value || /^https?:\/\//i.test(value) || value.startsWith('/music/?')) return;
   const file = localFile(value);
@@ -97,9 +114,11 @@ function validateManifest(manifest, relative) {
   if (!song.audio && !song.youtubeUrl) report(`${relative} needs song.audio or song.youtubeUrl`);
   requireLocalAsset(song.audio, `${relative} song.audio`);
   requireLocalAsset(song.cover, `${relative} song.cover`);
+  requireVideoAsset(song, `${relative} song.video`);
   for (const variant of song.variants || []) {
     requireLocalAsset(variant?.audio, `${relative} variant ${variant?.id || '(missing id)'}`);
     requireLocalAsset(variant?.cover, `${relative} variant ${variant?.id || '(missing id)'} cover`);
+    requireVideoAsset(variant, `${relative} variant ${variant?.id || '(missing id)'} video`);
   }
   if (manifest.lyrics !== undefined) {
     if (!String(manifest.lyrics?.text || '').trim()) report(`${relative} lyrics.text must contain the exact released words`);

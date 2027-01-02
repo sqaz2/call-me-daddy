@@ -12,8 +12,9 @@
     let player = window.CMDUniversalPlayer;
     try { player = window.top.CMDUniversalPlayer || player; } catch {}
     const local = el('releaseAudio');
-    const audio = !local.paused && local.src === track ? local : player?.getMedia?.() || local;
-    return audio?.isConnected && audio.src === track ? audio : null;
+    const audio = !local.paused && local.src === track ? local : player?.getMedia?.();
+    return audio?.isConnected && audio.ownerDocument.defaultView?.document === audio.ownerDocument
+      && audio.src === track ? audio : null;
   }
   function controls() {
     stage.classList.remove('quiet');
@@ -75,7 +76,7 @@
         film.playbackRate = Math.max(.25, rate + offset);
       }
     }
-    if (audio.paused || (audio.readyState < 3 && film.readyState >= 2)) {
+    if (audio.paused || audio.seeking || audio.readyState < 3) {
       film.pause();
       stage.classList.remove('quiet');
     } else if (film.paused && !starting && !film.ended) {
@@ -97,6 +98,7 @@
     el('listen').classList.add('watching');
     stage.hidden = false;
     film.muted = true;
+    film.preload = 'auto';
     if (!film.src || film.error) film.src = film.dataset.src;
     stage.focus({preventScroll:true});
     stage.scrollIntoView({block:'nearest', behavior:'instant'});
@@ -107,22 +109,18 @@
     sync();
     controls();
   }
-  // This release has one version. On shared URLs the dock would otherwise
-  // open /krampus/ in a fresh frame over the video as soon as audio starts.
-  document.addEventListener('click', event => {
-    if (!event.target.closest('#watch,[data-cue]')) return;
-    try {
-      const host = window.top;
-      if (host.location.pathname === '/krampus/' && host.location.search) {
-        host.history.replaceState(host.history.state, '', '/krampus/' + host.location.hash);
-      }
-    } catch {} // An external embedding page controls its own URL.
-  }, true);
   watch.hidden = false;
   watch.addEventListener('click', () => {
-    if (owner()?.paused !== false) el('releasePlay').click();
+    const audio = owner();
+    if (!audio || audio.ended) el('releasePlay').click();
     open();
   });
+  function watchCurrent() {
+    const audio = owner();
+    if (location.hash === '#watch' && stage.hidden && audio && !audio.ended) open();
+  }
+  window.addEventListener('hashchange', watchCurrent);
+  watchCurrent();
   // lives.js has already attached the three lyric jumps to the shared player.
   document.querySelectorAll('[data-cue]').forEach(button => button.addEventListener('click', open));
   el('audioOnly').addEventListener('click', close);
@@ -154,7 +152,7 @@
   stage.addEventListener('keydown', event => {
     controls();
     if (event.key === 'Escape' && stage.classList.contains('expanded')) minimise();
-    if (event.code === 'Space' && event.target !== seek) {
+    if (event.code === 'Space' && !event.target.closest('button,input')) {
       event.preventDefault();
       if (!event.repeat) toggle();
     }

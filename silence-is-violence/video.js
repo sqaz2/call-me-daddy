@@ -12,8 +12,9 @@
     let player = window.CMDUniversalPlayer;
     try { player = window.top.CMDUniversalPlayer || player; } catch {}
     const local = el('releaseAudio');
-    const audio = !local.paused && local.src === track ? local : player?.getMedia?.() || local;
-    return audio?.isConnected && audio.src === track ? audio : null;
+    const audio = !local.paused && local.src === track ? local : player?.getMedia?.();
+    return audio?.isConnected && audio.ownerDocument.defaultView?.document === audio.ownerDocument
+      && audio.src === track ? audio : null;
   }
 
   function controls() {
@@ -83,7 +84,7 @@
       const offset = jump || Math.abs(lag) < .035 ? 0 : Math.max(-.24, Math.min(.24, lag * 2.5));
       film.playbackRate = Math.max(.25, audio.playbackRate + offset);
     }
-    if (audio.paused || (audio.readyState < 3 && film.readyState >= 2)) {
+    if (audio.paused || audio.seeking || audio.readyState < 3) {
       film.pause();
       stage.classList.remove('quiet');
     } else if (film.paused && !starting && !film.ended) {
@@ -108,12 +109,20 @@
     stage.hidden = false;
     el('listen').classList.add('watching');
     film.muted = true;
+    film.preload = 'auto';
     if (!film.src || film.error) film.src = film.dataset.src;
-    if (owner()?.paused !== false) el('releasePlay').click();
+    const audio = owner();
+    if (!audio || audio.ended) el('releasePlay').click();
     stage.focus({preventScroll:true});
     stage.scrollIntoView({block:'nearest', behavior:'instant'});
     observe();
   });
+  function watchCurrent() {
+    const audio = owner();
+    if (location.hash === '#watch' && stage.hidden && audio && !audio.ended) watch.click();
+  }
+  window.addEventListener('hashchange', watchCurrent);
+  watchCurrent();
 
   function toggle() {
     el('releasePlay').click();
@@ -149,12 +158,9 @@
   });
   el('expand').addEventListener('click', fullscreen);
   document.addEventListener('fullscreenchange', () => expanded(document.fullscreenElement === stage));
-  stage.addEventListener('keyup', event => {
-    if (event.code === 'Space') event.preventDefault();
-  });
   stage.addEventListener('keydown', event => {
     controls();
-    if (event.code === 'Space') {
+    if (event.code === 'Space' && !event.target.closest('button,input')) {
       event.preventDefault();
       if (!event.repeat) toggle();
     } else if (event.key === 'Escape' && stage.classList.contains('expanded')) {

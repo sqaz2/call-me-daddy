@@ -79,7 +79,7 @@
     const a = s.audio;
     if (!matches(a, s.track) || a.ended) return close();
     const active = dock()?.getMedia?.();
-    if (active && active !== a && !active.paused && a.paused) return close();
+    if (active && active !== a && a.paused) return close();
     if (!dragging) display(a.currentTime);
     controls.textContent = a.paused ? '▶︎' : '❚❚';
     controls.setAttribute('aria-label', a.paused ? 'Play video' : 'Pause video');
@@ -116,19 +116,19 @@
     sync();
   }
 
-  for (const button of document.querySelectorAll('[data-watch]')) {
+  const watchButtons = [...document.querySelectorAll('[data-watch]')];
+  for (const button of watchButtons) {
     const track = album?.variants.find(v => v.id === button.dataset.watch);
     const play = songButtons.find(b => b.dataset.cut === track?.id);
     if (!play || !track?.video) { button.disabled = true; continue; }
     button.addEventListener('click', () => {
       const player = dock();
       let audio = player?.getMedia?.();
-      if (matches(audio, track)) {
-        // On the same playing song, do not even dispatch a Play button tap.
-        if (audio.paused) player.control('play');
-      } else {
+      // A view switch never changes transport, including a paused recording.
+      if (!matches(audio, track) || audio.ended) {
         play.click();
         audio = el('releaseAudio');
+        if (matches(player?.getMedia?.(), track)) audio = player.getMedia();
         if (!matches(audio, track)) return;
       }
       el('filmError').hidden = true;
@@ -155,6 +155,21 @@
       stage.scrollIntoView({ block:'nearest', behavior:'instant' });
     });
   }
+
+  // A catalog link may arrive while a different frame holds the song. Resolve
+  // the actual recording first so a link cannot start or replace the soundtrack.
+  function watchCurrent() {
+    if (location.hash !== '#watch' || !stage.hidden) return;
+    const audio = dock()?.getMedia?.();
+    if (!audio || audio.ended) return;
+    const version = new URLSearchParams(location.search).get('version');
+    const current = album?.variants.find(v => v.video && matches(audio, v));
+    if (current && (!version || version === current.id)) {
+      watchButtons.find(button => button.dataset.watch === current.id)?.click();
+    }
+  }
+  window.addEventListener('hashchange', watchCurrent);
+  watchCurrent();
 
   function toggle() {
     if (!session || dock()?.getMedia?.() !== session.audio) return;

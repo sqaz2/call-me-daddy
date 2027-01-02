@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="/share.css">
   <link rel="stylesheet" href="/silence-is-violence/glass.css?v=video-1">
 </head>
-<body class="song-release silence" data-song-id="silence-is-violence" data-radio-intent="think" data-default-version="main">
+<body class="song-release silence" data-song-id="silence-is-violence" data-live-versions="true" data-radio-intent="think" data-default-version="main">
 <a class="skipSong" href="#listen">Skip to the song</a>
 <div class="stage">
   <header class="top bound">
@@ -44,7 +44,7 @@
     <section id="listen" aria-labelledby="title">
       <div id="cinema" data-no-swipe role="group" aria-label="Silence Is Violence music video" tabindex="-1" hidden>
         <video id="film" muted playsinline preload="none" disablepictureinpicture data-src="/media/songs/2026/12/silence-is-violence/video.mp4" poster="/silence-is-violence/poster.jpg" aria-label="Silence Is Violence"></video>
-        <button id="audioOnly" type="button" aria-label="Return to audio only">Audio only <span aria-hidden="true">×</span></button>
+        <button id="audioOnly" type="button" aria-label="Back to song">Back to song <span aria-hidden="true">×</span></button>
         <div id="captions" aria-hidden="true" hidden></div>
         <div class="filmBar">
           <button id="filmPlay" type="button" aria-label="Play" aria-pressed="false"><svg class="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="start" d="M6 3.5a1 1 0 0 1 1.5-.9l14 8.5a1 1 0 0 1 0 1.8l-14 8.5a1 1 0 0 1-1.5-.9z"/><path class="stop" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
@@ -110,7 +110,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4Z"/></svg>
             Watch video
           </button>
-          <p id="filmError" role="status" hidden>Video couldn’t load. <a href="/media/songs/2026/12/silence-is-violence/video.mp4">Open the MP4</a></p>
+          <p id="filmError" role="status" hidden>Video unavailable. You can keep listening or try the video again.</p>
           <nav class="actions" aria-label="Song links">
             <a href="#words" id="read"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16M4 10h11M4 15h15M4 20h8"/></svg>Lyrics</a>
             <a href="#moments"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10v4M7.5 5v14M12 2v20M16.5 8v8M21 6v12"/></svg>Moments</a>
@@ -299,7 +299,7 @@
 <script src="/release-page/player.js?v=20260930-1"></script>
 <script src="/share.js?v=20261221-silence"></script>
 <script src="/a-thousand-lives/lives.js?v=20261215-pair"></script>
-<script src="/silence-is-violence/video.js?v=1"></script>
+<script src="/silence-is-violence/video.js?v=20270102-views"></script>
 <script>
   // Show the current verse on opening. Leave the reader free to scroll elsewhere.
   const sheet = document.getElementById('words');

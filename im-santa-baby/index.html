@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="/share.css">
   <link rel="stylesheet" href="/im-santa-baby/show.css">
 </head>
-<body class="santa song-release" data-song-id="im-santa-baby" data-radio-intent="laugh" data-default-version="main">
+<body class="santa song-release" data-song-id="im-santa-baby" data-live-versions="true" data-radio-intent="laugh" data-default-version="main">
 <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3a1 1 0 0 1 1.5-.8l14 8.9a1 1 0 0 1 0 1.8l-14 9A1 1 0 0 1 6 21z"/></symbol>
   <symbol id="mic" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 10v1a7 7 0 1 0 14 0v-1M12 18v4M8 22h8"/></symbol>
@@ -59,11 +59,11 @@
               <input type="range" step="0.1" min="0" value="0" id="filmSeek" aria-label="Seek video">
               <span id="filmTime">0:00</span>
               <button id="expand" type="button" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
-              <button id="closeFilm" type="button" aria-label="Close video and keep listening"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+              <button id="closeFilm" type="button" aria-label="Back to song" title="Back to song">Song</button>
             </div>
           </section>
         </div>
-        <p id="filmError" role="alert" hidden>Couldn’t load the picture. <a href="/media/songs/2026/12/im-santa-baby/video.mp4" target="_blank" rel="noopener" data-solo>Open the video</a></p>
+        <p id="filmError" role="alert" hidden>Video unavailable. You can keep listening or try the video again.</p>
         <button type="button" hidden data-cut="main">Play I’m Santa, Baby</button>
         <audio id="releaseAudio" preload="none"></audio>
         <div class="galleryHead"><h2>From the show</h2><span>7 photos</span></div>
@@ -130,7 +130,7 @@
 <script src="/continuous-playback.js?v=20260911-source-sync"></script>
 <script src="/release-page/player.js?v=20260930-1"></script>
 <script src="/share.js?v=20261223-santa"></script>
-<script src="/gimme-a-minute/album.js?v=20261222-sync"></script>
+<script src="/gimme-a-minute/album.js?v=20270102-views"></script>
 <script src="/im-santa-baby/show.js"></script>
 </body>
 </html>

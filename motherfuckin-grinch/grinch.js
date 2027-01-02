@@ -18,8 +18,9 @@
   }
   function owner() {
     const local = byId('releaseAudio');
-    const media = !local.paused && local.src === track ? local : dock()?.getMedia?.() || local;
-    return media?.isConnected && media.src === track ? media : null;
+    const media = !local.paused && local.src === track ? local : dock()?.getMedia?.();
+    return media?.isConnected && media.ownerDocument.defaultView?.document === media.ownerDocument
+      && media.src === track ? media : null;
   }
   function setPosition(t) {
     sliders.forEach(slider => {
@@ -42,13 +43,15 @@
     stage.hidden = !on;
     art.hidden = on;
     document.body.classList.toggle('watching', on);
-    watch.querySelector('span').textContent = on ? 'Audio only' : 'Watch video';
+    watch.querySelector('span').textContent = on ? 'Back to song' : 'Watch video';
+    watch.setAttribute('aria-expanded', String(on));
     if (!on) {
       film.pause();
       minimise();
     } else {
       byId('error').hidden = true;
       film.muted = true;
+      film.preload = 'auto';
       if (!film.src || film.error) film.src = film.dataset.src;
       controls();
     }
@@ -66,7 +69,7 @@
       // Catch up gently after decoding. Repeated hard seeks can stall a slow phone.
       const lag = media.currentTime - film.currentTime;
       const rate = media.playbackRate;
-      if (Math.abs(lag) > .38 || (media.paused && Math.abs(lag) > .05)) {
+      if (Math.abs(lag) > (media.paused ? .05 : .2)) {
         film.currentTime = Math.min(media.currentTime, film.duration);
         film.playbackRate = rate;
       } else {
@@ -74,7 +77,7 @@
         film.playbackRate = Math.max(.25, rate + offset);
       }
     }
-    if (media.paused || (media.readyState < 3 && film.readyState >= 2)) {
+    if (media.paused || media.seeking || media.readyState < 3) {
       if (!film.paused) film.pause();
       stage.classList.remove('quiet');
     } else if (film.paused && !starting && !film.ended) {
@@ -117,7 +120,8 @@
   }
   function watchFrom(t) {
     changeMode(true);
-    jump(t);
+    // Scene shortcuts request a new position. Watch only changes the view.
+    jump(t, t != null || owner()?.ended);
     byId('listen').scrollIntoView({block:'start'});
   }
   function controls() {
@@ -128,6 +132,12 @@
     }, 3000);
   }
   watch.addEventListener('click', () => stage.hidden ? watchFrom() : changeMode(false));
+  function watchCurrent() {
+    const audio = owner();
+    if (location.hash === '#watch' && stage.hidden && audio && !audio.ended) watchFrom();
+  }
+  window.addEventListener('hashchange', watchCurrent);
+  watchCurrent();
   toggles.forEach(button => button.addEventListener('click', () => { art.click(); render(); controls(); }));
   cues.forEach(button => button.addEventListener('click', () => jump(Number(button.dataset.at))));
   all('[data-scene]').forEach(button => button.addEventListener('click', () => watchFrom(Number(button.dataset.scene))));

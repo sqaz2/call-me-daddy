@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="/share.css">
   <link rel="stylesheet" href="/motherfuckin-grinch/grinch.css?v=1219">
 </head>
-<body class="song-release" data-song-id="motherfuckin-grinch" data-default-version="main" data-radio-intent="laugh">
+<body class="song-release" data-song-id="motherfuckin-grinch" data-live-versions="true" data-default-version="main" data-radio-intent="laugh">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <path id="i-play" d="M6 3.5 21 12 6 20.5Z" fill="currentColor" stroke="none"/>
     <path id="i-pause" d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor" stroke="none"/>
@@ -68,7 +68,7 @@
       <p id="line">I could steal Christmas, I'd rather steal yo' girl</p>
       <div class="buttons">
         <button type="button" id="play" class="toggle"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause"/></svg><span>Play song</span></button>
-        <button type="button" id="watch"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-video"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-audio"/></svg><span>Watch video</span></button>
+        <button type="button" id="watch" aria-controls="cinema" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-video"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-audio"/></svg><span>Watch video</span></button>
       </div>
       <div class="waveform">
         <svg viewBox="0 0 464 48" preserveAspectRatio="none" aria-hidden="true">
@@ -80,7 +80,7 @@
       <div class="times"><span class="clock">0:00</span><span id="releaseDuration">2:41</span></div>
       <nav class="tools" aria-label="Release"><a href="#lyrics"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-words"/></svg>Lyrics</a> <a href="/media/songs/2026/12/motherfuckin-grinch/Motherfuckin-Grinch.mp3" download="Motherfuckin-Grinch.mp3"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg>Download MP3</a></nav>
       <p id="releaseStatus" role="status" class="sr"></p>
-      <p id="error" role="alert" hidden>Video unavailable. <a href="/media/songs/2026/12/motherfuckin-grinch/video.mp4">Open MP4</a></p>
+      <p id="error" role="alert" hidden>Video unavailable. You can keep listening or try the video again.</p>
       <noscript><a href="/media/songs/2026/12/motherfuckin-grinch/Motherfuckin-Grinch.mp3">Play song</a> · <a href="/media/songs/2026/12/motherfuckin-grinch/video.mp4">Watch video</a></noscript>
     </div>
   </section>
@@ -200,6 +200,6 @@
 <script src="/continuous-playback.js?v=20260911-source-sync"></script>
 <script src="/release-page/player.js?v=20260930-1"></script>
 <script src="/share.js?v=20261218-grinch"></script>
-<script src="/motherfuckin-grinch/grinch.js?v=1219"></script>
+<script src="/motherfuckin-grinch/grinch.js?v=20270102-views"></script>
 </body>
 </html>

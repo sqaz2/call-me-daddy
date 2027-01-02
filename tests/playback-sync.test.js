@@ -540,3 +540,88 @@ test('Giant Footsteps Sing along is opt-in and returns the guide position to the
   assert.equal(audio.paused,false);
   assert.equal(nodes.guide.paused,true);
 });
+
+// Load the catalog and the production matcher without starting its UI.
+function videoCatalog(){
+  const location=new URL('https://example.test/music/');
+  const window={};
+  const context=vm.createContext({window,location,URL,document:{readyState:'loading',addEventListener(){}}});
+  for(const file of ['data/songs.js','song-video.js']){
+    vm.runInContext(fs.readFileSync(path.resolve(__dirname,'..',file),'utf8'),context,{filename:file});
+  }
+  const catalog=window.CMD_SONGS;
+  const find=(src,songs=catalog)=>window.CMDSongVideo.recording(songs,new URL(src,location.href).href);
+  return {catalog,find};
+}
+test('Song and Video match all 20 original recordings to their own pictures',()=>{
+  const {catalog,find}=videoCatalog();
+  const expected=[
+    ['giant-footsteps','main','Giant-Footsteps-Record-Along.mp4'],
+    ['numbness-as-a-trap','lyra','lyra-film.mp4'],
+    ['numbness-as-a-trap','barbershop-wobble-edit','wobble-lyrics.mp4'],
+    ['numbness-as-a-trap','may-2026-remix','lyrics.mp4'],
+    ['time-after-time','video-mix','video.mp4'],
+    ...['satans-loan','im-santa-baby','motherfuckin-grinch','krampus','silence-is-violence']
+      .map(id=>[id,'main','video.mp4']),
+    ...['along-the-way','weird-ai','technically','role-play','onlygrans','july','super-like',
+      'mostly','i-can-fix-her','she-meant-snow'].map(id=>['gimme-a-minute',id,id+'.mp4'])
+  ];
+  // Check these specific pairings without making the current catalog size a ceiling.
+  for(const [id,version,file] of expected){
+    const cut=catalog.find(song=>song.id===id)?.variants?.find(v=>v.id===version);
+    const label=id+' / '+version;
+    assert.ok(cut?.audio,label);
+    const result=find(cut.audio);
+    assert.ok(result,label);
+    assert.equal(result.songId,id,label);
+    assert.equal(result.version,version,label);
+    assert.equal(result.video,cut.audio.slice(0,cut.audio.lastIndexOf('/')+1)+file,label);
+  }
+});
+test('Song and Video exclude unrelated mixes, practice audio, background loops and studio clips',()=>{
+  const {catalog,find}=videoCatalog();
+  for(const [id,version] of [
+    ['time-after-time','main'],['numbness-as-a-trap','lofi-warehouse-echo'],
+    ['care-and-walk-away'],['make-me-an-animal','suno-v6'],['make-me-an-animal','edm-switch-up-mix'],
+    ['did-armando-die-after-you-held-his-beer','earlier'],['cheap-to-inform'],['id-pick-you-first'],
+    ['back-to-sticks'],['level-up'],['funhouse-meltdown']
+  ]){
+    const song=catalog.find(s=>s.id===id);
+    const audio=version?song.variants.find(v=>v.id===version).audio:song.audio;
+    assert.ok(audio,id);
+    assert.equal(find(audio),null,audio);
+  }
+  assert.equal(find('/media/songs/2027/01/giant-footsteps/Giant-Footsteps-Record-Along.mp4'),null);
+  assert.equal(find('https://other.test/media/songs/2026/09/satans-loan/audio.mp3'),null);
+});
+test('Future videos work from metadata alone and a song-level film never leaks into a different mix',()=>{
+  const {find}=videoCatalog();
+  const future=[
+    {id:'standalone',audio:'/single.mp3',video:'/single.mp4'},
+    {id:'future',audio:'/release.mp3',video:'/release.mp4',variants:[
+      {id:'instrumental',audio:'/instrumental.mp3'},
+      {id:'release',audio:'/release.mp3'},
+      {id:'live',audio:'/live.mp3',video:'/live.mp4'}
+    ]}
+  ];
+  assert.equal(find('/single.mp3',future)?.video,'/single.mp4');
+  assert.equal(find('/release.mp3',future)?.video,'/release.mp4');
+  const live=find('/live.mp3',future);
+  assert.equal(live?.version,'live');
+  assert.equal(live?.video,'/live.mp4');
+  assert.equal(find('/instrumental.mp3',future),null);
+  assert.equal(find('/unlisted.mp3',future),null);
+});
+test('Future decorative footage stays out of the switch at song and recording level',()=>{
+  const {find}=videoCatalog();
+  const future=[
+    {id:'poster',audio:'/poster.mp3',video:'/visual.mp4',videoRole:'background'},
+    {id:'carousel',audio:'/carousel.mp3',video:'/tile.mp4',catalogVideo:true,
+      variants:[{id:'main',audio:'/carousel.mp3'}]},
+    {id:'wallpaper',audio:'/remix.mp3',
+      variants:[{id:'remix',audio:'/remix.mp3',video:'/wallpaper.mp4',videoRole:'background'}]}
+  ];
+  for(const source of ['/poster.mp3','/carousel.mp3','/remix.mp3']){
+    assert.equal(find(source,future),null,source);
+  }
+});
