@@ -54,7 +54,7 @@
         painted=recordingKey;
         const list=engine.variants(currentSong);
         const album=currentSong?.albumMode==='random';
-        el('listenPlay').dataset.recording=track.audio||'';
+        el('listenPlay').setAttribute('data-recording',track.audio||'');
         el('listenStory').textContent=album?'Open album · All songs and videos':storyLabel;
         el('listenVersions').hidden=album||list.length<2;
         el('listenVersionLinks').innerHTML=album?'':list.map(v=>`<a href="/music/?song=${encodeURIComponent(key)}&amp;version=${encodeURIComponent(v.id)}">${safe(v.label||v.id)}</a>`).join('');
